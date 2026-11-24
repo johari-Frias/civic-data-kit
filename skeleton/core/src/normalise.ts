@@ -196,9 +196,15 @@ export function normaliseBatch(input: NormaliseInput): NormaliseResult {
       reject(dates.reason, detail);
       return;
     }
+    // A record needs wording: its own description, or a category whose glossary entry gives the city's standard wording.
     const description = read(row, f.description);
-    if (description === undefined) {
+    const category = read(row, f.category);
+    if (f.description !== undefined && description === undefined) {
       reject("no-description", `${describeRef(f.description)} is missing`);
+      return;
+    }
+    if (f.description === undefined && category === undefined) {
+      reject("no-description", `${describeRef(f.category as FieldRef)} is missing, and this dataset takes its wording from the glossary entry for the category`);
       return;
     }
     let score: number | undefined;
@@ -229,13 +235,12 @@ export function normaliseBatch(input: NormaliseInput): NormaliseResult {
       eventDate: dates.eventDate,
       status,
       severity: severity.severity,
-      description,
       sourceUrl: fillTemplate(m.recordUrlTemplate, row, m.source.landingUrl),
       loadedAt,
     };
+    if (description !== undefined) record.description = description;
     if (dates.closedDate !== undefined) record.closedDate = dates.closedDate;
     if (severity.sourceSeverityLabel !== undefined) record.sourceSeverityLabel = severity.sourceSeverityLabel;
-    const category = read(row, f.category);
     if (category !== undefined) record.category = category;
     const result = read(row, f.result);
     if (result !== undefined) record.result = result;

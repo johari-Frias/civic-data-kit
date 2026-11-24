@@ -27,7 +27,8 @@ The live New York data does not fit the format in sections 5 and 6 as written. A
 | C11 | Places are also built from rejected rows whose place identity is valid. | A restaurant that has not been inspected yet has one placeholder row dated 1900-01-01. That row is rejected, but the restaurant should still be found and shown as having no records. |
 | C12 | The questions module returns a rule ID, numbers and record IDs, not sentences. | Section 12.5 forbids hard-coded user-facing strings. The wording lives in the English and Spanish message catalogues. |
 | C13 | A mapping may carry `privacyReview`: columns whose names look personal but that were checked and hold no personal data, each with the reason. | The privacy check flags column names such as `owner_name`. A city may publish a column whose name looks personal but holds none. This lets the person adding that city record the decision without changing code. |
-| C14 | **Revised after approval.** `novdescription` stays blocked in New York housing violations, and so does `apartment` in both housing datasets. How violation wording is shown waits for the maintainer's decision, and the `housing-violations` mapping is written after it. | The approved version showed `novdescription` unchanged. A re-fetch of the sample with that column found a person's first name and part of a phone number in 2 of 42 rows, typed after the apartment number. Rule 5 forbids storing or showing a person's name, so the column cannot be shown as it is. The apartment column on a complaint ties the complaint to the household that made it, so it is never requested. |
+| C14 | **Revised after approval. Decided.** `novdescription` stays blocked in New York housing violations, and so does `apartment` in both housing datasets. The maintainer decided how violation wording is shown on 2026-11-24 (C15). | The approved version showed `novdescription` unchanged. A re-fetch of the sample with that column found a person's first name and part of a phone number in 2 of 42 rows, typed after the apartment number. Rule 5 forbids storing or showing a person's name, so the column cannot be shown as it is. The apartment column on a complaint ties the complaint to the household that made it, so it is never requested. |
+| C15 | **Approved by the maintainer on 2026-11-24.** `CivicRecord.description` becomes optional, and so does the mapping's `fields.description`. A mapping that maps no description must map `category`. The record's wording then comes from the glossary entry for its category: the entry's `sourceText` is the city's standard wording for that type of record, shown only after a person reviews it. The record links to the official page for the full text. The New York `housing-violations` mapping maps no description and takes `category` from `ordernumber`. | New York's only description column for housing violations, `novdescription`, can contain a tenant's first name and part of a phone number (2 of 42 sample rows), so it stays blocked (C14). HPD's data dictionary gives a standard wording for each order number. |
 
 ## Glossary
 
@@ -44,10 +45,10 @@ The live New York data does not fit the format in sections 5 and 6 as written. A
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL define the types `Severity`, `Status`, `RecordKind`, `Place`, `CivicRecord` and `Summary` with the field names in docs/build-spec.md section 5, plus `Place.locality`, `Place.postcode` and `CivicRecord.grade` (C8, C9).
+1. THE SYSTEM SHALL define the types `Severity`, `Status`, `RecordKind`, `Place`, `CivicRecord` and `Summary` with the field names in docs/build-spec.md section 5, plus `Place.locality`, `Place.postcode` and `CivicRecord.grade` (C8, C9), and with `CivicRecord.description` optional (C15).
 2. THE SYSTEM SHALL provide a zod schema for each type, and each schema SHALL accept exactly the values its type allows.
 3. WHEN a value fails a schema, THE SYSTEM SHALL report the path of every invalid field.
-4. THE SYSTEM SHALL keep `CivicRecord.description` as the source text, with surrounding whitespace removed and nothing else changed.
+4. WHERE a record has a description, THE SYSTEM SHALL keep `CivicRecord.description` as the source text, with surrounding whitespace removed and nothing else changed.
 5. THE SYSTEM SHALL export the model, schemas and every pure function of this spec from `@civic-data-kit/core` without using any Node.js-only API, so that browsers can use them.
 
 ### Requirement 2: City configuration
@@ -67,13 +68,14 @@ The live New York data does not fit the format in sections 5 and 6 as written. A
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL validate every mapping file against the mapping schema in the design, including the changes C1 to C7 and C13, and SHALL reject unknown keys.
+1. THE SYSTEM SHALL validate every mapping file against the mapping schema in the design, including the changes C1 to C7, C13 and C15, and SHALL reject unknown keys.
 2. WHEN a mapping file names a column that is absent from the dataset's column list, THE SYSTEM SHALL reject the mapping and name the missing column.
 3. WHEN a mapping refers to a blocked field in `fields`, `place`, the status field, the severity fields or `recordUrlTemplate`, THE SYSTEM SHALL reject the mapping and name the field.
 4. WHEN a value appears in more than one of the status lists `open`, `closed` and `other`, comparing trimmed text without regard to case, THE SYSTEM SHALL reject the mapping and name the value.
 5. WHEN `recordUrlTemplate` is present and is not an absolute `https` URL once its placeholders are filled, THE SYSTEM SHALL reject the mapping.
 6. WHEN `placeKind` is `building` and the mapping names `tradeName`, or `placeKind` is `business` and the mapping names `unitCount`, THE SYSTEM SHALL reject the mapping.
 7. THE SYSTEM SHALL compute the requested columns of a mapping, and that list SHALL contain no blocked field.
+8. WHEN a mapping maps neither `description` nor `category`, THE SYSTEM SHALL reject the mapping and name the field `fields.description` (C15).
 
 ### Requirement 4: Blocked fields
 
@@ -100,6 +102,7 @@ The live New York data does not fit the format in sections 5 and 6 as written. A
 7. WHEN a template placeholder in `recordUrlTemplate` has no value for a row, THE SYSTEM SHALL use the dataset's landing page as the record's `sourceUrl`.
 8. THE SYSTEM SHALL set `closedDate` only on records whose status is `closed`.
 9. WHEN latitude or longitude is missing, not a number, outside its valid range, or both are zero, THE SYSTEM SHALL leave both out of the place and SHALL keep the record.
+10. WHEN the mapping maps a description and a row has no value for it, or the mapping maps no description and a row has no category, THE SYSTEM SHALL reject the row with the reason `no-description` (C15).
 
 ### Requirement 6: Dates
 
@@ -236,10 +239,11 @@ The live New York data does not fit the format in sections 5 and 6 as written. A
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL include `cities/nyc/` with `city.json`, `glossary.json` and mapping files for `housing-violations` (`wvxf-dwi5`), `housing-complaints` (`ygpa-z7cr`) and `restaurant-inspections` (`43nn-pn8j`). The `housing-violations` mapping follows the decision in C14.
+1. THE SYSTEM SHALL include `cities/nyc/` with `city.json`, `glossary.json` and mapping files for `housing-violations` (`wvxf-dwi5`), `housing-complaints` (`ygpa-z7cr`) and `restaurant-inspections` (`43nn-pn8j`). The `housing-violations` mapping maps no description and takes `category` from `ordernumber` (C14, C15).
 2. THE SYSTEM SHALL take every column name and value in those files from the saved live fixtures.
 3. THE SYSTEM SHALL map housing violation classes as C to `high`, B to `medium`, A to `low` and I to `info`, and SHALL keep the class as the city's label.
 4. THE SYSTEM SHALL map restaurant `critical_flag` values as `Critical` to `high`, `Not Critical` to `low` and `Not Applicable` to `info`, and SHALL keep the flag as the city's label.
 5. THE SYSTEM SHALL keep complaint severity `unknown`, with the complaint `type` as the city's label (C6).
 6. THE SYSTEM SHALL pass the conformance suite and the privacy check for all three datasets.
 7. THE SYSTEM SHALL mark every New York glossary entry as not reviewed until a person reviews it.
+8. THE SYSTEM SHALL take the wording of `housing-violations` records from glossary entries whose `sourceText` is the "Full Description" for each order number in HPD's data dictionary, `HPD_Code_Violations_Data_Dictionary.xlsx`, attached to the dataset at https://data.cityofnewyork.us/d/wvxf-dwi5 (C15).

@@ -10,10 +10,8 @@ Status marks: `[x]` done, `[~]` in progress, `[ ]` not started. Items marked **N
 
 ## Needs you
 
-- [ ] **Decide how New York violation wording is shown.** HPD's violation text (`novdescription`) sometimes contains a tenant's first name and part of a phone number, so it is blocked. Until this is decided, the `housing-violations` mapping is not written and `pnpm check:privacy` reports its fixtures. The options:
-  1. Show HPD's standard wording for each order number, kept in the glossary and checked by a person, with a link to HPD's page for the full text. No row text is stored. A record's `description` becomes optional when a dataset has no safe description column.
-  2. Show HPD's text only up to "LOCATED AT", where the names appeared. More specific, but it cannot guarantee that no name appears earlier in the text.
-- [ ] **Review the New York glossary.** All 26 entries in `cities/nyc/glossary.json` are drafts marked `"reviewed": false`, so none is shown to users. A person reads each one, edits it if needed, and sets `"reviewed": true` with their role in `reviewedBy`.
+- [x] **Decide how New York violation wording is shown.** Decided: standard wording per order number from HPD's data dictionary, kept in the reviewed glossary, with a link to HPD's page for the full text (`docs/decisions/004`).
+- [ ] **Review the New York glossary.** All 49 entries in `cities/nyc/glossary.json` are drafts marked `"reviewed": false`, so none is shown to users. A person reads each one, edits it if needed, and sets `"reviewed": true` with their role in `reviewedBy`.
 - [ ] **Approve publishing to GitHub** as the public repository `civic-data-kit`, and create it (or allow the GitHub CLI to be installed).
 - [ ] **Approve each AWS change** before it is made. The planned changes are listed in the `infrastructure` spec before anything is created.
 - [ ] **Add the `KIRO_API_KEY` secret** to the GitHub repository for the headless Kiro check in CI.
@@ -28,7 +26,7 @@ Status marks: `[x]` done, `[~]` in progress, `[ ]` not started. Items marked **N
 - [x] Kiro configuration: steering files, custom agents, hooks, the add-a-city skill and workflow.
 - [x] New York fixtures read from the live portal.
 - [ ] Install the Kiro powers listed in build-spec section 17.6.
-- [ ] Pre-commit script and CI that run the same checks as the hooks.
+- [x] Pre-commit script (`.githooks/pre-commit`) and CI (`.github/workflows/ci.yml`) that run the same checks as the hooks.
 
 ## 2. Specs, in build order
 
@@ -36,7 +34,7 @@ Each spec gets `requirements.md`, `design.md` and `tasks.md`, approved before co
 
 | # | Spec | Covers | Status |
 |---|---|---|---|
-| 1 | `kit-core` | Shared model, mapping format, normaliser, summaries, freshness, questions, conformance, privacy check, New York reference city | `[~]` Built and tested. Waits on the violation wording decision. |
+| 1 | `kit-core` | Shared model, mapping format, normaliser, summaries, freshness, questions, conformance, privacy check, New York reference city | `[x]` |
 | 2 | `portal-adapters` | Socrata, CKAN and ArcGIS adapters, live driver, snapshots | `[ ]` |
 | 3 | `design-system` | Tokens, components, Storybook, accessibility checks | `[ ]` |
 | 4 | `kit-ui` | Shared screens and every screen state, sharing, print | `[ ]` |
@@ -64,7 +62,7 @@ Designs still to draw in the chosen look and show before building (design.md sec
 
 Each city follows build-spec section 19 and gets a log in `docs/deployments/<city>.md`.
 
-- [~] New York City: housing complaints and restaurant inspections pass conformance. Housing violations wait on the wording decision.
+- [x] New York City: housing violations, housing complaints and restaurant inspections pass conformance, glossary and privacy checks. The glossary still needs a person's review (see "Needs you").
 - [ ] Chicago: building violations, food inspections.
 - [ ] Austin: code complaints, food inspection scores.
 - [ ] Boston (CKAN): building violations, food inspections. Confirm resource IDs and that the food dataset is current.

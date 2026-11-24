@@ -1,0 +1,134 @@
+# Continuous integration for the Civic Data Kit.
+# Source: docs/build-spec.md section 15 (dependencies scanned in CI), section 16 (quality),
+# section 17.4 (run the hook commands in CI) and section 17.8 (headless Kiro check on pull requests).
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    # bash with -eo pipefail, so a failing command in a pipeline fails the step.
+    shell: bash
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm (version from packageManager in package.json)
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js 24 with the pnpm cache
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check and run all tests
+        run: pnpm verify
+
+      - name: Mapping conformance suite
+        run: pnpm test:conformance
+
+      - name: Glossary coverage
+        run: pnpm test:glossary
+
+      - name: Privacy check
+        run: pnpm check:privacy
+
+      - name: Dependency scan (high and critical advisories)
+        run: pnpm audit --audit-level high
+
+  kiro-review:
+    name: Kiro review
+    needs: checks
+    # always() lets this job run when the checks job fails, because its job is to summarise failures.
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      # Secrets cannot be read in a job-level if, so a step checks the key through an env variable.
+      # Pull requests from forks receive no secrets, so they skip here too.
+      - name: Check that the Kiro API key is set
+        id: key
+        env:
+          KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+        run: |
+          if [ -n "$KIRO_API_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Kiro review skipped::The repository secret KIRO_API_KEY is not set, so the Kiro review did not run."
+          fi
+
+      - name: Check out the repository
+        if: steps.key.outputs.available == 'true'
+        uses: actions/checkout@v7
+        with:
+          # Full history, so the base branch is available to compare against.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: List the changed mapping files
+        id: changed
+        if: steps.key.outputs.available == 'true'
+        run: |
+          git diff --name-only --diff-filter=ACMR "origin/${GITHUB_BASE_REF}...HEAD" -- 'cities/*.mapping.json' > "$RUNNER_TEMP/changed-mappings.txt"
+          if [ -s "$RUNNER_TEMP/changed-mappings.txt" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "Changed mapping files:"
+            cat "$RUNNER_TEMP/changed-mappings.txt"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Kiro review skipped::This pull request changes no city mapping files, so the Kiro review has nothing to read."
+          fi
+
+      - name: Install the Kiro CLI
+        if: steps.changed.outputs.found == 'true'
+        run: |
+          curl -fsSL https://cli.kiro.dev/install | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Summarise conformance and privacy problems
+        if: steps.changed.outputs.found == 'true'
+        env:
+          KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+          CHECKS_RESULT: ${{ needs.checks.result }}
+        run: |
+          changed_files=$(sed 's/^/- /' "$RUNNER_TEMP/changed-mappings.txt")
+          prompt="You are reviewing a pull request to the Civic Data Kit, an open-source template that turns city open-data records into lookup apps.
+
+          Rules for this review:
+          - Do not run any commands and do not change any files. Only read files.
+          - Never quote a person's name or a value from a blocked field. Describe it by its column and row instead.
+
+          Steps:
+          1. Read .kiro/steering/city-mapping.md, in particular the sections 'Blocked fields' and 'Conformance suite'. Read Rule 5 in .kiro/steering/00-operating-rules.md.
+          2. Read each changed mapping file listed below. For each one, also read the saved column list and sample in the fixtures folder of the same city: fixtures/<datasetKey>.columns.json and fixtures/<datasetKey>.sample.json.
+          3. Summarise in plain English every conformance or privacy problem you find. For each problem, name the file and the field, say which rule it breaks, and say what change would fix it. If you find no problems, say so.
+
+          The CI checks job finished with the result: ${CHECKS_RESULT}.
+
+          Changed mapping files:
+          ${changed_files}"
+          kiro-cli chat --v3 --no-interactive --trust-tools=read_file,grep_search "$prompt" | tee "$RUNNER_TEMP/kiro-review.md"
+          {
+            echo "## Kiro review of the changed mapping files"
+            echo
+            cat "$RUNNER_TEMP/kiro-review.md"
+          } >> "$GITHUB_STEP_SUMMARY"

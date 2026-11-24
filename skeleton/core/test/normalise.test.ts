@@ -69,6 +69,42 @@ describe("normaliseBatch with New York restaurant rows", () => {
   });
 });
 
+describe("normaliseBatch with New York violation rows", () => {
+  const { mapping, sample } = load("housing-violations");
+
+  it("keeps no description, takes wording from the order number, and links to HPD's building page", () => {
+    const result = run(mapping, sample);
+    expect(result.records.length + result.rejects.length).toBe(sample.length);
+    for (const r of result.records) {
+      expect(r.description).toBeUndefined();
+      expect(r.category).toMatch(/^\d+$/);
+      expect(r.sourceUrl).toMatch(/^https:\/\/hpdonline\.nyc\.gov\/hpdonline\/building\/\d+\/overview$/);
+      expect(["C", "B", "A", "I"]).toContain(r.sourceSeverityLabel);
+    }
+    const classC = result.records.find((r) => r.sourceSeverityLabel === "C");
+    expect(classC?.severity).toBe("high");
+  });
+
+  it("joins violations and complaints for the same HPD building to one place ID", () => {
+    const complaints = load("housing-complaints");
+    const v = run(mapping, sample).places.map((p) => p.placeId);
+    const c = run(complaints.mapping, complaints.sample).places.map((p) => p.placeId);
+    expect(v.filter((id) => c.includes(id)).length).toBeGreaterThan(0);
+  });
+
+  it("rejects a row with no order number, because it would have no wording", () => {
+    const row = { ...(sample[0] as RawRow), ordernumber: null };
+    expect(run(mapping, [row]).rejects[0]).toMatchObject({ reason: "no-description" });
+  });
+
+  it("never reads the blocked novdescription or apartment columns", () => {
+    const row = { ...(sample[0] as RawRow), novdescription: "PRIVATE TEXT 555-0100", apartment: "9Z" };
+    const json = JSON.stringify(run(mapping, [row]));
+    expect(json).not.toContain("PRIVATE TEXT");
+    expect(json).not.toContain("9Z");
+  });
+});
+
 describe("normaliseBatch with New York complaint rows", () => {
   const { mapping, sample } = load("housing-complaints");
 

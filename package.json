@@ -15,7 +15,8 @@
     "verify": "pnpm typecheck && pnpm test --run",
     "test:conformance": "vitest --run conformance",
     "test:glossary": "vitest --run glossary",
-    "check:privacy": "tsx scripts/check-privacy.ts"
+    "check:privacy": "tsx scripts/check-privacy.ts",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
     "@civic-data-kit/core": "workspace:*",

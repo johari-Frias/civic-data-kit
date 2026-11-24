@@ -124,6 +124,9 @@ On wider screens keep the same single column centred. Do not stretch cards acros
 - **AI panel.** Fill `ai-panel`. Label row: speech-bubble icon in `ai-icon`, then "AI summary. Check the records below." Then the summary text, with each sentence linked to its records. Then chips in `ai-chip`, one per theme, each linking to its records.
 - **Chart card.** Titled "Reports by year". One column per year: count in monospace above a rounded `chart-bar` bar, year in monospace below in `text-muted`. Provide the same numbers as text for screen readers.
 - **Record list.** Page heading ("What is still open"), then one `card` with rows separated by `line`. Each row: a small "Open" or "Closed" pill and the date in monospace `text-muted`; the plain-language title; the official wording in `text-muted` introduced by "The city wrote:" (never changed); a "See the official record" link with the up-right arrow. Last row: a centred 48 px link, "See all 12 reports".
+  - "The city wrote:" shows the record's `description` when it has one.
+  - Otherwise it shows the reviewed glossary `sourceText` for the record's category, labelled as the city's standard wording for that type of record.
+  - When neither exists, there is no "The city wrote:" line. The row keeps only the plain-language title, if it is reviewed, and the link to the official record.
 - **Questions card.** Titled "Ask the landlord". Each question has a 28 px numbered bubble in `accent` with the number in `on-accent`.
 - **Footer text.** No footer bar. Two lines at the end of every page: the disclaimer in `text-muted` ("These are the city's records. They are not a verdict, and this is not legal advice.") and one link in `link` (home: to the other app; report: to the method and sources page).
 - **Logo.** Placeholder: a house icon on an `accent` tile. Ask the user before treating it as final.

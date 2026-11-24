@@ -42,7 +42,7 @@ The metadata names a row identifier for the two housing datasets only:
 
 ### Data dictionaries and guides
 
-These are the attachments in each dataset's metadata. The links are as listed on each dataset's about page. The files were not downloaded.
+These are the attachments in each dataset's metadata. The links are as listed on each dataset's about page. HEAD requests returned HTTP 403, but a normal download of the housing-violations data dictionary worked on 2026-11-24. The other files were not downloaded.
 
 | Dataset key | Attachment | URL |
 |---|---|---|
@@ -146,7 +146,7 @@ The duplicate check grouped restaurant rows by `camis`, `inspection_date`, `insp
 - `novdescription` often names the apartment, even though the `apartment` column is blocked. In the 42-row sample, 14 descriptions contain "APT" followed by the unit.
 - A scan of all 42 sample descriptions looked for honorifics (MR, MRS, MS, DR), the words OWNER, TENANT and AGENT followed by a name, and capitalised name pairs. It found no honorifics and no capitalised name pairs. OWNER appears only in "OWNER FAILED TO FILE" and TENANTS only in "NOTICE TO TENANTS IN A PRIVATE DWELLING".
 - A full read of the 42 descriptions found two that contain what looks like a person's first name and part of a phone number, typed after the apartment number. Neither the text nor the rows are identified in this log.
-- Resolution: the re-fetched sample was discarded, and the earlier sample without `novdescription` was kept. The local copies of the raw responses were deleted. `novdescription` stays blocked until the maintainer decides how violation descriptions are shown.
+- Resolution: the re-fetched sample was discarded, and the earlier sample without `novdescription` was kept. The local copies of the raw responses were deleted. `novdescription` stays blocked. How violations are worded instead is under "Violation wording".
 
 ### HPD building pages
 
@@ -158,10 +158,17 @@ The restaurant dataset was reloaded at 2026-11-23T23:06:06Z. Its row count went 
 
 ### What failed and how it was resolved
 
-- The four attachment URLs returned HTTP 403 to a HEAD request, three times each. This is not resolved. The URLs are recorded as the about pages list them, and the files were not downloaded.
+- The four attachment URLs returned HTTP 403 to a HEAD request, three times each. Resolved for the housing-violations data dictionary: a normal download with a browser User-Agent worked, and its "Order Number" tab supplies the glossary wording (see "Violation wording"). The downloaded file was deleted after use.
 - A plain fetch of the HPD Online building page returned only an app shell (1,247 characters, visible text "HpdOnline"). This was resolved by loading the page in a headless browser and reading only the section and role labels.
 - The first re-fetch of the housing-violations sample (2026-11-24T01:41:54Z) was read wrongly by the local script: Windows PowerShell 5 treated the whole JSON array as one row. A row-count guard stopped the write. The fetch was repeated at 2026-11-24T01:42:10Z, and that response was saved after 42 of 42 rows matched.
 - `pnpm check:privacy` failed with `ERR_MODULE_NOT_FOUND` because `scripts/check-privacy.ts` does not exist yet. The privacy check on the new sample has not run.
+
+## Violation wording
+
+- On 2026-11-24 the maintainer decided that the `housing-violations` mapping maps no description, because `novdescription` can hold a person's first name and part of a phone number. The decision is `docs/decisions/004-wording-without-a-description-column.md`.
+- The mapping's category is `ordernumber`. Each violation's wording is the reviewed glossary entry for its order number. The record links to the HPD Online building page for the full text.
+- Each entry's `sourceText` is the "Full Description" for its order number in HPD's data dictionary, `HPD_Code_Violations_Data_Dictionary.xlsx`, "Order Number" tab. The tab lists 417 order numbers. The file is attached to the dataset at <https://data.cityofnewyork.us/d/wvxf-dwi5> (see "Data dictionaries and guides").
+- 23 order numbers in the sample have draft entries in `cities/nyc/glossary.json`. All are unreviewed.
 
 ## Map centre
 

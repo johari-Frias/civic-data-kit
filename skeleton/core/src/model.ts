@@ -59,7 +59,8 @@ export const CivicRecordSchema = z.strictObject({
   severity: SeveritySchema,
   sourceSeverityLabel: NonEmpty.optional(),
   category: NonEmpty.optional(),
-  description: NonEmpty,
+  /** The source text, unchanged. Absent when the dataset has no safe description column (C15). */
+  description: NonEmpty.optional(),
   result: NonEmpty.optional(),
   grade: NonEmpty.optional(),
   score: z.number().optional(),

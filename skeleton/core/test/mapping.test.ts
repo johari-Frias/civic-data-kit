@@ -68,6 +68,12 @@ describe("parseMapping", () => {
     });
   });
 
+  it("needs a category when it maps no description (C15)", () => {
+    const { description: _omit, ...withoutDescription } = base.fields;
+    expect(problems({ ...base, fields: withoutDescription })[0]).toMatchObject({ path: "fields.description" });
+    expect(problems({ ...base, fields: { ...withoutDescription, category: "c_cat" } })).toEqual([]);
+  });
+
   it("keeps addr for address-based IDs", () => {
     expect(problems({ ...base, place: { idScheme: "addr", idField: "c_pid" } })[0]?.path).toBe("place.idScheme");
   });

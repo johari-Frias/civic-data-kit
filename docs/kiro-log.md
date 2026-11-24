@@ -52,3 +52,13 @@ Bugfix specs and Quick Specs are recorded here too.
   - The privacy reviewer's findings led to new privacy-check rules: apartment tokens, free-text columns, case-insensitive key matching and email addresses. The plain-language reviewer's wording fixes were applied to seven glossary entries.
   - Changes C1 to C14 were written into `docs/build-spec.md`, the steering files and `docs/decisions/001` to `003`.
 - **Evidence:** `pnpm verify` (14 test files, 113 tests), `pnpm test:conformance` (20 tests), `pnpm test:glossary` (3 tests). `pnpm check:privacy` reports only the four unmapped `housing-violations` fixtures. Data evidence: `docs/deployments/nyc.md`.
+## kit-core: tasks 14, 16 and 17 (C15)
+
+- **Spec and task:** `kit-core`, tasks 14.3, 14.5, 16 and the new task 17 (optional description and New York housing violations, change C15 approved by the maintainer).
+- **Kiro features used:** spec change recorded in requirements, design and tasks; steering (`domain-model`, `city-mapping`, `ui-and-accessibility`); sub-agents for glossary drafting, CI setup and documentation; property-based tests. Surface: IDE.
+- **What happened:**
+  - `description` is now optional on records and mappings. A mapping without it must map `category`, and a row with neither is rejected as `no-description`. The mapping generator in the property tests now covers mappings without a description; P1 to P11 still pass.
+  - Wrote `cities/nyc/housing-violations.mapping.json` with `apartment` and `novdescription` blocked. Violations and complaints for the same HPD building share one place ID.
+  - Added 23 draft glossary entries whose `sourceText` is the "Full Description" from HPD's data dictionary. No row text was read for this.
+  - Added the pre-commit hook and the CI workflow, with action versions checked against their release pages.
+- **Evidence:** `pnpm verify` (14 test files, 128 tests), `pnpm test:conformance` (29 tests, three datasets), `pnpm test:glossary` (4 tests), `pnpm check:privacy` (passed).

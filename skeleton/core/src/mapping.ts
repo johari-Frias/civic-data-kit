@@ -24,7 +24,7 @@ type FieldName = (typeof FIELD_NAMES)[number];
 const FieldsSchema = z.strictObject({
   sourceId: FieldRefSchema,
   eventDate: FieldRefSchema,
-  description: FieldRefSchema,
+  description: FieldRefSchema.optional(),
   address: FieldRefSchema.optional(),
   locality: FieldRefSchema.optional(),
   postcode: FieldRefSchema.optional(),
@@ -154,6 +154,14 @@ export const MappingSchema = BaseMappingSchema.superRefine((m, ctx) => {
     if (columns.some((c) => c === "")) ctx.addIssue({ code: "custom", path: ["recordUrlTemplate"], message: "has an empty {} placeholder" });
     const filled = m.recordUrlTemplate.replace(PLACEHOLDER_RE, "x");
     if (!isHttpsUrl(filled)) ctx.addIssue({ code: "custom", path: ["recordUrlTemplate"], message: "must be an absolute https URL once its placeholders are filled" });
+  }
+
+  if (m.fields.description === undefined && m.fields.category === undefined) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["fields", "description"],
+      message: "a mapping without description must map category, so the reviewed glossary can give the city's standard wording",
+    });
   }
 
   if (m.placeKind === "building" && m.fields.tradeName !== undefined) {

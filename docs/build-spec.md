@@ -241,7 +241,7 @@ interface CivicRecord {
   severity: Severity;
   sourceSeverityLabel?: string;  // the city's own label
   category?: string;          // glossary key
-  description: string;        // original text, unchanged
+  description?: string;       // original text, unchanged; absent when the dataset has no safe description column
   result?: string;            // inspections: result as published
   grade?: string;             // letter grade or placard, as published
   score?: number;
@@ -265,6 +265,7 @@ interface Summary {
 Rules:
 
 - `description` is never rewritten. Plain-language text comes from the glossary or the AI layer and is shown beside it.
+- Some datasets have no description column that is safe to show. Their records have no `description`, and their mapping must map `category` (section 6.2). The wording then comes from the glossary entry for the record's category. The entry's `sourceText` is the city's standard wording for that type of record. Like every glossary entry, it is shown only after a person reviews it. The record links to the official page for the full text.
 - `severity` comes only from a mapping rule. If a city publishes no severity, it is `unknown`.
 - A record that cannot be normalised goes to a rejects list with a reason. It is never dropped silently.
 - `scheme` and `value` in `placeId` come from the mapping's `place` block (section 6.2). The `addr:` form is used only when the row has no value in the identifier column.
@@ -404,7 +405,9 @@ Field references. Each entry in `fields` takes one of three forms:
 
 - A join or a first-of list names at least two columns.
 - In `sourceId`, an empty part of a join is kept as empty text, so each part keeps its position.
-- `sourceId`, `eventDate` and `description` are required. The optional fields are `address`, `locality`, `postcode`, `lat`, `lon`, `status`, `closedDate`, `category`, `result`, `grade`, `score`, `tradeName` and `unitCount`.
+- `sourceId` and `eventDate` are required. The optional fields are `description`, `address`, `locality`, `postcode`, `lat`, `lon`, `status`, `closedDate`, `category`, `result`, `grade`, `score`, `tradeName` and `unitCount`.
+- A mapping that maps no `description` must map `category`. The schema rejects it otherwise, at the path `fields.description`. Leave out `description` only when the dataset has no description column that is safe to show (section 6.4). The wording then comes from the reviewed glossary entry for the category (section 5).
+- A row is rejected with the reason `no-description` when the mapping maps a description and the row has no value for it, or when the mapping maps no description and the row has no category.
 - A `building` mapping must not name `tradeName`. A `business` mapping must not name `unitCount`.
 
 Status rules, for example `{ "open": ["OPEN"], "closed": ["CLOSE"], "default": "other" }` from the New York complaints mapping:
@@ -462,7 +465,7 @@ Every mapping lists the source columns that can contain a person's name or conta
 
 Free-text columns can hold anything an inspector typed, including a name or a phone number. Every free-text column must be either blocked or listed in `privacyReview` with the reason it holds no personal data. The privacy check (`pnpm check:privacy`) flags text columns whose names contain description, comment, remark or narrative, or the words note, notes or details. It also flags columns whose names suggest a person, contact details or an apartment.
 
-In New York, `novdescription` in housing violations is blocked. A sample of 42 rows held a person's first name and part of a phone number in 2 rows. How violation wording is shown waits for the maintainer's decision. `apartment` is blocked in both housing datasets, because it ties a complaint to the household that made it.
+In New York, `novdescription` in housing violations is blocked. A sample of 42 rows held a person's first name and part of a phone number in 2 rows. The `housing-violations` mapping therefore maps no description. Each record's wording comes from the reviewed glossary entry for its order number, and the record links to HPD's page for the full text (`docs/decisions/004-wording-without-a-description-column.md`). `apartment` is blocked in both housing datasets, because it ties a complaint to the household that made it.
 
 ## 7. Data sources
 
@@ -498,11 +501,11 @@ Column names are confirmed only for the three New York datasets, whose column li
 ### 7.3 Per-city notes
 
 - **New York.** Violations carry classes A, B, C and I. Show the class beside the shared severity. These facts were checked against the live portal on 2026-11-23 and are saved in `cities/nyc/fixtures/` and `docs/deployments/nyc.md`:
-  - Status comes from `violationstatus` (`Open`, `Close`) for violations and from `problem_status` (`OPEN`, `CLOSE`) for complaints. `currentstatus` does not map one to one to open or closed, so it is not used.
+  - Status comes from `violationstatus` (`Open`, `Close`) for violations and from `problem_status` (`OPEN`, `CLOSE`) for complaints. `currentstatus` does not map one to one to open or closed, so it is not used for status. It is the violation's `result`: HPD's current status, as published.
   - Complaint severity is `unknown`. HPD's complaint `type`, such as `EMERGENCY` or `NON EMERGENCY`, is shown as the city's label. It describes how urgently HPD responds, not how serious the problem is.
   - The restaurant dataset has no single ID column. The record ID is `camis|inspection_date|inspection_type|violation_code`. Exact duplicate rows under that ID are rejected as `duplicate`.
   - A restaurant that has not been inspected yet has one row dated 1900-01-01. That row is rejected as `before-first-year`, because the first year is 2007. The restaurant's place is still built, so it can be found and is shown as having no records.
-  - `novdescription` is blocked (section 6.4). How violation wording is shown waits for the maintainer's decision, and the `housing-violations` mapping is written after it.
+  - `novdescription` is blocked (section 6.4), so the `housing-violations` mapping maps no description. Its category is `ordernumber`. Each glossary entry's `sourceText` is the "Full Description" for that order number in HPD's data dictionary: `HPD_Code_Violations_Data_Dictionary.xlsx`, "Order Number" tab, 417 order numbers. The file is attached to the dataset at https://data.cityofnewyork.us/d/wvxf-dwi5. Each record links to its HPD Online building page for the full text (`docs/decisions/004-wording-without-a-description-column.md`).
 - **Chicago.** The dataset carries a notice that the data is historical and should not be relied on by lenders and title companies. Show it.
 - **Austin.** These are complaint cases, not violations. Label them as complaints.
 - **Detroit.** Tickets are issued to property owners. Block every name field. Use the current tickets dataset, not the one marked deprecated.
@@ -548,7 +551,7 @@ For every mapping file:
 5. Every status value in the sample is in exactly one of the `open`, `closed` and `other` lists. A mapping with no status field passes.
 6. Every record's event date, and closed date when present, names a real calendar day, is not after today in the city timezone, and is not before `firstYear`. This re-checks the records independently of the normaliser.
 7. Every record's `sourceUrl` is an absolute `https` URL. When the mapping has a `recordUrlTemplate`, no record falls back to the dataset's landing page.
-8. Every category in the sample has a glossary entry.
+8. Every category in the sample has a glossary entry. For a dataset with no description, these entries supply the wording.
 
 Each check runs on its own, so one failure does not hide another. A failure names the city, the dataset, the check and each column, value or row position at fault.
 
@@ -671,6 +674,12 @@ English and Spanish message catalogues. No hard-coded user-facing strings. Dates
 ### 12.6 Wording
 
 Short sentences, common words, no jargon. Say "record", not "offence". Say what the city reported, not what is true. Never address or describe an owner. Every empty state includes the sentence in section 2.6.
+
+"The city wrote:" introduces official text, unchanged:
+
+- When a record has a `description`, show it.
+- Otherwise, show the reviewed glossary `sourceText` for the record's category, labelled as the city's standard wording for that type of record.
+- When neither exists, there is no "The city wrote:" line. Show only the plain-language title, if it is reviewed, and the link to the official record.
 
 ### 12.7 Sharing and print
 

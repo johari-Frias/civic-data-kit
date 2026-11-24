@@ -27,7 +27,7 @@ The mapping format and the domain model change as follows.
 | C11 | Places are also built from rejected rows whose place identity is valid. | A restaurant not yet inspected has only a placeholder row dated 1900-01-01, and it should still be found and shown as having no records. |
 | C12 | The questions module returns a rule ID, numbers and record IDs, not sentences. | Section 12.5 forbids hard-coded user-facing strings, so the wording lives in the message catalogues (decision 002). |
 | C13 | A mapping may carry `privacyReview`: checked columns that hold no personal data, each with the reason. | The privacy check flags column names that look personal, and this records a person's decision about such a column without a code change. |
-| C14 | `novdescription` stays blocked in New York housing violations, `apartment` stays blocked in both housing datasets, and the `housing-violations` mapping waits for the maintainer's decision on how violation wording is shown. | Revised after approval: the re-fetched sample showed a person's first name and part of a phone number in 2 of 42 rows, and Rule 5 forbids storing or showing a person's name. |
+| C14 | `novdescription` stays blocked in New York housing violations, and `apartment` stays blocked in both housing datasets. How violation wording is shown was decided by decision 004 (C15). | Revised after approval: the re-fetched sample showed a person's first name and part of a phone number in 2 of 42 rows, and Rule 5 forbids storing or showing a person's name. |
 
 ## Options considered
 
@@ -42,4 +42,4 @@ The mapping format and the domain model change as follows.
 - Every mapping must state `place` and `firstYear`.
 - The Python normaliser in the `warehouse-ingest` spec must follow the same rules, because property 12 requires identical output.
 - The `portal-adapters` spec adds the `source` block for CKAN and ArcGIS.
-- Until the maintainer decides how violation wording is shown, the kit has no New York housing violation records.
+- The kit had no New York housing violation records until decision 004 settled how violation wording is shown.

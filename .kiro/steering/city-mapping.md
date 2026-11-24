@@ -144,7 +144,9 @@ Each entry in `fields` takes one of three forms:
 
 - A join or a first-of list names at least two columns.
 - In `sourceId`, an empty part of a join is kept as empty text, so each part keeps its position.
-- `sourceId`, `eventDate` and `description` are required. The optional fields are `address`, `locality`, `postcode`, `lat`, `lon`, `status`, `closedDate`, `category`, `result`, `grade`, `score`, `tradeName` and `unitCount`.
+- `sourceId` and `eventDate` are required. The optional fields are `description`, `address`, `locality`, `postcode`, `lat`, `lon`, `status`, `closedDate`, `category`, `result`, `grade`, `score`, `tradeName` and `unitCount`.
+- A mapping that maps no `description` must map `category`. The schema rejects it otherwise, at the path `fields.description`. Leave out `description` only when the dataset has no description column that is safe to show (see "Blocked fields"). The wording then comes from the reviewed glossary entry for the category: its `sourceText` is the city's standard wording for that type of record. The record links to the official page for the full text.
+- A row is rejected with the reason `no-description` when the mapping maps a description and the row has no value for it, or when the mapping maps no description and the row has no category.
 - A `building` mapping must not name `tradeName`. A `business` mapping must not name `unitCount`.
 
 ### Status rules
@@ -184,7 +186,7 @@ List every source column that can contain a person's name or contact details und
 
 Free-text columns can hold anything an inspector typed, including a name or a phone number. Every free-text column must be either blocked or listed in `privacyReview` with the reason it holds no personal data. The privacy check (`pnpm check:privacy`) flags text columns whose names contain description, comment, remark or narrative, or the words note, notes or details. It also flags columns whose names suggest a person, contact details or an apartment.
 
-In New York, `novdescription` in housing violations is blocked, and `apartment` is blocked in both housing datasets. See "Verified New York facts" below.
+In New York, `novdescription` in housing violations is blocked, so that mapping maps no description and takes its wording from the glossary. `apartment` is blocked in both housing datasets. See "Verified New York facts" below.
 
 ## `glossary.json`
 
@@ -219,7 +221,7 @@ Every mapping file must pass all of these (`pnpm test:conformance`):
 5. Every status value in the sample is in exactly one of the `open`, `closed` and `other` lists. A mapping with no status field passes.
 6. Every record's event date, and closed date when present, names a real calendar day, is not after today in the city timezone, and is not before `firstYear`. This re-checks the records independently of the normaliser.
 7. Every record's `sourceUrl` is an absolute `https` URL. When the mapping has a `recordUrlTemplate`, no record falls back to the dataset's landing page.
-8. Every category in the sample has a glossary entry (`pnpm test:glossary`).
+8. Every category in the sample has a glossary entry (`pnpm test:glossary`). For a dataset with no description, these entries supply the wording.
 
 Each check runs on its own, so one failure does not hide another. A failure names the city, the dataset, the check and each column, value or row position at fault.
 
@@ -277,10 +279,14 @@ Checked against the live portal on 2026-11-23. Every column named here appears i
 ### `housing-violations` (`wvxf-dwi5`)
 
 - About 11.4 million rows.
+- Mapping: `cities/nyc/housing-violations.mapping.json`. Record ID from `violationid`, event date from `inspectiondate`, closed date from `currentstatusdate`, category from `ordernumber`. It maps no description.
 - Status: read from `violationstatus`. Values are `Open` and `Close` (mixed case). `currentstatus` does not map one-to-one to open or closed. Do not use it for open/closed.
+- Result: `currentstatus`, HPD's current status, as published.
 - Severity: `class` with values A, B, C, I. Map C to `high`, B to `medium`, A to `low`, I to `info`. Keep the class as `sourceSeverityLabel`.
 - Place: the scheme `hpd-building` from `buildingid`. The complaints mapping uses the same scheme from `building_id`, so violations and complaints join to the same place.
-- Blocked fields: `apartment` and `novdescription`. `novdescription` often names the apartment, and in a re-fetched sample of 42 rows, 2 rows held a person's first name and part of a phone number. It stays blocked. How violation wording is shown waits for the maintainer's decision, and the `housing-violations` mapping is written after that decision.
+- Blocked fields: `apartment` and `novdescription`. `novdescription` often names the apartment, and in a re-fetched sample of 42 rows, 2 rows held a person's first name and part of a phone number. It stays blocked.
+- Wording: each record's wording comes from the reviewed glossary entry for its order number. Each entry's `sourceText` is the "Full Description" for that order number in HPD's data dictionary: `HPD_Code_Violations_Data_Dictionary.xlsx`, "Order Number" tab, 417 order numbers. The file is attached to the dataset at https://data.cityofnewyork.us/d/wvxf-dwi5. Each record links to its HPD Online building page for the full text. 23 entries are drafted for the order numbers in the sample, all unreviewed. The decision is `docs/decisions/004-wording-without-a-description-column.md`.
+- Notice: copied word for word from the dataset description.
 - First year: 1959 (from `novissueddate`).
 - `inspectiondate` contains a few invalid years (0217, 0219, 0800). Those rows are rejected as `before-first-year`. Never drop them and never correct them.
 - Official record page: `https://hpdonline.nyc.gov/hpdonline/building/{buildingid}/overview`. The page is per building. A template placeholder may name any requested column, so the template uses `{buildingid}`.

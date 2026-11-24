@@ -1,0 +1,21 @@
+#!/bin/sh
+# Pre-commit checks for the Civic Data Kit.
+#
+# Runs the same checks as the Kiro hooks and CI (docs/build-spec.md section 17.4):
+# type-check and all tests, then the privacy check. A failing check stops the commit.
+#
+# Git runs this hook from the root of the working tree. `pnpm install` points Git
+# at this folder through the "prepare" script in package.json
+# (git config core.hooksPath .githooks).
+
+if ! pnpm verify; then
+  echo "pre-commit: 'pnpm verify' failed, so the commit was stopped." >&2
+  exit 1
+fi
+
+if ! pnpm check:privacy; then
+  echo "pre-commit: 'pnpm check:privacy' failed, so the commit was stopped." >&2
+  exit 1
+fi
+
+exit 0

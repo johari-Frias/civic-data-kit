@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "city": "nyc",
+  "datasetKey": "housing-violations",
+  "kind": "violation",
+  "app": "lease-check",
+  "placeKind": "building",
+  "source": {
+    "portal": "socrata",
+    "domain": "data.cityofnewyork.us",
+    "id": "wvxf-dwi5",
+    "landingUrl": "https://data.cityofnewyork.us/d/wvxf-dwi5"
+  },
+  "place": {
+    "idScheme": "hpd-building",
+    "idField": "buildingid",
+    "officialIds": { "bin": "bin", "bbl": "bbl" }
+  },
+  "fields": {
+    "sourceId": "violationid",
+    "eventDate": "inspectiondate",
+    "address": { "join": ["housenumber", "streetname"], "separator": " " },
+    "locality": "boro",
+    "postcode": "zip",
+    "lat": "latitude",
+    "lon": "longitude",
+    "status": "violationstatus",
+    "closedDate": "currentstatusdate",
+    "category": "ordernumber",
+    "result": "currentstatus"
+  },
+  "status": { "open": ["Open"], "closed": ["Close"], "default": "other" },
+  "severity": {
+    "rule": "map",
+    "field": "class",
+    "map": { "C": "high", "B": "medium", "A": "low", "I": "info" }
+  },
+  "blockedFields": ["apartment", "novdescription"],
+  "recordUrlTemplate": "https://hpdonline.nyc.gov/hpdonline/building/{buildingid}/overview",
+  "firstYear": 1959,
+  "notice": "The base data for this file is all violations open as of October 1, 2012. An open violation is a violation which is still active on the Department records. The property owner may or may not have corrected the physical condition if the status is open. The violation status is closed when the violation is observed/verified as corrected by HPD or as certified by the landlord.",
+  "freshness": { "expectedUpdate": "daily", "staleAfterDays": 7 }
+}

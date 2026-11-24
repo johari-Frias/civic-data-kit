@@ -41,7 +41,7 @@ interface CivicRecord {
   severity: Severity;
   sourceSeverityLabel?: string;  // the city's own label
   category?: string;          // glossary key
-  description: string;        // original text, unchanged
+  description?: string;       // original text, unchanged; absent when the dataset has no safe description column
   result?: string;            // inspections: result as published
   grade?: string;             // letter grade or placard, as published
   score?: number;
@@ -67,6 +67,8 @@ The types and their zod schemas live in the `model` module of `skeleton/core`. E
 ## Rules
 
 - Never rewrite `description`. Plain-language text comes from the glossary or the AI layer and is shown beside it.
+- Some datasets have no description column that is safe to show. Their records have no `description`, and their mapping must map `category` (section 6.2). The wording then comes from the glossary entry for the record's category. The entry's `sourceText` is the city's standard wording for that type of record. Like every glossary entry, it is shown only after a person reviews it. The record links to the official page for the full text.
+- A row is rejected with the reason `no-description` when the mapping maps a description and the row has no value for it, or when the mapping maps no description and the row has no category.
 - `severity` comes only from a mapping rule. If a city publishes no severity, it is `unknown`.
 - Keep the city's own severity label in `sourceSeverityLabel` so screens can show it beside the shared severity.
 - `tradeName` holds a business trade name only. Never put a person's name in any field.

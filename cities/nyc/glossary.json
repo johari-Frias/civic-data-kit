@@ -101,6 +101,259 @@
       "reviewed": false
     },
     {
+      "datasetKey": "housing-violations",
+      "category": "1041",
+      "plain": {
+        "en": "The city ordered the owner to stop using a cooking space that is not allowed, or to file plans with the city to make it legal if that is possible.",
+        "es": "La ciudad ordenó al propietario dejar de usar un espacio para cocinar que no está permitido, o presentar planos ante la ciudad para legalizarlo si es posible."
+      },
+      "sourceText": "§ 27-2073 ADM CODE - DISCONTINUE UNLAWFUL COOKING SPACE OR FILE PLANS AND APPLICATION WITH THIS DEPARTMENT TO LEGALIZE SAME, IF LAWFULLY FEASIBLE",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "1061",
+      "plain": {
+        "en": "The city ordered the owner to stop using certain rooms as living space. It also ordered the owner to disconnect plumbing fixtures where they are not allowed and to seal the pipe connections properly.",
+        "es": "La ciudad ordenó al propietario dejar de usar ciertos cuartos como vivienda. También le ordenó desconectar los aparatos de plomería donde no están permitidos y sellar bien las conexiones de las tuberías."
+      },
+      "sourceText": "§ 27-2087 ADM CODE - DISCONTINUE USE OF ROOMS FOR LIVING, DISCONNECT PLUMBING FIXTURES WHERE ILLEGAL AND PROPERLY SEAL PIPE CONNECTIONS",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "1501",
+      "plain": {
+        "en": "The city ordered the owner to post an approved notice about carbon monoxide detector rules in a shared area of an apartment building, near the inspection certificate. In a private house, the notice is given to the tenants instead.",
+        "es": "La ciudad ordenó al propietario colocar un aviso aprobado sobre las reglas de los detectores de monóxido de carbono en un área común de un edificio de apartamentos, cerca del certificado de inspección. En una casa privada, el aviso se entrega a los inquilinos."
+      },
+      "sourceText": "§27-2045(B)(5) HMC, § 12-06, 12-10 RCNY POST A PROPER NOTICE OF CARBON MONOXIDE DETECTING DEVICE REQUIREMENTS, IN A FORM APPROVED BY COMMISSIONER, IN A COMMON AREA OF A CLASS A MULTIPLE DWELLING NEAR INSPECTION CERTIFICATE OR PROVIDE NOTICE TO TENANTS IN PRIVATE DWELLINGS",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "1506",
+      "plain": {
+        "en": "The city ordered the owner to post and keep up an approved notice in a shared area of the building that explains what to do if someone thinks there is a gas leak.",
+        "es": "La ciudad ordenó al propietario colocar y mantener en un área común del edificio un aviso aprobado que explique qué hacer si alguien cree que hay una fuga de gas."
+      },
+      "sourceText": "§ 27-2005 HMC: POST, IN A FORM APPROVED BY THE COMMISSIONER, AND MAINTAIN A NOTICE IN A COMMON AREA OF THE BUILDING REGARDING THE PROCEDURES THAT SHOULD BE FOLLOWED WHEN A GAS LEAK IS SUSPECTED",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "1507",
+      "plain": {
+        "en": "The city ordered the owner to file the yearly bedbug report that the city requires.",
+        "es": "La ciudad ordenó al propietario presentar el informe anual sobre chinches que exige la ciudad."
+      },
+      "sourceText": "(A) § HMC:FILE ANNUAL BEDBUG REPORT IN ACCORDANCE WITH HPD RULE AS DESCRIBED ON THE BACK OF THIS NOTICE OF VIOLATION OR AS DESCRIBED ON HPD’S WEBSITE, WWW.NYC.GOV\\HPD, SEARCH BED BUGS.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "484",
+      "plain": {
+        "en": "The city ordered the owner to put a filled-in certificate of inspection visits in a proper frame at or near the mailboxes. The bottom of the frame must be 48 to 62 inches above the floor.",
+        "es": "La ciudad ordenó al propietario colocar un certificado de visitas de inspección completo en un marco adecuado, junto a los buzones o cerca de ellos. La parte de abajo del marco debe estar a entre 48 y 62 pulgadas del piso."
+      },
+      "sourceText": "§ 329, M/D LAW AND DEPT. RULES AND REGS.  PROVIDE A COMPLETED CERTIFICATE OF INSPECTION VISITS IN A PROPER FRAME AT OR NEAR MAILBOXES, BOTTOM EDGE OF FRAME BETWEEN 48-62 INCHES ABOVE FLOOR",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "500",
+      "plain": {
+        "en": "The city ordered the owner to post and keep up a notice in English and Spanish on a wall of the entrance floor. The notice tells people that the city's housing information guide is available.",
+        "es": "La ciudad ordenó al propietario colocar y mantener un aviso en inglés y español en una pared del piso de la entrada. El aviso informa que la guía de información sobre vivienda de la ciudad está disponible."
+      },
+      "sourceText": "§ 26-1103 ADMIN. CODE: POST AND MAINTAIN A PROPER NOTICE ON WALL OF THE ENTRANCE STORY IN ENGLISH AND SPANISH ON THE AVAILABILITY OF THE AGENCY’S HOUSING INFORMATION GUIDE. A SAMPLE NOTICE CAN BE FOUND AT WWW.NYC.GOV/HPD.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "508",
+      "plain": {
+        "en": "The city ordered the owner to repair broken or damaged plaster surfaces and paint them in one even color.",
+        "es": "La ciudad ordenó al propietario reparar las superficies de yeso rotas o dañadas y pintarlas de un color uniforme."
+      },
+      "sourceText": "§ 27-2005 ADM CODE  REPAIR THE BROKEN OR DEFECTIVE PLASTERED SURFACES AND PAINT IN A UNIFORM COLOR",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "536",
+      "plain": {
+        "en": "The city ordered the owner to remove a device that stops a door from closing by itself.",
+        "es": "La ciudad ordenó al propietario quitar un dispositivo que impide que una puerta se cierre sola."
+      },
+      "sourceText": "§ 27-2005, 2007 ADM CODE  REMOVE DEVICE PREVENTING DOOR FROM BEING SELF-CLOSING",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "538",
+      "plain": {
+        "en": "The city ordered the owner to remove all objects blocking a way out of the building.",
+        "es": "La ciudad ordenó al propietario quitar todos los objetos que bloquean una salida del edificio."
+      },
+      "sourceText": "§ 27-2005, 2007 ADM CODE  REMOVE ALL ENCUMBRANCES CONSISTING OF",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "552",
+      "plain": {
+        "en": "The city ordered the owner to remove piled-up garbage or trash and keep the area clean.",
+        "es": "La ciudad ordenó al propietario retirar la basura o los desechos acumulados y mantener el área limpia."
+      },
+      "sourceText": "§ 27-2010, 2011, 2012 ADM CODE  REMOVE THE ACCUMULATION OF REFUSE AND/OR RUBBISH AND MAINTAIN IN A CLEAN CONDITION THE",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "555",
+      "plain": {
+        "en": "The city ordered the owner to remove or cover the peeling lead paint in a way the city approves.",
+        "es": "La ciudad ordenó al propietario quitar o cubrir la pintura con plomo que se está descascarando, de una manera que apruebe la ciudad."
+      },
+      "sourceText": "§  27-2013 ADM CODE  REMOVE OR COVER IN A MANNER APPROVED BY THE DEPARTMENT THE PEELING LEAD PAINT",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "556",
+      "plain": {
+        "en": "The city ordered the owner to paint with a light-colored paint in a way the city accepts.",
+        "es": "La ciudad ordenó al propietario pintar con pintura de color claro, de una manera que acepte la ciudad."
+      },
+      "sourceText": "§ 27-2013 ADM CODE  PAINT WITH LIGHT COLORED PAINT TO THE SATISFACTION OF THIS DEPARTMENT",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "666",
+      "plain": {
+        "en": "The city ordered the owner to provide enough heat for the apartment.",
+        "es": "La ciudad ordenó al propietario proporcionar suficiente calefacción para el apartamento."
+      },
+      "sourceText": "§ 27-2029 ADM CODE  PROVIDE AN ADEQUATE SUPPLY OF HEAT FOR THE APARTMENT",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "670",
+      "plain": {
+        "en": "The city ordered the owner to provide hot water at all hot water taps.",
+        "es": "La ciudad ordenó al propietario proporcionar agua caliente en todas las llaves de agua caliente."
+      },
+      "sourceText": "§ 27-2031 ADM CODE  PROVIDE HOT WATER AT ALL HOT WATER FIXTURES",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "672",
+      "plain": {
+        "en": "The city ordered the owner to give easy access to the building's heating system.",
+        "es": "La ciudad ordenó al propietario dar acceso fácil al sistema de calefacción del edificio."
+      },
+      "sourceText": "§  27-2033 ADM CODE  PROVIDE READY ACCESS TO BUILDINGS HEATING SYSTEM",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "686",
+      "plain": {
+        "en": "The city ordered the owner to provide enough light at or near the outside of the building's front entrance. The light must stay on every day from sunset until sunrise the next day.",
+        "es": "La ciudad ordenó al propietario poner suficiente luz afuera de la entrada principal del edificio o cerca de ella. La luz debe estar encendida todos los días desde la puesta del sol hasta la salida del sol del día siguiente."
+      },
+      "sourceText": "§ 27-2040 ADM CODE  PROVIDE ADEQUATE LIGHTING AT OR NEAR THE OUTSIDE OF THE FRONT ENTRANCEWAY OF THE BUILDING AND KEEP SAME BURNING FROM SUNSET EVERY DAY TO SUNRISE ON THE DAY FOLLOWING",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "700",
+      "plain": {
+        "en": "The city ordered the owner to post an approved notice about smoke detector rules at or near the mailbox.",
+        "es": "La ciudad ordenó al propietario colocar un aviso aprobado sobre las reglas de los detectores de humo junto al buzón o cerca de él."
+      },
+      "sourceText": "§27-2045(B)(5) HMC, § 12-01 RCNY POST A PROPER NOTICE OF SMOKE DETECTOR REQUIREMENTS, IN A FORM APPROVED BY THE COMMISSIONER, AT OR NEAR THE MAILBOX",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "702",
+      "plain": {
+        "en": "The city ordered the owner to repair, replace or provide an approved smoke detector that works. It must be installed the way the city's building rules require.",
+        "es": "La ciudad ordenó al propietario reparar, reemplazar o proporcionar un detector de humo aprobado que funcione. Debe instalarse como lo exigen las reglas de construcción de la ciudad."
+      },
+      "sourceText": "§ 27-2045(B)(1)(A) HMC, § 12-01, § 12-03 RCNY REPAIR, REPLACE OR PROVIDE AN APPROVED AND OPERATIONAL SMOKE DETECTING DEVICE, INSTALLED IN ACCORDANCE WITH DEPARTMENT OF BUILDINGS RULES AND REGULATIONS",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "780",
+      "plain": {
+        "en": "The city recorded that the required registration for the building was not filed with the city. A valid registration statement must be filed.",
+        "es": "La ciudad registró que no se presentó ante la ciudad el registro requerido del edificio. Se debe presentar una declaración de registro válida."
+      },
+      "sourceText": "§27-2107 ADM CODE   OWNER FAILED TO FILE A VALID REGISTRATION STATEMENT WITH THE DEPARTMENT AS REQUIRED BY ADM CODE §27-2097 AND IS THEREFORE SUBJECT TO CIVIL PENALTIES, PROHIBITED FROM CERTIFYING VIOLATIONS, AND DENIED THE RIGHT TO RECOVER POSSESSION OF",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "810",
+      "plain": {
+        "en": "The city ordered the owner to end a condition that the city recorded as a nuisance.",
+        "es": "La ciudad ordenó al propietario eliminar una condición que la ciudad registró como una molestia."
+      },
+      "sourceText": "§ 27-2005 ADMIN. CODE:  ABATE THE NUISANCE  CONSISTING OF",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "964",
+      "plain": {
+        "en": "The city ordered the owner to provide enough heat for the home from an approved central heating system, or from an approved gas or electric heating system that works well.",
+        "es": "La ciudad ordenó al propietario proporcionar suficiente calefacción para la vivienda con un sistema central de calefacción aprobado, o con un sistema de calefacción a gas o eléctrico aprobado que funcione bien."
+      },
+      "sourceText": "§ 27-2028, 2032 ADMIN.CODE:  PROVIDE AN ADEQUATE SUPPLY OF HEAT FROM AN APPROVED CENTRAL HEATING SYSTEM OR AN APPROVED SYSTEM OF GAS OR ELECTRICAL HEATING IN GOOD OPERATING CONDITION FOR THE DWELLING UNIT",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-violations",
+      "category": "970",
+      "plain": {
+        "en": "The city ordered the owner to provide hot water at all hot water taps.",
+        "es": "La ciudad ordenó al propietario proporcionar agua caliente en todas las llaves de agua caliente."
+      },
+      "sourceText": "§ 27-2031  ADMIN. CODE:  PROVIDE HOT WATER AT ALL HOT WATER FIXTURES",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
       "datasetKey": "restaurant-inspections",
       "category": "02B",
       "plain": {

@@ -140,7 +140,7 @@ Property-test tasks are required. Every property test runs at least 200 cases.
   - [x] 13.3 Turn the `privacy-check` hook back on and widen its matcher to include `cities/`
     - _Requirements: 16.1_
 
-- [ ] 14. New York reference city
+- [x] 14. New York reference city
   - [x] 14.1 Fetch the `housing-violations` sample again, with `novdescription` included and `apartment` still excluded
     - Use the same buildings: `buildingid` 376108, 9176, 31602 and 116247.
     - Update the profile file's notes. Run `pnpm check:privacy`.
@@ -150,16 +150,16 @@ Property-test tasks are required. Every property test runs at least 200 cases.
     - Compute the map centre from the restaurant dataset's average coordinates.
     - Record the evidence in `docs/deployments/nyc.md`.
     - _Requirements: 17.2_
-  - [ ] 14.3 Write `cities/nyc/city.json` and the three mapping files, exactly as in the design's New York table
-    - Done: `city.json`, `housing-complaints` and `restaurant-inspections`. Open: `housing-violations`, which follows the maintainer's decision in C14.
+  - [x] 14.3 Write `cities/nyc/city.json` and the three mapping files, exactly as in the design's New York table
+    - Done: `city.json` and all three mappings. `housing-violations` follows C15 (task 17).
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5_
   - [x] 14.4 Draft `cities/nyc/glossary.json` for every category in the three samples, in English and Spanish, with every entry marked `"reviewed": false`
     - Use only the official wording as the source.
-    - For violations, `sourceText` is the order text up to its location clause, copied word for word.
+    - For violations, `sourceText` is the "Full Description" of each order number in HPD's data dictionary (C15, task 17.4).
     - _Requirements: 14.1, 17.7_
-  - [ ] 14.5 Run `pnpm test:conformance`, `pnpm test:glossary` and `pnpm check:privacy` until all pass
+  - [x] 14.5 Run `pnpm test:conformance`, `pnpm test:glossary` and `pnpm check:privacy` until all pass
     - Fix only files under `cities/nyc/`. A failure that needs a code change is a gap in the skeleton: stop and report it.
-    - Status: conformance and glossary pass for both mapped datasets. `pnpm check:privacy` reports the four `housing-violations` fixtures until that mapping exists.
+    - Done: conformance, glossary and privacy checks pass for all three datasets.
     - _Requirements: 17.6_
   - [x] 14.6 Run the `privacy-reviewer` agent on `cities/nyc/`, and the `plain-language-reviewer` agent on the glossary
     - Apply their findings. Record what they found in `docs/deployments/nyc.md`.
@@ -174,7 +174,23 @@ Property-test tasks are required. Every property test runs at least 200 cases.
   - [x] 15.3 Write decision records `docs/decisions/001` to `003` for the decisions listed in the design
     - _Requirements: all_
 
-- [ ] 16. Final check
-  - [ ] 16.1 Run `pnpm verify`, `pnpm test:conformance`, `pnpm test:glossary` and `pnpm check:privacy`
+- [x] 16. Final check
+  - [x] 16.1 Run `pnpm verify`, `pnpm test:conformance`, `pnpm test:glossary` and `pnpm check:privacy`
     - Confirm that every requirement in requirements.md is covered by at least one test. List the mapping in the Kiro log entry.
+    - _Requirements: all_
+
+- [x] 17. Optional description and New York housing violations (C15)
+  - [x] 17.1 Make `CivicRecord.description` and the mapping's `fields.description` optional, and require `category` in a mapping that maps no description
+    - The schema reports the missing category at `fields.description`.
+    - Unit tests: a mapping with neither is rejected at `fields.description`, and one with `category` and no description passes. The generators in `test/arbitraries.ts` also produce mappings with no description.
+    - _Requirements: 1.1, 1.4, 3.1, 3.8_
+  - [x] 17.2 Apply the `no-description` rule in step 7 of the normaliser
+    - Unit tests with New York violation rows: records have no `description`, and a row with no order number is rejected as `no-description`.
+    - _Requirements: 5.3, 5.10_
+  - [x] 17.3 Write `cities/nyc/housing-violations.mapping.json`, exactly as in the design's New York table
+    - _Requirements: 17.1, 17.2, 17.3_
+  - [x] 17.4 Draft glossary entries for the order numbers in the `housing-violations` sample, with `sourceText` from HPD's data dictionary
+    - 23 entries, each marked `"reviewed": false`.
+    - _Requirements: 14.1, 17.7, 17.8_
+  - [x] 17.5 Write C15 into `docs/build-spec.md`, the steering files and this spec, and write decision record `docs/decisions/004-wording-without-a-description-column.md`
     - _Requirements: all_

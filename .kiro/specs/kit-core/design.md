@@ -134,7 +134,7 @@ interface Mapping {
   fields: {
     sourceId: FieldRef;
     eventDate: FieldRef;
-    description: FieldRef;
+    description?: FieldRef;
     address?: FieldRef; locality?: FieldRef; postcode?: FieldRef;
     lat?: FieldRef; lon?: FieldRef;
     status?: FieldRef; closedDate?: FieldRef;
@@ -163,6 +163,7 @@ Schema rules beyond the types:
 - `join` and `first` list at least two columns. `separator` may be empty.
 - `firstYear` is an integer of 1800 or later. The schema does not read the clock, so conformance check 1 also requires `firstYear` to be no later than the current year in the city timezone. `staleAfterDays` is a positive integer.
 - `placeKind` is `building` → no `tradeName`. `placeKind` is `business` → no `unitCount` (requirement 3.6).
+- No `fields.description` → `fields.category` is required. Otherwise the problem is at the path `fields.description` (requirement 3.8, C15).
 - A value in more than one of the status lists, compared trimmed and case-insensitively, is an error that names the value (requirement 3.4).
 - Keys in a severity `map` that are equal when trimmed and case-folded are an error.
 - `recordUrlTemplate` placeholders have the form `{column}`. The template is filled with `x` for every placeholder and must then parse as an absolute `https` URL (requirement 3.5).
@@ -305,7 +306,9 @@ For each row, at position `i`:
 4. **Source ID.** Read `fields.sourceId` with `keepEmptyParts`. If it is missing → `no-source-id`.
 5. **Status.** Apply `mapStatus` to `fields.status`.
 6. **Dates.** Run the date checks above.
-7. **Description.** Read `fields.description`. If it is missing → `no-description`.
+7. **Description.** A record needs wording: its own description, or a category whose glossary entry gives the city's standard wording (C15).
+   - If the mapping names `fields.description`, read it. If it is missing → `no-description`.
+   - If the mapping names no description, read `fields.category`. If it is missing → `no-description`. The record has no `description`.
 8. **Numbers.** If `score` is present and not a number → `invalid-number`.
 9. **Build the record.**
    - `id` is `{city}:{datasetKey}:{sourceId}`.
@@ -457,9 +460,9 @@ All values come from `cities/nyc/fixtures/` and from live queries made on 2026-1
 | `eventDate` | `inspectiondate` | `received_date` | `inspection_date` |
 | `status` | `violationstatus`: open `Open`, closed `Close` | `problem_status`: open `OPEN`, closed `CLOSE` | none, so the default is `other` |
 | `closedDate` | `currentstatusdate` | `problem_status_date` | none |
-| `description` | pending (C14) | join of `major_category`, `minor_category`, `problem_code` with ` / ` | first of `violation_description`, `action` |
+| `description` | none (C15) | join of `major_category`, `minor_category`, `problem_code` with ` / ` | first of `violation_description`, `action` |
 | `category` | `ordernumber` | `major_category` | `violation_code` |
-| `result` / `grade` / `score` | none | `result` from `status_description` | `action` / `grade` / `score` |
+| `result` / `grade` / `score` | `result` from `currentstatus` | `result` from `status_description` | `action` / `grade` / `score` |
 | Severity | map on `class`: C high, B medium, A low, I info | `none`, with `type` as the city's label (C6) | map on `critical_flag`: Critical high, Not Critical low, Not Applicable info |
 | Address | join of `housenumber`, `streetname`; locality `boro`; postcode `zip` | join of `house_number`, `street_name`; locality `borough`; postcode `post_code` | join of `building`, `street`; locality `boro`; postcode `zipcode`; `tradeName` from `dba` |
 | `blockedFields` | `apartment`, `novdescription` | `apartment` | `phone` |
@@ -472,7 +475,7 @@ Reasons behind the less obvious choices:
 - **Restaurant placeholder date.** The 1900-01-01 date is rejected as `before-first-year`. The `detail` text names the value and the first year; the kit holds no city-specific wording. `docs/deployments/nyc.md` records that the city uses 1900-01-01 for establishments not yet inspected. The restaurant's place is still built (C11).
 - **Violation dates.** Invalid `inspectiondate` years such as 0217, 0219 and 0800, and the scattered rows before 1959, are rejected as `before-first-year`.
 - **Freshness and notices.** `freshness` and `notice` for each dataset are read from `fixtures/<datasetKey>.meta.json` and the dataset's live page during implementation. `staleAfterDays` is 7 for datasets that update daily.
-- **Violation descriptions.** A re-fetch of the sample with `novdescription` found a person's first name and part of a phone number in 2 of 42 rows. The column stays blocked, the sample stays without it, and the `housing-violations` mapping waits for the maintainer's decision on how violation wording is shown (C14).
+- **Violation wording.** A re-fetch of the sample with `novdescription` found a person's first name and part of a phone number in 2 of 42 rows. The column stays blocked, and the sample stays without it (C14). The `housing-violations` mapping maps no description, and its category is `ordernumber` (C15). Each record's wording comes from the reviewed glossary entry for its order number. The entry's `sourceText` is the "Full Description" for that order number in HPD's data dictionary: `HPD_Code_Violations_Data_Dictionary.xlsx`, "Order Number" tab, 417 order numbers, attached to the dataset at https://data.cityofnewyork.us/d/wvxf-dwi5. Each record links to its HPD Online building page for the full text. `result` is `currentstatus`, HPD's current status as published. Status still comes from `violationstatus`.
 
 ## Error handling
 
@@ -513,6 +516,7 @@ P9 and P10 are the `kit-core` half of build-spec property 11. The `portal-adapte
 
 Task 15 writes each of these as a record in `docs/decisions/`:
 
-1. Changes C1 to C14 to the build specification.
-2. The questions rules and their thresholds.
-3. `staleAfterDays` of 7 for datasets that update daily.
+1. Changes C1 to C14 to the build specification (`docs/decisions/001`).
+2. The questions rules and their thresholds (`002`).
+3. `staleAfterDays` of 7 for datasets that update daily (`003`).
+4. C15: wording from the reviewed glossary when a dataset has no safe description column (`004`).
