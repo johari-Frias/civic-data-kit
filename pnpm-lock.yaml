@@ -8,6 +8,9 @@ importers:
 
   .:
     devDependencies:
+      '@civic-data-kit/adapters':
+        specifier: workspace:*
+        version: link:skeleton/adapters
       '@civic-data-kit/core':
         specifier: workspace:*
         version: link:skeleton/core
@@ -29,6 +32,15 @@ importers:
       vitest:
         specifier: ^5.1.1
         version: 5.1.1(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15))
+
+  skeleton/adapters:
+    dependencies:
+      '@civic-data-kit/core':
+        specifier: workspace:*
+        version: link:../core
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
 
   skeleton/core:
     dependencies:

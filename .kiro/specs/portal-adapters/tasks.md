@@ -7,76 +7,76 @@ After every task:
 
 Property-test tasks are required. Every property test runs at least 200 cases. No test in `pnpm verify` uses the network. Take every option of Vitest, fast-check, zod, TypeScript and the platform `fetch` from the installed package's types or its official documentation, and every portal fact from "Verified facts" in design.md.
 
-- [ ] 1. Set up the adapters package
-  - [ ] 1.1 Create `skeleton/adapters` with `package.json`, `tsconfig.json` and `vitest.config.ts`
+- [x] 1. Set up the adapters package
+  - [x] 1.1 Create `skeleton/adapters` with `package.json`, `tsconfig.json` and `vitest.config.ts`
     - `package.json`: name `@civic-data-kit/adapters`, `"type": "module"`, exports `"."` → `./src/index.ts` and `"./node"` → `./src/node.ts`, dependencies `@civic-data-kit/core` (`workspace:*`) and zod, scripts `typecheck` and `test` as in core.
     - `tsconfig.json` extends `tsconfig.base.json` and adds the `DOM` library, so that `fetch`, `Response` and `AbortController` have the web platform's types. Include `src`, `test`, `live`, `scripts` and both Vitest config files.
     - `vitest.config.ts` defines the project `adapters` with `test/**/*.test.ts`. Confirm that the root `vitest.config.ts` picks it up.
     - Add `@civic-data-kit/adapters` as a `workspace:*` development dependency of the root package, because `scripts/save-snapshot.ts` imports it.
     - _Requirements: 1.1, 1.4, 1.5_
-  - [ ] 1.2 Create `src/index.ts` and a browser-safety test
+  - [x] 1.2 Create `src/index.ts` and a browser-safety test
     - The test checks that no file in `src` except `node.ts` imports `node:` modules or uses `require(`, `process.`, `Buffer` or `__dirname`, and that `index.ts` exports nothing from `node.ts`.
     - _Requirements: 1.5_
 
-- [ ] 2. Source blocks in core (C16, C17)
-  - [ ] 2.1 Change `skeleton/core/src/mapping.ts`: the `source` union, `SourceSchema` and the three member types, with the rules in design.md
+- [x] 2. Source blocks in core (C16, C17)
+  - [x] 2.1 Change `skeleton/core/src/mapping.ts`: the `source` union, `SourceSchema` and the three member types, with the rules in design.md
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
-  - [ ] 2.2 Unit tests, one per rule, each naming the field
+  - [x] 2.2 Unit tests, one per rule, each naming the field
     - Cover a trailing slash, a query, a fragment, `http`, an upper-case UUID, a URL not ending in `/FeatureServer`, a negative or fractional `layerId`, and an unknown key.
     - Confirm that the three New York mappings still pass `pnpm test:conformance`.
     - _Requirements: 2.1–2.6_
-  - [ ] 2.3 Extend the mapping generator in `skeleton/core/test/arbitraries.ts` to all three source forms, and run the core property tests
+  - [x] 2.3 Extend the mapping generator in `skeleton/core/test/arbitraries.ts` to all three source forms, and run the core property tests
     - _Requirements: 2.1_
 
-- [ ] 3. Shared building blocks
-  - [ ] 3.1 Write `src/types.ts` and `src/errors.ts`: the interface, the query schemas, `AdapterContext`, `PortalError` and its problem codes
+- [x] 3. Shared building blocks
+  - [x] 3.1 Write `src/types.ts` and `src/errors.ts`: the interface, the query schemas, `AdapterContext`, `PortalError` and its problem codes
     - Messages follow the rule in design.md: no response bodies, row values, search text, query strings or tokens.
     - _Requirements: 1.1, 3.3, 4.4, 8.4_
-  - [ ] 3.2 Write `src/rows.ts`: `toRawRow`, the plain-identifier rule and query validation
+  - [x] 3.2 Write `src/rows.ts`: `toRawRow`, the plain-identifier rule and query validation
     - Unit tests include a column named like Socrata's `:@computed_region_…` columns, refused as `invalid-query` and named (decision 14 in design.md).
     - _Requirements: 3.2, 3.3, 4.1, 4.2_
-  - [ ] 3.3 Write `src/queries.ts`: `placeColumns`, `rowQueryFor` and `searchQueryFor`
+  - [x] 3.3 Write `src/queries.ts`: `placeColumns`, `rowQueryFor` and `searchQueryFor`
     - _Requirements: 1.3, 6.4_
-  - [ ] 3.4 Write `src/column-types.ts` with the table in design.md, and unit tests for every row of it
+  - [x] 3.4 Write `src/column-types.ts` with the table in design.md, and unit tests for every row of it
     - _Requirements: 7.1_
-  - [ ] 3.5 Write `src/http.ts`: `getJson`, `INTERACTIVE_RETRY`, `BATCH_RETRY`, the timeout, `Retry-After` in seconds and as an HTTP date, and the outcome table
+  - [x] 3.5 Write `src/http.ts`: `getJson`, `INTERACTIVE_RETRY`, `BATCH_RETRY`, the timeout, `Retry-After` in seconds and as an HTTP date, and the outcome table
     - `sleep`, `random` and `now` come from the context, so tests control time.
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
-  - [ ] 3.6 Unit tests for `http.ts`
+  - [x] 3.6 Unit tests for `http.ts`
     - Each retried status, Socrata's 202, a network error, a timeout, `Retry-After` within and above the limit and as an HTTP date, a Socrata 429 with and without `Retry-After`, an ArcGIS error object with code 400 and `messageCode` `GWM_0026` handled as an ordinary error with one attempt (decision 6 in design.md), a body that is not JSON, an endpoint without its query string, and a token that never appears in a message.
     - _Requirements: 3.6, 4.4, 8.1–8.5, 8.7_
-  - [ ] 3.7 Property test PA5: retries stay within their limits
+  - [x] 3.7 Property test PA5: retries stay within their limits
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
-  - [ ] 3.8 Write `src/search.ts`: `cleanSearchText`, `buildSearchPlan` and `evaluatePlan`
+  - [x] 3.8 Write `src/search.ts`: `cleanSearchText`, `buildSearchPlan` and `evaluatePlan`
     - _Requirements: 6.1, 6.2, 6.3, 6.4_
-  - [ ] 3.9 Unit tests for `search.ts`
+  - [x] 3.9 Unit tests for `search.ts`
     - A New York join with a house number, a street name alone, a house number alone, a single address column, a `first` list, a business trade name, a `number` first column with and without a whole-number word, accents, apostrophes, a 101-character input, and text that cleans to nothing.
     - _Requirements: 6.1–6.5_
-  - [ ] 3.10 Write `src/paging.ts`: the paging loop and the version check
+  - [x] 3.10 Write `src/paging.ts`: the paging loop and the version check
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
 
-- [ ] 4. Test infrastructure
-  - [ ] 4.1 Write `test/dialects.ts`: parsers for Socrata `$where`, CKAN SQL and ArcGIS `where` as the builders emit them, with unit tests
+- [x] 4. Test infrastructure
+  - [x] 4.1 Write `test/dialects.ts`: parsers for Socrata `$where`, CKAN SQL and ArcGIS `where` as the builders emit them, with unit tests
     - The CKAN parser treats a backslash before a quote as an error, as CKAN does (V31).
     - _Requirements: 6.6_
-  - [ ] 4.2 Write `test/fake-fetch.ts`, with unit tests
+  - [x] 4.2 Write `test/fake-fetch.ts`, with unit tests
     - It matches method, origin, path and the multiset of query parameters, fails the test on any other request, and fails on any token the test did not set.
     - _Requirements: 12.1_
-  - [ ] 4.3 Write `test/fake-portals.ts`, with unit tests
+  - [x] 4.3 Write `test/fake-portals.ts`, with unit tests
     - Each fake encodes values as its portal does (V18, V30, V39), applies its page cap and last-page signal, carries a dataset version, and can inject status codes, `Retry-After`, malformed bodies, repeated rows and changes between requests.
-    - The ArcGIS fake states UTC as its date time reference in the form recorded in task 8.2, and can leave it out.
+    - The ArcGIS fake states UTC as its date time reference in the form read from the live Detroit layer document (V47 in design.md), and can leave it out. Task 8.2 confirms that form against the recorded layer document.
     - _Requirements: 5.2, 12.1, 13.4_
-  - [ ] 4.4 Write `test/arbitraries.ts`
+  - [x] 4.4 Write `test/arbitraries.ts`
     - Logical tables, mappings that differ only in `source`, row and search queries, adversarial text, and blocked fields holding generated person-like names, phone numbers and email addresses.
     - _Requirements: 12.5_
 
-- [ ] 5. Fixture recorder and privacy check
-  - [ ] 5.1 Write `skeleton/adapters/scripts/record-fixtures.ts`, the empty `test/fixtures/plan.json`, and the root command `fixtures:record`
+- [x] 5. Fixture recorder and privacy check
+  - [x] 5.1 Write `skeleton/adapters/scripts/record-fixtures.ts`, the empty `test/fixtures/plan.json`, and the root command `fixtures:record`
     - Follow "Recorded fixtures" in design.md: the reductions, the refusals and the output. It prints no row values.
     - The recorder takes the adapter for each plan entry from `src/adapters.ts`. Create that file here with an empty registry. Tasks 6.1, 7.1 and 8.1 each register their adapter, and task 9.1 finishes it.
     - Unit tests run the recorder against the fake portals and check every reduction and every refusal.
     - _Requirements: 4.3, 12.2_
-  - [ ] 5.2 Extend `scripts/privacy.ts` to `skeleton/adapters/test/fixtures/`, with tests on temporary folders
+  - [x] 5.2 Extend `scripts/privacy.ts` to `skeleton/adapters/test/fixtures/`, with tests on temporary folders
     - Plant a fixture with a blocked key, one with an email address, one whose URL names a blocked field, one with a token parameter, one with no mapping, and a column list with an unblocked personal-looking column. Each must be reported.
     - Widen the `privacy-check` hook's matcher in `.kiro/hooks/kit.json` to include `skeleton/adapters`.
     - _Requirements: 12.3_

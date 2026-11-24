@@ -129,7 +129,10 @@ interface Mapping {
   kind: RecordKind;
   app: "lease-check" | "inspection-finder";
   placeKind: "building" | "business";
-  source: { portal: "socrata"; domain: string; id: string; landingUrl: string };
+  source:                                                                              // portal-adapters C16, C17
+    | { portal: "socrata"; domain: string; id: string; landingUrl: string }
+    | { portal: "ckan"; baseUrl: string; resourceId: string; landingUrl: string }
+    | { portal: "arcgis"; serviceUrl: string; layerId: number; landingUrl: string };
   place: { idScheme: string; idField: string; officialIds?: Record<string, string> };  // C1
   fields: {
     sourceId: FieldRef;
@@ -159,7 +162,7 @@ interface Mapping {
 
 Schema rules beyond the types:
 
-- `source.id` matches Socrata's `^[a-z0-9]{4}-[a-z0-9]{4}$`. `source.domain` is a bare host name. `landingUrl` is an absolute `https` URL. The `portal-adapters` spec adds the `ckan` and `arcgis` forms.
+- `source.id` matches Socrata's `^[a-z0-9]{4}-[a-z0-9]{4}$`. `source.domain` is a bare host name. `landingUrl` is an absolute `https` URL. The `portal-adapters` spec added the `ckan` and `arcgis` forms (C16, C17); their rules are in "Source blocks" in `.kiro/specs/portal-adapters/design.md`. `SourceSchema` and the three member schemas are exported. The normaliser reads only `source.landingUrl`, which every form has.
 - `join` and `first` list at least two columns. `separator` may be empty.
 - `firstYear` is an integer of 1800 or later. The schema does not read the clock, so conformance check 1 also requires `firstYear` to be no later than the current year in the city timezone. `staleAfterDays` is a positive integer.
 - `placeKind` is `building` → no `tradeName`. `placeKind` is `business` → no `unitCount` (requirement 3.6).
@@ -487,7 +490,7 @@ Reasons behind the less obvious choices:
 
 - **Unit tests** cover every module: hand-picked edge cases plus real rows from the New York fixtures.
 - **Property tests** use fast-check with at least 200 runs each. Every property below has its own test, named after it. Generators in `test/arbitraries.ts` produce:
-  - valid mappings over a synthetic column set, including every `FieldRef` form and both severity rules;
+  - valid mappings over a synthetic column set, including every `FieldRef` form, both severity rules and all three `source` forms (added by `portal-adapters`, task 2.3);
   - raw rows with messy values: whitespace, empty strings, `null`, numbers, objects, Unicode, invalid and future dates, the 1900 placeholder, years before `firstYear`, and blocked fields holding generated person-like names;
   - batches that contain repeated rows.
 - **Conformance and glossary suites** run on the real `cities/` folder.

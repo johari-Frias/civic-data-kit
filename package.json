@@ -16,9 +16,11 @@
     "test:conformance": "vitest --run conformance",
     "test:glossary": "vitest --run glossary",
     "check:privacy": "tsx scripts/check-privacy.ts",
+    "fixtures:record": "tsx skeleton/adapters/scripts/record-fixtures.ts",
     "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
+    "@civic-data-kit/adapters": "workspace:*",
     "@civic-data-kit/core": "workspace:*",
     "@types/node": "^26.6.6",
     "fast-check": "^4.11.0",

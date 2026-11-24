@@ -57,6 +57,65 @@ export function templateColumns(template: string): string[] {
   return [...template.matchAll(PLACEHOLDER_RE)].map((m) => m[1] as string);
 }
 
+const LandingUrl = z.string().refine(isHttpsUrl, { message: "must be an absolute https URL" });
+
+/**
+ * An absolute `https` URL with no user name, password, query or fragment, which passes `more`.
+ * `more` returns the message for its own rule, or undefined when the URL passes it.
+ */
+function serviceUrl(more: (url: URL, text: string) => string | undefined) {
+  return z.string().superRefine((text, ctx) => {
+    let url: URL;
+    try {
+      url = new URL(text);
+    } catch {
+      ctx.addIssue({ code: "custom", message: "must be an absolute https URL" });
+      return;
+    }
+    const problems: string[] = [];
+    if (url.protocol !== "https:") problems.push("must be an absolute https URL");
+    if (url.username !== "" || url.password !== "") problems.push("must not hold a user name or password");
+    if (url.search !== "" || text.includes("?")) problems.push("must not have a query");
+    if (url.hash !== "" || text.includes("#")) problems.push("must not have a fragment");
+    const extra = more(url, text);
+    if (extra !== undefined) problems.push(extra);
+    for (const message of problems) ctx.addIssue({ code: "custom", message });
+  });
+}
+
+/** The Socrata source block, unchanged from kit-core. */
+export const SocrataSourceSchema = z.strictObject({
+  portal: z.literal("socrata"),
+  domain: z.string().regex(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/, { message: "must be a bare host name" }),
+  id: z.string().regex(/^[a-z0-9]{4}-[a-z0-9]{4}$/, { message: "must be a Socrata dataset ID such as abcd-1234" }),
+  landingUrl: LandingUrl,
+});
+
+/** The CKAN source block (C16). Requests go to `{baseUrl}/api/3/action/{action}`. */
+export const CkanSourceSchema = z.strictObject({
+  portal: z.literal("ckan"),
+  baseUrl: serviceUrl((_url, text) => (text.endsWith("/") ? "must not end in /" : undefined)),
+  resourceId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/, {
+    message: "must be a CKAN resource ID written as a lower-case UUID",
+  }),
+  landingUrl: LandingUrl,
+});
+
+/** The ArcGIS source block (C17). Requests go to `{serviceUrl}/{layerId}` and `{serviceUrl}/{layerId}/query`. */
+export const ArcgisSourceSchema = z.strictObject({
+  portal: z.literal("arcgis"),
+  serviceUrl: serviceUrl((url) => (url.pathname.endsWith("/FeatureServer") ? undefined : "must be a FeatureServer URL: its path must end in /FeatureServer")),
+  layerId: z.int({ message: "must be a whole number of 0 or more" }).min(0, { message: "must be a whole number of 0 or more" }),
+  landingUrl: LandingUrl,
+});
+
+/** Where a dataset lives. The form is chosen by `portal`; this schema chooses no behaviour. */
+export const SourceSchema = z.discriminatedUnion("portal", [SocrataSourceSchema, CkanSourceSchema, ArcgisSourceSchema]);
+
+export type SocrataSource = z.infer<typeof SocrataSourceSchema>;
+export type CkanSource = z.infer<typeof CkanSourceSchema>;
+export type ArcgisSource = z.infer<typeof ArcgisSourceSchema>;
+
 const BaseMappingSchema = z.strictObject({
   schemaVersion: z.literal(1),
   city: Key,
@@ -64,12 +123,7 @@ const BaseMappingSchema = z.strictObject({
   kind: RecordKindSchema,
   app: AppSchema,
   placeKind: PlaceKindSchema,
-  source: z.strictObject({
-    portal: z.literal("socrata"),
-    domain: z.string().regex(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/, { message: "must be a bare host name" }),
-    id: z.string().regex(/^[a-z0-9]{4}-[a-z0-9]{4}$/, { message: "must be a Socrata dataset ID such as abcd-1234" }),
-    landingUrl: z.string().refine(isHttpsUrl, { message: "must be an absolute https URL" }),
-  }),
+  source: SourceSchema,
   place: z.strictObject({
     idScheme: Key.refine((s) => s !== "addr", { message: '"addr" is kept for address-based place IDs' }),
     idField: Column,

@@ -122,6 +122,21 @@ export const severityRuleArb = severityRule;
 
 const opt = <T>(arb: fc.Arbitrary<T>): fc.Arbitrary<T | undefined> => fc.option(arb, { nil: undefined });
 
+/** The landing page every generated source block links to, whatever its portal. */
+export const LANDING_URL = "https://data.example.org/d/abcd-1234";
+
+/** Source blocks in all three forms (C16, C17). The normaliser reads only `landingUrl`. */
+export const sourceArb: fc.Arbitrary<Mapping["source"]> = fc.oneof(
+  fc.constant({ portal: "socrata" as const, domain: "data.example.org", id: "abcd-1234", landingUrl: LANDING_URL }),
+  fc.uuid().map((resourceId) => ({ portal: "ckan" as const, baseUrl: "https://ckan.example.org", resourceId, landingUrl: LANDING_URL })),
+  fc.nat({ max: 20 }).map((layerId) => ({
+    portal: "arcgis" as const,
+    serviceUrl: "https://services.example.org/arcgis/rest/services/things/FeatureServer",
+    layerId,
+    landingUrl: LANDING_URL,
+  })),
+);
+
 /** Valid mappings over the synthetic column set, using every field reference form. */
 export const mappingArb: fc.Arbitrary<Mapping> = fc
   .record({
@@ -147,6 +162,7 @@ export const mappingArb: fc.Arbitrary<Mapping> = fc
     severity: severityRule,
     template: opt(fc.constantFrom("https://example.org/r/{c_id}", "https://example.org/p/{c_pid}/x")),
     firstYear: fc.integer({ min: 1995, max: 2015 }),
+    source: sourceArb,
   })
   .map((r) => {
     const fields: Record<string, unknown> = {
@@ -175,7 +191,7 @@ export const mappingArb: fc.Arbitrary<Mapping> = fc
         kind: "violation",
         app: "lease-check",
         placeKind: r.placeKind,
-        source: { portal: "socrata", domain: "data.example.org", id: "abcd-1234", landingUrl: "https://data.example.org/d/abcd-1234" },
+        source: r.source,
         place: { idScheme: "pid", idField: "c_pid", officialIds: r.officialIds ? { bin: "c_bin" } : undefined },
         fields,
         status: r.statusRules,

@@ -1,0 +1,20 @@
+{
+  "name": "@civic-data-kit/adapters",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Socrata, CKAN and ArcGIS adapters behind one interface, the live driver and its snapshots.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "@civic-data-kit/core": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

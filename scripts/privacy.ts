@@ -1,9 +1,10 @@
 /**
  * The privacy check behind `pnpm check:privacy`. It looks for personal data in
- * everything saved under cities/: fixtures, snapshots and mapping files.
+ * everything saved under cities/ (fixtures, snapshots and mapping files) and in the
+ * adapter fixtures under skeleton/adapters/test/fixtures/.
  */
 import { existsSync, readdirSync, statSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, join, sep } from "node:path";
 import { columnReferences, parseMapping } from "@civic-data-kit/core";
 import { readJson, repoPath } from "@civic-data-kit/core/cities";
 
@@ -86,8 +87,169 @@ interface DatasetInfo {
   reviewed: Set<string>;
 }
 
-/** Runs every privacy check over cities/ under `root`. */
+/** The personal-looking and free-text rules for a saved column list, against its mapping's blocked and reviewed columns. */
+function columnListFindings(file: string, dataset: string, columns: unknown, info: DatasetInfo): Finding[] {
+  if (!Array.isArray(columns)) return [{ file, dataset, message: "must be an array of { fieldName, name, dataTypeName }" }];
+  const findings: Finding[] = [];
+  for (const column of columns as Array<{ fieldName?: unknown; name?: unknown; dataTypeName?: unknown }>) {
+    const fieldName = typeof column.fieldName === "string" ? column.fieldName : "";
+    const display = typeof column.name === "string" ? column.name : "";
+    const type = typeof column.dataTypeName === "string" ? column.dataTypeName : "";
+    if (info.blocked.has(fieldName) || info.reviewed.has(fieldName)) continue;
+    const why = looksPersonal(fieldName) || looksPersonal(display) ? "looks personal" : looksFreeText(fieldName, display, type) ? "is free text" : undefined;
+    if (why !== undefined) {
+      findings.push({
+        file,
+        dataset,
+        message: `column "${fieldName}" (${display}) ${why}. Add it to blockedFields, or to privacyReview with the reason it holds no personal data.`,
+      });
+    }
+  }
+  return findings;
+}
+
+/** Runs every privacy check over `cities/` and the adapter fixtures under `root`. */
 export function checkPrivacy(root: string): Finding[] {
+  return [...checkCities(root), ...checkAdapterFixtures(root)];
+}
+
+/** The adapter fixtures folder, from the repository root (portal-adapters design, "Recorded fixtures"). */
+export const ADAPTER_FIXTURES_DIR = "skeleton/adapters/test/fixtures";
+
+const MAPPING_PATH_RE = /^[A-Za-z0-9_.\-/]+\.mapping\.json$/;
+
+/** The blocked and reviewed columns of the mapping a fixture names by its path from the repository root. */
+function namedMapping(root: string, mappingPath: unknown): { info: DatasetInfo; dataset: string } | { problem: string } {
+  if (typeof mappingPath !== "string") return { problem: "names no mapping, so its blocked fields are unknown" };
+  if (!MAPPING_PATH_RE.test(mappingPath) || mappingPath.split("/").includes("..") || mappingPath.startsWith("/")) {
+    return { problem: `names the mapping ${JSON.stringify(mappingPath)}, which is not a path to a .mapping.json file in the repository, so its blocked fields are unknown` };
+  }
+  const json = readJson(root, join(root, ...mappingPath.split("/")));
+  if (!json.ok) return { problem: `names the mapping ${mappingPath}, which cannot be read, so its blocked fields are unknown: ${json.problem.message}` };
+  const parsed = parseMapping(json.value, mappingPath);
+  if (!parsed.ok) return { problem: `names the mapping ${mappingPath}, which does not match the mapping schema, so its blocked fields cannot be trusted` };
+  const m = parsed.value;
+  return { info: { blocked: new Set(m.blockedFields), reviewed: new Set((m.privacyReview ?? []).map((r) => r.column)) }, dataset: m.datasetKey };
+}
+
+/** Identifier-like words in a text, for matching blocked field names in URLs and plan arguments. */
+function words(text: string): string[] {
+  return text.split(/[^A-Za-z0-9_]+/).filter((w) => w !== "");
+}
+
+function namedBlockedFields(texts: readonly string[], blocked: ReadonlySet<string>): string[] {
+  const lower = new Map([...blocked].map((b) => [b.toLowerCase(), b]));
+  const found = new Set<string>();
+  for (const text of texts) for (const w of words(text)) if (lower.has(w.toLowerCase())) found.add(lower.get(w.toLowerCase()) as string);
+  return [...found].sort();
+}
+
+function strings(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(strings);
+  if (typeof value === "object" && value !== null) return Object.values(value).flatMap(strings);
+  return [];
+}
+
+/**
+ * The checks over `skeleton/adapters/test/fixtures/`: every recorded fixture must name a mapping that passes
+ * the schema; its body must hold no blocked key and no email address; its URL must not name a blocked field
+ * or carry a token parameter. The test mappings in `mappings/` must pass the schema, and each column list
+ * beside them is checked with the personal-looking and free-text rules. `plan.json` entries must name a
+ * mapping that passes the schema, and must not name a blocked field or hold an email address.
+ */
+export function checkAdapterFixtures(root: string): Finding[] {
+  const dir = join(root, ...ADAPTER_FIXTURES_DIR.split("/"));
+  if (!existsSync(dir)) return [];
+  const findings: Finding[] = [];
+  const mappingsDir = join(dir, "mappings");
+  const planPath = join(dir, "plan.json");
+
+  for (const path of jsonFiles(mappingsDir)) {
+    const file = repoPath(root, path);
+    const name = basename(path);
+    if (name.endsWith(".mapping.json")) {
+      const json = readJson(root, path);
+      if (!json.ok) {
+        findings.push({ file, message: `cannot be read, so its blocked fields are unknown: ${json.problem.message}` });
+        continue;
+      }
+      const parsed = parseMapping(json.value, file);
+      if (!parsed.ok) {
+        const detail = parsed.problems.map((p) => `${p.path}: ${p.message}`).join("; ");
+        findings.push({ file, message: `does not match the mapping schema, so its blocked fields cannot be trusted (${detail})` });
+      }
+    } else if (name.endsWith(".columns.json")) {
+      const mappingPath = repoPath(root, join(path, "..", `${name.slice(0, -".columns.json".length)}.mapping.json`));
+      const named = namedMapping(root, mappingPath);
+      if ("problem" in named) {
+        findings.push({ file, message: `belongs to no valid mapping file beside it, so its blocked fields are unknown (it ${named.problem})` });
+        continue;
+      }
+      const json = readJson(root, path);
+      if (!json.ok) findings.push({ file, dataset: named.dataset, message: json.problem.message });
+      else findings.push(...columnListFindings(file, named.dataset, json.value, named.info));
+    } else {
+      findings.push({ file, message: "is neither a mapping file nor a column list" });
+    }
+  }
+
+  if (existsSync(planPath)) {
+    const file = repoPath(root, planPath);
+    const json = readJson(root, planPath);
+    const entries = json.ok && typeof json.value === "object" && json.value !== null ? (json.value as { entries?: unknown }).entries : undefined;
+    if (!json.ok) findings.push({ file, message: json.problem.message });
+    else if (!Array.isArray(entries)) findings.push({ file, message: "must hold an entries list" });
+    else {
+      entries.forEach((entry: unknown, i) => {
+        const named = namedMapping(root, typeof entry === "object" && entry !== null ? (entry as { mapping?: unknown }).mapping : undefined);
+        if ("problem" in named) {
+          findings.push({ file, message: `entries[${i}] ${named.problem}` });
+          return;
+        }
+        const { mapping: _mapping, ...args } = entry as Record<string, unknown>;
+        for (const field of namedBlockedFields(strings(args), named.info.blocked)) findings.push({ file, dataset: named.dataset, message: `entries[${i}] names blocked field "${field}"` });
+      });
+      for (const at of findEmails(entries, "entries")) findings.push({ file, message: `contains an email address at ${at}` });
+    }
+  }
+
+  for (const path of jsonFiles(dir)) {
+    if (path === planPath || path.startsWith(`${mappingsDir}${sep}`)) continue;
+    const file = repoPath(root, path);
+    const json = readJson(root, path);
+    if (!json.ok) {
+      findings.push({ file, message: json.problem.message });
+      continue;
+    }
+    const fixture = json.value as { mapping?: unknown; request?: { url?: unknown } } | null;
+    const named = namedMapping(root, typeof fixture === "object" && fixture !== null ? fixture.mapping : undefined);
+    if ("problem" in named) {
+      findings.push({ file, message: named.problem });
+      continue;
+    }
+    const dataset = named.dataset;
+    for (const at of findKeys(json.value, named.info.blocked)) findings.push({ file, dataset, message: `contains blocked field at ${at}` });
+    for (const at of findEmails(json.value)) findings.push({ file, dataset, message: `contains an email address at ${at}` });
+    let url: URL | undefined;
+    try {
+      url = typeof fixture?.request?.url === "string" ? new URL(fixture.request.url) : undefined;
+    } catch {
+      url = undefined;
+    }
+    if (url === undefined) {
+      findings.push({ file, dataset, message: "has no valid request URL" });
+      continue;
+    }
+    const params = [...url.searchParams.entries()];
+    for (const [name] of params) if (/token/i.test(name)) findings.push({ file, dataset, message: `its URL carries the token parameter ${name}` });
+    for (const field of namedBlockedFields(params.flatMap(([n, v]) => [n, v]), named.info.blocked)) findings.push({ file, dataset, message: `its URL names blocked field "${field}"` });
+  }
+  return findings;
+}
+
+/** The checks over `cities/`. */
+function checkCities(root: string): Finding[] {
   const findings: Finding[] = [];
   const citiesDir = join(root, "cities");
   if (!existsSync(citiesDir)) return findings;
@@ -136,21 +298,7 @@ export function checkPrivacy(root: string): Finding[] {
         continue;
       }
       if (name === `${datasetKey}.columns.json`) {
-        if (!Array.isArray(json.value)) continue;
-        for (const column of json.value as Array<{ fieldName?: unknown; name?: unknown; dataTypeName?: unknown }>) {
-          const fieldName = typeof column.fieldName === "string" ? column.fieldName : "";
-          const display = typeof column.name === "string" ? column.name : "";
-          const type = typeof column.dataTypeName === "string" ? column.dataTypeName : "";
-          if (info.blocked.has(fieldName) || info.reviewed.has(fieldName)) continue;
-          const why = looksPersonal(fieldName) || looksPersonal(display) ? "looks personal" : looksFreeText(fieldName, display, type) ? "is free text" : undefined;
-          if (why !== undefined) {
-            findings.push({
-              file,
-              dataset: datasetKey,
-              message: `column "${fieldName}" (${display}) ${why}. Add it to blockedFields, or to privacyReview with the reason it holds no personal data.`,
-            });
-          }
-        }
+        if (Array.isArray(json.value)) findings.push(...columnListFindings(file, datasetKey, json.value, info));
         continue;
       }
       for (const at of findKeys(json.value, info.blocked)) findings.push({ file, dataset: datasetKey, message: `contains blocked field at ${at}` });
