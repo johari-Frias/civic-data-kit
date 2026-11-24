@@ -1,0 +1,7 @@
+packages:
+  - "skeleton/*"
+  - "apps/*"
+  - "services/*"
+  - "infra"
+allowBuilds:
+  esbuild: true

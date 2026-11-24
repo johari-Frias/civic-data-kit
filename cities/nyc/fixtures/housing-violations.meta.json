@@ -1,0 +1,29 @@
+{
+  "datasetKey": "housing-violations",
+  "id": "wvxf-dwi5",
+  "name": "Housing Maintenance Code Violations",
+  "attribution": "Department of Housing Preservation and Development (HPD)",
+  "attributionLink": "http://www.nyc.gov/html/hpd/html/pr/HPD-Open-Data.shtml",
+  "license": null,
+  "rowsUpdatedAt": "2026-11-23T16:04:21Z",
+  "createdAt": "2013-11-18T19:49:47Z",
+  "publicationDate": "2020-11-07T00:15:19Z",
+  "updateFrequency": "Daily",
+  "dateMadePublic": "2/14/2014",
+  "agency": "Department of Housing Preservation and Development (HPD)",
+  "provenance": "official",
+  "descriptionExcerpt": "Pursuant to New York City’s Housing Maintenance Code, the Department of Housing Preservation and Development (HPD) issues violations against conditions, in rental dwelling units and buildings, that have been verified to violate the New York City Housing Maintenance Code (HMC) or the New York State Multiple Dwelling Law (MDL).\r\nEach row in this dataset contains discrete information about one violation of the New York City Housing Maintenance Code or New York State Multiple Dwelling Law. Each violation is identified using a unique Violation ID. These Laws are in place to provide requirements for",
+  "descriptionCaveats": [
+    "An open violation is a violation which is still active on the Department records.",
+    "The property owner may or may not have corrected the physical condition if the status is open."
+  ],
+  "landingUrl": "https://data.cityofnewyork.us/d/wvxf-dwi5",
+  "landingUrlResolvesTo": "https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Violations/wvxf-dwi5/about_data",
+  "landingPageLicenseText": "The license for this dataset is unspecified",
+  "attachments": [
+    "HPD_Code_Violations_Data_Dictionary.xlsx"
+  ],
+  "disclaimerOrTermsFields": [],
+  "portalTermsOfUseUrl": "https://www.nyc.gov/main/terms-of-use",
+  "note": "No license, disclaimer or terms-of-use field in /api/views/{id}.json (license/licenseId absent). descriptionCaveats are verbatim sentences from the description. landingPageLicenseText is from the rendered landing page (Licensing and Attribution section; absent on the restaurant page). portalTermsOfUseUrl is where the data.cityofnewyork.us footer link https://www1.nyc.gov/home/terms-of-use.page redirects (HTTP 200)."
+}

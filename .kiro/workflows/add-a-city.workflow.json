@@ -1,0 +1,41 @@
+{
+  "name": "add-a-city",
+  "description": "Adds a city to the Civic Data Kit: discover datasets, draft mappings, run conformance, review privacy and draft the glossary, repeating until all checks pass. Follows docs/build-spec.md section 19.",
+  "inputs": {
+    "city": "prompt"
+  },
+  "steps": [
+    {
+      "type": "step",
+      "id": "discover-and-map",
+      "agent": "data-detective",
+      "prompt": "Add the city {{city}} to the Civic Data Kit, following docs/build-spec.md section 19 steps 1 to 4 and .kiro/steering/city-mapping.md. Create cities/{{city}}/city.json with the portal's own terms link and disclaimer copied exactly. For each purpose (housing records for lease-check, restaurant inspections for inspection-finder), find the dataset with the MCP server or the portal's catalogue. Read its real column list. Save cities/{{city}}/fixtures/<datasetKey>.columns.json and cities/{{city}}/fixtures/<datasetKey>.sample.json with blocked fields removed. Draft cities/{{city}}/<datasetKey>.mapping.json, quoting the column you found for every field and listing every column that could hold a person's name or contact details under blockedFields. Never write a column you did not see in the column list. Only write files under cities/{{city}}/. End with a list of the files you wrote, the dataset IDs and any fact you could not verify."
+    },
+    {
+      "type": "repeat",
+      "id": "check-until-clean",
+      "maxIterations": 5,
+      "onMaxIterations": "pause",
+      "steps": [
+        {
+          "type": "step",
+          "id": "conformance",
+          "agent": "data-detective",
+          "prompt": "Run `pnpm test:conformance` for the city {{city}}. If it fails, fix the cause and run it again until it passes. Fix only files under cities/{{city}}/. Never change code, tests or files outside cities/{{city}}/. If a failure can only be fixed outside cities/{{city}}/, stop and report it as a skeleton gap. Never write a column you did not see in the saved column list. Report the final test output and every change you made. Previous step output: {{previous.output}}"
+        },
+        {
+          "type": "step",
+          "id": "privacy-review",
+          "agent": "privacy-reviewer",
+          "prompt": "Review everything under cities/{{city}}/ (city.json, every mapping file, glossary.json, fixtures and snapshots) for person names, missing blocked fields, blocked fields used in mappings and blocked values saved in fixtures. Report each finding with file, line, rule broken and the recommended fix. Do not edit files. If there are no findings, reply \"No findings.\". Conformance result: {{previous.output}}"
+        },
+        {
+          "type": "step",
+          "id": "draft-glossary",
+          "agent": "data-detective",
+          "prompt": "First fix every privacy finding below, editing only files under cities/{{city}}/. Then draft cities/{{city}}/glossary.json with one entry for every category in the saved samples in cities/{{city}}/fixtures/, in English and Spanish, using the official wording as the only source and following the glossary.json format in .kiro/steering/city-mapping.md. Mark every entry \"reviewed\": false. Never set \"reviewed\": true. Keep any existing entries. Then run `pnpm test:conformance` and `pnpm test:glossary` and report both outputs. End your reply with ALL CHECKS PASS only if both commands passed and there were no privacy findings. Otherwise end with CHECKS FAILING and list what remains. Privacy review: {{previous.output}}"
+        }
+      ]
+    }
+  ]
+}

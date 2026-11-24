@@ -1,0 +1,428 @@
+{
+  "action": [
+    {
+      "value": "Violations were cited in the following area(s).",
+      "count": 274764
+    },
+    {
+      "value": "Establishment Closed by DOHMH. Violations were cited in the following area(s) and those requiring immediate action were addressed.",
+      "count": 11011
+    },
+    {
+      "value": null,
+      "count": 4085
+    },
+    {
+      "value": "No violations were recorded at the time of this inspection.",
+      "count": 2965
+    },
+    {
+      "value": "Establishment re-opened by DOHMH.",
+      "count": 1600
+    },
+    {
+      "value": "Establishment re-closed by DOHMH.",
+      "count": 1246
+    }
+  ],
+  "critical_flag": [
+    {
+      "value": "Critical",
+      "count": 154457
+    },
+    {
+      "value": "Not Critical",
+      "count": 132252
+    },
+    {
+      "value": "Not Applicable",
+      "count": 8962
+    }
+  ],
+  "grade": [
+    {
+      "value": null,
+      "count": 150780
+    },
+    {
+      "value": "A",
+      "count": 97899
+    },
+    {
+      "value": "B",
+      "count": 17809
+    },
+    {
+      "value": "C",
+      "count": 12821
+    },
+    {
+      "value": "N",
+      "count": 10441
+    },
+    {
+      "value": "Z",
+      "count": 5238
+    },
+    {
+      "value": "P",
+      "count": 683
+    }
+  ],
+  "inspection_type": [
+    {
+      "value": "Cycle Inspection / Initial Inspection",
+      "count": 158409
+    },
+    {
+      "value": "Cycle Inspection / Re-inspection",
+      "count": 56570
+    },
+    {
+      "value": "Pre-permit (Operational) / Initial Inspection",
+      "count": 40113
+    },
+    {
+      "value": "Pre-permit (Operational) / Re-inspection",
+      "count": 10387
+    },
+    {
+      "value": "Administrative Miscellaneous / Initial Inspection",
+      "count": 9646
+    },
+    {
+      "value": null,
+      "count": 4085
+    },
+    {
+      "value": "Pre-permit (Non-operational) / Initial Inspection",
+      "count": 3396
+    },
+    {
+      "value": "Cycle Inspection / Reopening Inspection",
+      "count": 2404
+    },
+    {
+      "value": "Cycle Inspection / Compliance Inspection",
+      "count": 1898
+    },
+    {
+      "value": "Pre-permit (Operational) / Compliance Inspection",
+      "count": 1749
+    },
+    {
+      "value": "Administrative Miscellaneous / Re-inspection",
+      "count": 1712
+    },
+    {
+      "value": "Inter-Agency Task Force / Initial Inspection",
+      "count": 1397
+    },
+    {
+      "value": "Pre-permit (Operational) / Reopening Inspection",
+      "count": 904
+    },
+    {
+      "value": "Smoke-Free Air Act / Initial Inspection",
+      "count": 640
+    },
+    {
+      "value": "Pre-permit (Non-operational) / Re-inspection",
+      "count": 527
+    },
+    {
+      "value": "Calorie Posting / Initial Inspection",
+      "count": 488
+    },
+    {
+      "value": "Trans Fat / Initial Inspection",
+      "count": 428
+    },
+    {
+      "value": "Pre-permit (Operational) / Second Compliance Inspection",
+      "count": 158
+    },
+    {
+      "value": "Administrative Miscellaneous / Compliance Inspection",
+      "count": 141
+    },
+    {
+      "value": "Cycle Inspection / Second Compliance Inspection",
+      "count": 90
+    },
+    {
+      "value": "Sodium Warning / Initial Inspection",
+      "count": 83
+    },
+    {
+      "value": "Calorie Posting / Re-inspection",
+      "count": 81
+    },
+    {
+      "value": "Pre-permit (Non-operational) / Compliance Inspection",
+      "count": 69
+    },
+    {
+      "value": "Smoke-Free Air Act / Re-inspection",
+      "count": 68
+    },
+    {
+      "value": "Administrative Miscellaneous / Reopening Inspection",
+      "count": 65
+    },
+    {
+      "value": "Trans Fat / Re-inspection",
+      "count": 63
+    },
+    {
+      "value": "Accelerated Inspection Program / Second Compliance Inspection",
+      "count": 20
+    },
+    {
+      "value": "Accelerated Inspection Program / Initial Inspection",
+      "count": 19
+    },
+    {
+      "value": "Administrative Miscellaneous / Second Compliance Inspection",
+      "count": 16
+    },
+    {
+      "value": "Pre-permit (Non-operational) / Second Compliance Inspection",
+      "count": 14
+    }
+  ],
+  "boro": [
+    {
+      "value": "Manhattan",
+      "count": 109453
+    },
+    {
+      "value": "Brooklyn",
+      "count": 74615
+    },
+    {
+      "value": "Queens",
+      "count": 74358
+    },
+    {
+      "value": "Bronx",
+      "count": 27559
+    },
+    {
+      "value": "Staten Island",
+      "count": 9407
+    },
+    {
+      "value": "0",
+      "count": 279
+    }
+  ],
+  "crosstab_grade_critical_flag": [
+    {
+      "grade": "A",
+      "critical_flag": "Critical",
+      "count": 44054
+    },
+    {
+      "grade": "A",
+      "critical_flag": "Not Applicable",
+      "count": 384
+    },
+    {
+      "grade": "A",
+      "critical_flag": "Not Critical",
+      "count": 53461
+    },
+    {
+      "grade": "B",
+      "critical_flag": "Critical",
+      "count": 11001
+    },
+    {
+      "grade": "B",
+      "critical_flag": "Not Critical",
+      "count": 6808
+    },
+    {
+      "grade": "C",
+      "critical_flag": "Critical",
+      "count": 8238
+    },
+    {
+      "grade": "C",
+      "critical_flag": "Not Applicable",
+      "count": 47
+    },
+    {
+      "grade": "C",
+      "critical_flag": "Not Critical",
+      "count": 4536
+    },
+    {
+      "grade": "N",
+      "critical_flag": "Critical",
+      "count": 6212
+    },
+    {
+      "grade": "N",
+      "critical_flag": "Not Applicable",
+      "count": 39
+    },
+    {
+      "grade": "N",
+      "critical_flag": "Not Critical",
+      "count": 4190
+    },
+    {
+      "grade": "P",
+      "critical_flag": "Critical",
+      "count": 110
+    },
+    {
+      "grade": "P",
+      "critical_flag": "Not Applicable",
+      "count": 98
+    },
+    {
+      "grade": "P",
+      "critical_flag": "Not Critical",
+      "count": 475
+    },
+    {
+      "grade": "Z",
+      "critical_flag": "Critical",
+      "count": 3021
+    },
+    {
+      "grade": "Z",
+      "critical_flag": "Not Applicable",
+      "count": 121
+    },
+    {
+      "grade": "Z",
+      "critical_flag": "Not Critical",
+      "count": 2096
+    },
+    {
+      "grade": null,
+      "critical_flag": "Critical",
+      "count": 81821
+    },
+    {
+      "grade": null,
+      "critical_flag": "Not Applicable",
+      "count": 8273
+    },
+    {
+      "grade": null,
+      "critical_flag": "Not Critical",
+      "count": 60686
+    }
+  ],
+  "facts": {
+    "queriedAt": "2026-11-23T20:04:41Z",
+    "totalRows": 295671,
+    "distinctCamisCount": 31582,
+    "minInspectionDate": "1900-01-01T00:00:00.000",
+    "maxInspectionDate": "2026-11-19T00:00:00.000",
+    "inspectionDateNullCount": 0,
+    "placeholderInspectionDate": "1900-01-01T00:00:00.000",
+    "placeholderRowCount": 4085,
+    "placeholderCamisCount": 4085,
+    "placeholderRowsByActionGradeCritical": [
+      {
+        "action": null,
+        "grade": null,
+        "critical_flag": "Not Applicable",
+        "count": 4085
+      }
+    ],
+    "minInspectionDateExcludingPlaceholder": "2007-08-10T09:06:00.000",
+    "inspectionDateYearCounts": [
+      {
+        "value": "1900",
+        "count": 4085
+      },
+      {
+        "value": "2007",
+        "count": 51
+      },
+      {
+        "value": "2008",
+        "count": 29
+      },
+      {
+        "value": "2009",
+        "count": 4
+      },
+      {
+        "value": "2010",
+        "count": 13
+      },
+      {
+        "value": "2011",
+        "count": 6
+      },
+      {
+        "value": "2012",
+        "count": 6
+      },
+      {
+        "value": "2013",
+        "count": 2
+      },
+      {
+        "value": "2014",
+        "count": 12
+      },
+      {
+        "value": "2015",
+        "count": 9
+      },
+      {
+        "value": "2016",
+        "count": 147
+      },
+      {
+        "value": "2017",
+        "count": 244
+      },
+      {
+        "value": "2018",
+        "count": 324
+      },
+      {
+        "value": "2019",
+        "count": 474
+      },
+      {
+        "value": "2020",
+        "count": 138
+      },
+      {
+        "value": "2021",
+        "count": 180
+      },
+      {
+        "value": "2022",
+        "count": 5709
+      },
+      {
+        "value": "2023",
+        "count": 35313
+      },
+      {
+        "value": "2024",
+        "count": 75243
+      },
+      {
+        "value": "2025",
+        "count": 85303
+      },
+      {
+        "value": "2026",
+        "count": 88379
+      }
+    ]
+  }
+}

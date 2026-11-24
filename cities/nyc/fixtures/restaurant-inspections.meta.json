@@ -1,0 +1,32 @@
+{
+  "datasetKey": "restaurant-inspections",
+  "id": "43nn-pn8j",
+  "name": "DOHMH New York City Restaurant Inspection Results",
+  "attribution": "Department of Health and Mental Hygiene (DOHMH)",
+  "attributionLink": null,
+  "license": null,
+  "rowsUpdatedAt": "2026-11-23T23:06:06Z",
+  "createdAt": "2014-08-01T19:10:59Z",
+  "publicationDate": "2025-10-17T15:43:41Z",
+  "updateFrequency": "Daily",
+  "dateMadePublic": "7/10/2015",
+  "agency": "Department of Health and Mental Hygiene (DOHMH)",
+  "provenance": "official",
+  "descriptionExcerpt": "The dataset contains every sustained or not yet adjudicated violation citation from every full or special program inspection conducted up to three years prior to the most recent inspection for restaurants and college cafeterias in an active status on the RECORD DATE (date of the data pull). When an inspection results in more than one violation, values for associated fields are repeated for each additional violation record.  Establishments are uniquely identified by their CAMIS (record ID) number. Keep in mind that thousands of restaurants start business and go out of business every year; only ",
+  "descriptionCaveats": [
+    "Keep in mind that thousands of restaurants start business and go out of business every year; only restaurants in an active status are included in the dataset.",
+    "Establishments with inspection date of 1/1/1900 are new establishments that have not yet received an inspection.",
+    "Because this dataset is compiled from several large administrative data systems, it contains some illogical values that could be a result of data entry or transfer errors.",
+    "Data may also be missing."
+  ],
+  "landingUrl": "https://data.cityofnewyork.us/d/43nn-pn8j",
+  "landingUrlResolvesTo": "https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j/about_data",
+  "landingPageLicenseText": null,
+  "attachments": [
+    "RestaurantInspectionDataDictionary_09242018.xlsx",
+    "About_NYC_Restaurant_Inspection_Data_on_NYC_OpenData_050222.docx"
+  ],
+  "disclaimerOrTermsFields": [],
+  "portalTermsOfUseUrl": "https://www.nyc.gov/main/terms-of-use",
+  "note": "No license, disclaimer or terms-of-use field in /api/views/{id}.json (license/licenseId absent). descriptionCaveats are verbatim sentences from the description. landingPageLicenseText is from the rendered landing page (Licensing and Attribution section; absent on the restaurant page). portalTermsOfUseUrl is where the data.cityofnewyork.us footer link https://www1.nyc.gov/home/terms-of-use.page redirects (HTTP 200)."
+}

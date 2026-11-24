@@ -1,0 +1,26 @@
+{
+  "datasetKey": "housing-complaints",
+  "id": "ygpa-z7cr",
+  "name": "Housing Maintenance Code Complaints and Problems",
+  "attribution": "Department of Housing Preservation & Development (HPD)",
+  "attributionLink": "https://hpdonline.nyc.gov/hpdonline/",
+  "license": null,
+  "rowsUpdatedAt": "2026-11-23T15:08:51Z",
+  "createdAt": "2022-11-04T14:00:24Z",
+  "publicationDate": "2023-05-19T19:05:06Z",
+  "updateFrequency": "Daily",
+  "dateMadePublic": "8/7/2023",
+  "agency": "Department of Housing Preservation and Development (HPD)",
+  "provenance": "official",
+  "descriptionExcerpt": "The Department of Housing Preservation and Development (HPD) records complaints that are made by the public for conditions which violate the New York City Housing Maintenance Code (HMC) or the New York State Multiple Dwelling Law (MDL).",
+  "descriptionCaveats": [],
+  "landingUrl": "https://data.cityofnewyork.us/d/ygpa-z7cr",
+  "landingUrlResolvesTo": "https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Complaints-and-Problems/ygpa-z7cr/about_data",
+  "landingPageLicenseText": "The license for this dataset is unspecified",
+  "attachments": [
+    "Housing_Maintenance_Code_Complaints_and_Problems_Data_Dictionary.xlsx"
+  ],
+  "disclaimerOrTermsFields": [],
+  "portalTermsOfUseUrl": "https://www.nyc.gov/main/terms-of-use",
+  "note": "No license, disclaimer or terms-of-use field in /api/views/{id}.json (license/licenseId absent). descriptionCaveats are verbatim sentences from the description. landingPageLicenseText is from the rendered landing page (Licensing and Attribution section; absent on the restaurant page). portalTermsOfUseUrl is where the data.cityofnewyork.us footer link https://www1.nyc.gov/home/terms-of-use.page redirects (HTTP 200)."
+}

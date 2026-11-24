@@ -1,0 +1,46 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "mapping-conformance",
+      "description": "Runs the mapping conformance suite when a city mapping file is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "cities/.*\\.mapping\\.json$",
+      "action": { "type": "command", "command": "pnpm test:conformance" }
+    },
+    {
+      "name": "glossary-coverage",
+      "description": "Checks that every category in the saved samples has a glossary entry when a city glossary is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "cities/.*/glossary\\.json$",
+      "action": { "type": "command", "command": "pnpm test:glossary" }
+    },
+    {
+      "name": "privacy-check",
+      "description": "Runs the privacy check when core, warehouse or service code is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "(skeleton/core|skeleton/warehouse|services)/.*",
+      "action": { "type": "command", "command": "pnpm check:privacy" }
+    },
+    {
+      "name": "accessibility-review",
+      "description": "Asks the agent to review a saved component against the accessibility steering file, without editing files.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.tsx$",
+      "action": { "type": "agent", "prompt": "A component was saved. Check it against the accessibility steering file and report each violation with the fix you recommend. Do not edit files from this hook." }
+    },
+    {
+      "name": "prompt-change-evaluation",
+      "description": "Runs the AI evaluation when a prompt file is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "skeleton/ai/prompts/.*",
+      "action": { "type": "command", "command": "pnpm ai:evaluate" }
+    },
+    {
+      "name": "tests-after-each-task",
+      "description": "Type-checks and runs all tests after each spec task.",
+      "trigger": "PostTaskExec",
+      "action": { "type": "command", "command": "pnpm verify" }
+    }
+  ]
+}

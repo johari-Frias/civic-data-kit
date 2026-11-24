@@ -1,0 +1,975 @@
+{
+  "class": [
+    {
+      "value": "B",
+      "count": 5354836
+    },
+    {
+      "value": "C",
+      "count": 2648279
+    },
+    {
+      "value": "A",
+      "count": 2601415
+    },
+    {
+      "value": "I",
+      "count": 833376
+    }
+  ],
+  "violationstatus": [
+    {
+      "value": "Close",
+      "count": 8521668
+    },
+    {
+      "value": "Open",
+      "count": 2916238
+    }
+  ],
+  "currentstatus": [
+    {
+      "value": "VIOLATION CLOSED",
+      "count": 5110698
+    },
+    {
+      "value": "VIOLATION DISMISSED",
+      "count": 3350551
+    },
+    {
+      "value": "NOV SENT OUT",
+      "count": 1717607
+    },
+    {
+      "value": "FIRST NO ACCESS TO RE- INSPECT VIOLATION",
+      "count": 317943
+    },
+    {
+      "value": "INFO NOV SENT OUT",
+      "count": 244422
+    },
+    {
+      "value": "NOT COMPLIED WITH",
+      "count": 243409
+    },
+    {
+      "value": "VIOLATION WILL BE REINSPECTED",
+      "count": 82223
+    },
+    {
+      "value": "NOTICE OF ISSUANCE SENT TO TENANT",
+      "count": 78113
+    },
+    {
+      "value": "NOV CERTIFIED LATE",
+      "count": 68264
+    },
+    {
+      "value": "DEFECT LETTER ISSUED",
+      "count": 68247
+    },
+    {
+      "value": "INVALID CERTIFICATION",
+      "count": 49967
+    },
+    {
+      "value": "CIV14 MAILED",
+      "count": 40078
+    },
+    {
+      "value": "NOV CERTIFIED ON TIME",
+      "count": 17841
+    },
+    {
+      "value": "SECOND NO ACCESS TO RE-INSPECT VIOLATION",
+      "count": 11961
+    },
+    {
+      "value": "FALSE CERTIFICATION",
+      "count": 10906
+    },
+    {
+      "value": "CERTIFICATION POSTPONMENT DENIED",
+      "count": 9572
+    },
+    {
+      "value": "CERTIFICATION POSTPONMENT GRANTED",
+      "count": 7446
+    },
+    {
+      "value": "VIOLATION OPEN",
+      "count": 6657
+    },
+    {
+      "value": "LEAD DOCS SUBMITTED, NOT ACCEPTABLE",
+      "count": 1139
+    },
+    {
+      "value": "LEAD DOCS SUBMITTED, ACCEPTABLE",
+      "count": 469
+    },
+    {
+      "value": "VIOLATION REOPEN",
+      "count": 391
+    },
+    {
+      "value": "COMPLIED IN ACCESS AREA",
+      "count": 2
+    }
+  ],
+  "novtype": [
+    {
+      "value": "Original",
+      "count": 9776041
+    },
+    {
+      "value": null,
+      "count": 841543
+    },
+    {
+      "value": "Reissued",
+      "count": 820322
+    }
+  ],
+  "rentimpairing": [
+    {
+      "value": "N",
+      "count": 10650563
+    },
+    {
+      "value": "Y",
+      "count": 787343
+    }
+  ],
+  "crosstab_violationstatus_currentstatusid_currentstatus": [
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "19",
+      "currentstatus": "VIOLATION CLOSED",
+      "count": 5110683
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "9",
+      "currentstatus": "VIOLATION DISMISSED",
+      "count": 3350529
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "11",
+      "currentstatus": "VIOLATION WILL BE REINSPECTED",
+      "count": 57012
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "22",
+      "currentstatus": "FIRST NO ACCESS TO RE- INSPECT VIOLATION",
+      "count": 2684
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "23",
+      "currentstatus": "SECOND NO ACCESS TO RE-INSPECT VIOLATION",
+      "count": 209
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "49",
+      "currentstatus": "LEAD DOCS SUBMITTED, ACCEPTABLE",
+      "count": 142
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "21",
+      "currentstatus": "NOT COMPLIED WITH",
+      "count": 139
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "4",
+      "currentstatus": "NOV CERTIFIED LATE",
+      "count": 85
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "2",
+      "currentstatus": "NOV SENT OUT",
+      "count": 64
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "8",
+      "currentstatus": "FALSE CERTIFICATION",
+      "count": 36
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "50",
+      "currentstatus": "LEAD DOCS SUBMITTED, NOT ACCEPTABLE",
+      "count": 33
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "3",
+      "currentstatus": "NOV CERTIFIED ON TIME",
+      "count": 26
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "1",
+      "currentstatus": "VIOLATION OPEN",
+      "count": 13
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "27",
+      "currentstatus": "INFO NOV SENT OUT",
+      "count": 7
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "28",
+      "currentstatus": "INVALID CERTIFICATION",
+      "count": 3
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "10",
+      "currentstatus": "CIV14 MAILED",
+      "count": 2
+    },
+    {
+      "violationstatus": "Close",
+      "currentstatusid": "47",
+      "currentstatus": "NOTICE OF ISSUANCE SENT TO TENANT",
+      "count": 1
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "2",
+      "currentstatus": "NOV SENT OUT",
+      "count": 1717543
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "22",
+      "currentstatus": "FIRST NO ACCESS TO RE- INSPECT VIOLATION",
+      "count": 315259
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "27",
+      "currentstatus": "INFO NOV SENT OUT",
+      "count": 244415
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "21",
+      "currentstatus": "NOT COMPLIED WITH",
+      "count": 243270
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "47",
+      "currentstatus": "NOTICE OF ISSUANCE SENT TO TENANT",
+      "count": 78112
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "20",
+      "currentstatus": "DEFECT LETTER ISSUED",
+      "count": 68247
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "4",
+      "currentstatus": "NOV CERTIFIED LATE",
+      "count": 68179
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "28",
+      "currentstatus": "INVALID CERTIFICATION",
+      "count": 49964
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "10",
+      "currentstatus": "CIV14 MAILED",
+      "count": 40076
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "11",
+      "currentstatus": "VIOLATION WILL BE REINSPECTED",
+      "count": 25211
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "3",
+      "currentstatus": "NOV CERTIFIED ON TIME",
+      "count": 17815
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "23",
+      "currentstatus": "SECOND NO ACCESS TO RE-INSPECT VIOLATION",
+      "count": 11752
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "8",
+      "currentstatus": "FALSE CERTIFICATION",
+      "count": 10870
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "7",
+      "currentstatus": "CERTIFICATION POSTPONMENT DENIED",
+      "count": 9572
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "6",
+      "currentstatus": "CERTIFICATION POSTPONMENT GRANTED",
+      "count": 7446
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "1",
+      "currentstatus": "VIOLATION OPEN",
+      "count": 6644
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "50",
+      "currentstatus": "LEAD DOCS SUBMITTED, NOT ACCEPTABLE",
+      "count": 1106
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "24",
+      "currentstatus": "VIOLATION REOPEN",
+      "count": 391
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "49",
+      "currentstatus": "LEAD DOCS SUBMITTED, ACCEPTABLE",
+      "count": 327
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "9",
+      "currentstatus": "VIOLATION DISMISSED",
+      "count": 22
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "19",
+      "currentstatus": "VIOLATION CLOSED",
+      "count": 15
+    },
+    {
+      "violationstatus": "Open",
+      "currentstatusid": "36",
+      "currentstatus": "COMPLIED IN ACCESS AREA",
+      "count": 2
+    }
+  ],
+  "facts": {
+    "queriedAt": "2026-11-23T20:01:34Z",
+    "totalRows": 11437906,
+    "minInspectionDate": "0217-07-05T00:00:00.000",
+    "maxInspectionDate": "2026-11-22T00:00:00.000",
+    "minNovIssuedDate": "1959-04-27T00:00:00.000",
+    "maxNovIssuedDate": "2026-11-20T00:00:00.000",
+    "inspectionDateNullCount": 0,
+    "novIssuedDateNullCount": 841543,
+    "distinctOrderNumberCount": 400,
+    "inspectionDateYearCounts": [
+      {
+        "value": "217",
+        "count": 1
+      },
+      {
+        "value": "219",
+        "count": 1
+      },
+      {
+        "value": "800",
+        "count": 1
+      },
+      {
+        "value": "1903",
+        "count": 1
+      },
+      {
+        "value": "1909",
+        "count": 6
+      },
+      {
+        "value": "1919",
+        "count": 5
+      },
+      {
+        "value": "1930",
+        "count": 3
+      },
+      {
+        "value": "1933",
+        "count": 1
+      },
+      {
+        "value": "1939",
+        "count": 2
+      },
+      {
+        "value": "1959",
+        "count": 2
+      },
+      {
+        "value": "1960",
+        "count": 11
+      },
+      {
+        "value": "1961",
+        "count": 1
+      },
+      {
+        "value": "1963",
+        "count": 7
+      },
+      {
+        "value": "1964",
+        "count": 24
+      },
+      {
+        "value": "1965",
+        "count": 21
+      },
+      {
+        "value": "1966",
+        "count": 128
+      },
+      {
+        "value": "1967",
+        "count": 176
+      },
+      {
+        "value": "1968",
+        "count": 128
+      },
+      {
+        "value": "1969",
+        "count": 95
+      },
+      {
+        "value": "1970",
+        "count": 387
+      },
+      {
+        "value": "1971",
+        "count": 375
+      },
+      {
+        "value": "1972",
+        "count": 685
+      },
+      {
+        "value": "1973",
+        "count": 893
+      },
+      {
+        "value": "1974",
+        "count": 1356
+      },
+      {
+        "value": "1975",
+        "count": 2881
+      },
+      {
+        "value": "1976",
+        "count": 3798
+      },
+      {
+        "value": "1977",
+        "count": 2704
+      },
+      {
+        "value": "1978",
+        "count": 5033
+      },
+      {
+        "value": "1979",
+        "count": 6665
+      },
+      {
+        "value": "1980",
+        "count": 4311
+      },
+      {
+        "value": "1981",
+        "count": 5137
+      },
+      {
+        "value": "1982",
+        "count": 13869
+      },
+      {
+        "value": "1983",
+        "count": 16011
+      },
+      {
+        "value": "1984",
+        "count": 21080
+      },
+      {
+        "value": "1985",
+        "count": 25826
+      },
+      {
+        "value": "1986",
+        "count": 43375
+      },
+      {
+        "value": "1987",
+        "count": 51246
+      },
+      {
+        "value": "1988",
+        "count": 48067
+      },
+      {
+        "value": "1989",
+        "count": 47172
+      },
+      {
+        "value": "1990",
+        "count": 43553
+      },
+      {
+        "value": "1991",
+        "count": 37186
+      },
+      {
+        "value": "1992",
+        "count": 23767
+      },
+      {
+        "value": "1993",
+        "count": 20528
+      },
+      {
+        "value": "1994",
+        "count": 20406
+      },
+      {
+        "value": "1995",
+        "count": 20256
+      },
+      {
+        "value": "1996",
+        "count": 24789
+      },
+      {
+        "value": "1997",
+        "count": 33208
+      },
+      {
+        "value": "1998",
+        "count": 34451
+      },
+      {
+        "value": "1999",
+        "count": 44420
+      },
+      {
+        "value": "2000",
+        "count": 33725
+      },
+      {
+        "value": "2001",
+        "count": 41651
+      },
+      {
+        "value": "2002",
+        "count": 55936
+      },
+      {
+        "value": "2003",
+        "count": 49210
+      },
+      {
+        "value": "2004",
+        "count": 80360
+      },
+      {
+        "value": "2005",
+        "count": 107745
+      },
+      {
+        "value": "2006",
+        "count": 93889
+      },
+      {
+        "value": "2007",
+        "count": 96409
+      },
+      {
+        "value": "2008",
+        "count": 114219
+      },
+      {
+        "value": "2009",
+        "count": 130045
+      },
+      {
+        "value": "2010",
+        "count": 154216
+      },
+      {
+        "value": "2011",
+        "count": 197245
+      },
+      {
+        "value": "2012",
+        "count": 291412
+      },
+      {
+        "value": "2013",
+        "count": 379724
+      },
+      {
+        "value": "2014",
+        "count": 397282
+      },
+      {
+        "value": "2015",
+        "count": 550311
+      },
+      {
+        "value": "2016",
+        "count": 513618
+      },
+      {
+        "value": "2017",
+        "count": 557204
+      },
+      {
+        "value": "2018",
+        "count": 643228
+      },
+      {
+        "value": "2019",
+        "count": 671537
+      },
+      {
+        "value": "2020",
+        "count": 424855
+      },
+      {
+        "value": "2021",
+        "count": 768982
+      },
+      {
+        "value": "2022",
+        "count": 859415
+      },
+      {
+        "value": "2023",
+        "count": 880790
+      },
+      {
+        "value": "2024",
+        "count": 995428
+      },
+      {
+        "value": "2025",
+        "count": 917972
+      },
+      {
+        "value": "2026",
+        "count": 827449
+      }
+    ],
+    "novIssuedDateYearCounts": [
+      {
+        "value": "1959",
+        "count": 1
+      },
+      {
+        "value": "1960",
+        "count": 28
+      },
+      {
+        "value": "1961",
+        "count": 17
+      },
+      {
+        "value": "1962",
+        "count": 7
+      },
+      {
+        "value": "1963",
+        "count": 7
+      },
+      {
+        "value": "1964",
+        "count": 23
+      },
+      {
+        "value": "1965",
+        "count": 28
+      },
+      {
+        "value": "1966",
+        "count": 48
+      },
+      {
+        "value": "1967",
+        "count": 46
+      },
+      {
+        "value": "1968",
+        "count": 41
+      },
+      {
+        "value": "1969",
+        "count": 20
+      },
+      {
+        "value": "1970",
+        "count": 80
+      },
+      {
+        "value": "1971",
+        "count": 36
+      },
+      {
+        "value": "1972",
+        "count": 30
+      },
+      {
+        "value": "1973",
+        "count": 128
+      },
+      {
+        "value": "1974",
+        "count": 314
+      },
+      {
+        "value": "1975",
+        "count": 207
+      },
+      {
+        "value": "1976",
+        "count": 332
+      },
+      {
+        "value": "1977",
+        "count": 310
+      },
+      {
+        "value": "1978",
+        "count": 450
+      },
+      {
+        "value": "1979",
+        "count": 603
+      },
+      {
+        "value": "1980",
+        "count": 543
+      },
+      {
+        "value": "1981",
+        "count": 539
+      },
+      {
+        "value": "1982",
+        "count": 1062
+      },
+      {
+        "value": "1983",
+        "count": 1281
+      },
+      {
+        "value": "1984",
+        "count": 1181
+      },
+      {
+        "value": "1985",
+        "count": 1305
+      },
+      {
+        "value": "1986",
+        "count": 1710
+      },
+      {
+        "value": "1987",
+        "count": 2088
+      },
+      {
+        "value": "1988",
+        "count": 3032
+      },
+      {
+        "value": "1989",
+        "count": 3989
+      },
+      {
+        "value": "1990",
+        "count": 13957
+      },
+      {
+        "value": "1991",
+        "count": 12883
+      },
+      {
+        "value": "1992",
+        "count": 8143
+      },
+      {
+        "value": "1993",
+        "count": 7679
+      },
+      {
+        "value": "1994",
+        "count": 7599
+      },
+      {
+        "value": "1995",
+        "count": 6951
+      },
+      {
+        "value": "1996",
+        "count": 8943
+      },
+      {
+        "value": "1997",
+        "count": 11409
+      },
+      {
+        "value": "1998",
+        "count": 12628
+      },
+      {
+        "value": "1999",
+        "count": 16325
+      },
+      {
+        "value": "2000",
+        "count": 22271
+      },
+      {
+        "value": "2001",
+        "count": 25409
+      },
+      {
+        "value": "2002",
+        "count": 33523
+      },
+      {
+        "value": "2003",
+        "count": 44080
+      },
+      {
+        "value": "2004",
+        "count": 43920
+      },
+      {
+        "value": "2005",
+        "count": 78313
+      },
+      {
+        "value": "2006",
+        "count": 138534
+      },
+      {
+        "value": "2007",
+        "count": 162496
+      },
+      {
+        "value": "2008",
+        "count": 421555
+      },
+      {
+        "value": "2009",
+        "count": 212151
+      },
+      {
+        "value": "2010",
+        "count": 146260
+      },
+      {
+        "value": "2011",
+        "count": 187541
+      },
+      {
+        "value": "2012",
+        "count": 285275
+      },
+      {
+        "value": "2013",
+        "count": 377753
+      },
+      {
+        "value": "2014",
+        "count": 398726
+      },
+      {
+        "value": "2015",
+        "count": 440475
+      },
+      {
+        "value": "2016",
+        "count": 455559
+      },
+      {
+        "value": "2017",
+        "count": 509336
+      },
+      {
+        "value": "2018",
+        "count": 569762
+      },
+      {
+        "value": "2019",
+        "count": 607283
+      },
+      {
+        "value": "2020",
+        "count": 426849
+      },
+      {
+        "value": "2021",
+        "count": 708057
+      },
+      {
+        "value": "2022",
+        "count": 722311
+      },
+      {
+        "value": "2023",
+        "count": 815275
+      },
+      {
+        "value": "2024",
+        "count": 950925
+      },
+      {
+        "value": "2025",
+        "count": 868018
+      },
+      {
+        "value": "2026",
+        "count": 818703
+      },
+      {
+        "value": null,
+        "count": 841543
+      }
+    ]
+  }
+}

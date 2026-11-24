@@ -1,0 +1,515 @@
+{
+  "complaint_status": [
+    {
+      "value": "CLOSE",
+      "count": 16438450
+    },
+    {
+      "value": "OPEN",
+      "count": 68095
+    }
+  ],
+  "problem_status": [
+    {
+      "value": "CLOSE",
+      "count": 16457014
+    },
+    {
+      "value": "OPEN",
+      "count": 49531
+    }
+  ],
+  "type": [
+    {
+      "value": "EMERGENCY",
+      "count": 10573353
+    },
+    {
+      "value": "NON EMERGENCY",
+      "count": 5082637
+    },
+    {
+      "value": "IMMEDIATE EMERGENCY",
+      "count": 570154
+    },
+    {
+      "value": "HAZARDOUS",
+      "count": 280397
+    },
+    {
+      "value": "REFERRAL",
+      "count": 4
+    }
+  ],
+  "major_category": [
+    {
+      "value": "HEAT/HOT WATER",
+      "count": 2969702
+    },
+    {
+      "value": "HEATING",
+      "count": 2509671
+    },
+    {
+      "value": "PLUMBING",
+      "count": 2091338
+    },
+    {
+      "value": "PAINT/PLASTER",
+      "count": 1896284
+    },
+    {
+      "value": "GENERAL",
+      "count": 1833339
+    },
+    {
+      "value": "UNSANITARY CONDITION",
+      "count": 1370735
+    },
+    {
+      "value": "ELECTRIC",
+      "count": 852804
+    },
+    {
+      "value": "NONCONST",
+      "count": 775292
+    },
+    {
+      "value": "DOOR/WINDOW",
+      "count": 612501
+    },
+    {
+      "value": "WATER LEAK",
+      "count": 507778
+    },
+    {
+      "value": "APPLIANCE",
+      "count": 417069
+    },
+    {
+      "value": "FLOORING/STAIRS",
+      "count": 374352
+    },
+    {
+      "value": "SAFETY",
+      "count": 225291
+    },
+    {
+      "value": "OUTSIDE BUILDING",
+      "count": 23513
+    },
+    {
+      "value": "ELEVATOR",
+      "count": 20138
+    },
+    {
+      "value": "CONSTRUCTION",
+      "count": 18045
+    },
+    {
+      "value": "LINE OF TRAVEL",
+      "count": 8693
+    }
+  ],
+  "unit_type": [
+    {
+      "value": "APARTMENT",
+      "count": 12001077
+    },
+    {
+      "value": "BUILDING-WIDE",
+      "count": 1929852
+    },
+    {
+      "value": "BUILDING",
+      "count": 1633127
+    },
+    {
+      "value": "PUBLIC AREA",
+      "count": 593410
+    },
+    {
+      "value": "PUBLIC PARTS",
+      "count": 349075
+    },
+    {
+      "value": "B-ROOM",
+      "count": 4
+    }
+  ],
+  "space_type": [
+    {
+      "value": "ENTIRE APARTMENT",
+      "count": 5119552
+    },
+    {
+      "value": "BATHROOM",
+      "count": 2422828
+    },
+    {
+      "value": "BUILDING-WIDE",
+      "count": 1926632
+    },
+    {
+      "value": "KITCHEN",
+      "count": 1707604
+    },
+    {
+      "value": "ENTIRE BUILDING",
+      "count": 1633994
+    },
+    {
+      "value": "BEDROOM",
+      "count": 1083689
+    },
+    {
+      "value": "LIVING ROOM",
+      "count": 680878
+    },
+    {
+      "value": "ENTRANCE/FOYER",
+      "count": 268956
+    },
+    {
+      "value": "OTHER ROOM/AREA",
+      "count": 184435
+    },
+    {
+      "value": "BUILDING ENTRANCE",
+      "count": 154183
+    },
+    {
+      "value": "BEDROOM 2",
+      "count": 150231
+    },
+    {
+      "value": "ENTRANCE",
+      "count": 129048
+    },
+    {
+      "value": "LOBBY",
+      "count": 123336
+    },
+    {
+      "value": "PUBLIC HALL",
+      "count": 113914
+    },
+    {
+      "value": "HALLWAY",
+      "count": 108053
+    },
+    {
+      "value": "PRIVATE HALLWAY",
+      "count": 86340
+    },
+    {
+      "value": "BASEMENT",
+      "count": 83261
+    },
+    {
+      "value": "PRIVATE HALL",
+      "count": 74508
+    },
+    {
+      "value": "OTHER",
+      "count": 54795
+    },
+    {
+      "value": "YARD",
+      "count": 49990
+    },
+    {
+      "value": "FOYER",
+      "count": 44973
+    },
+    {
+      "value": "STAIRS",
+      "count": 41720
+    },
+    {
+      "value": "BEDROOM 3",
+      "count": 36867
+    },
+    {
+      "value": "FRONT AREAWAY",
+      "count": 34371
+    },
+    {
+      "value": "COMPACTOR CLOSET",
+      "count": 21180
+    },
+    {
+      "value": "ELEVATOR",
+      "count": 20011
+    },
+    {
+      "value": "COURTYARD",
+      "count": 18120
+    },
+    {
+      "value": "FIRE ESCAPE/EGRESS",
+      "count": 18093
+    },
+    {
+      "value": "ROOF",
+      "count": 16887
+    },
+    {
+      "value": "PUBLIC HALL STAIRS",
+      "count": 16429
+    },
+    {
+      "value": "ROOM",
+      "count": 11321
+    },
+    {
+      "value": "BOILER ROOM",
+      "count": 9758
+    },
+    {
+      "value": "LAUNDRY ROOM",
+      "count": 8880
+    },
+    {
+      "value": "KITCHENETTE",
+      "count": 7656
+    },
+    {
+      "value": "STOOP",
+      "count": 6157
+    },
+    {
+      "value": "COURT",
+      "count": 4998
+    },
+    {
+      "value": "GARAGE",
+      "count": 4845
+    },
+    {
+      "value": "CELLAR",
+      "count": 4777
+    },
+    {
+      "value": "FIRE EXIT/PASSAGEWAY",
+      "count": 4439
+    },
+    {
+      "value": "TERRACE",
+      "count": 3541
+    },
+    {
+      "value": "STORAGE ROOM",
+      "count": 2490
+    },
+    {
+      "value": "FIRE ESCAPE",
+      "count": 2157
+    },
+    {
+      "value": "FIRE STAIRS/TOWER",
+      "count": 1846
+    },
+    {
+      "value": "COMMUNITY BATHROOM",
+      "count": 1633
+    },
+    {
+      "value": "FIRE STAIRS",
+      "count": 1542
+    },
+    {
+      "value": "AIR SHAFT",
+      "count": 1203
+    },
+    {
+      "value": "METER ROOM",
+      "count": 774
+    },
+    {
+      "value": "FIRE PASSAGE WAY",
+      "count": 638
+    },
+    {
+      "value": "ALL PUBLIC AREAS",
+      "count": 618
+    },
+    {
+      "value": "OUTSIDE",
+      "count": 574
+    },
+    {
+      "value": "COMMUNITY KITCHEN",
+      "count": 440
+    },
+    {
+      "value": "BALCONY/TERRACE",
+      "count": 430
+    },
+    {
+      "value": "PARTY WALL BALCONY",
+      "count": 314
+    },
+    {
+      "value": "AIR PASSAGEWAY",
+      "count": 158
+    },
+    {
+      "value": "WATER CLOSET COMPARTMENT",
+      "count": 115
+    },
+    {
+      "value": "FIRE TOWER",
+      "count": 107
+    },
+    {
+      "value": "AIR INTAKE",
+      "count": 95
+    },
+    {
+      "value": "CORNICE",
+      "count": 87
+    },
+    {
+      "value": "PUBLIC HALL BULKHEAD",
+      "count": 74
+    }
+  ],
+  "crosstab_complaint_status_problem_status": [
+    {
+      "complaint_status": "CLOSE",
+      "problem_status": "CLOSE",
+      "count": 16438409
+    },
+    {
+      "complaint_status": "CLOSE",
+      "problem_status": "OPEN",
+      "count": 41
+    },
+    {
+      "complaint_status": "OPEN",
+      "problem_status": "OPEN",
+      "count": 49490
+    },
+    {
+      "complaint_status": "OPEN",
+      "problem_status": "CLOSE",
+      "count": 18605
+    }
+  ],
+  "facts": {
+    "queriedAt": "2026-11-23T20:04:12Z",
+    "totalRows": 16506545,
+    "distinctComplaintIdCount": 9009664,
+    "distinctBuildingIdCount": 283133,
+    "minReceivedDate": "2001-12-16T10:30:00.000",
+    "maxReceivedDate": "2026-11-23T00:09:46.000",
+    "receivedDateNullCount": 0,
+    "receivedDateYearCounts": [
+      {
+        "value": "2001",
+        "count": 1
+      },
+      {
+        "value": "2002",
+        "count": 1
+      },
+      {
+        "value": "2003",
+        "count": 397283
+      },
+      {
+        "value": "2004",
+        "count": 638035
+      },
+      {
+        "value": "2005",
+        "count": 797304
+      },
+      {
+        "value": "2006",
+        "count": 715888
+      },
+      {
+        "value": "2007",
+        "count": 750173
+      },
+      {
+        "value": "2008",
+        "count": 733962
+      },
+      {
+        "value": "2009",
+        "count": 720599
+      },
+      {
+        "value": "2010",
+        "count": 729368
+      },
+      {
+        "value": "2011",
+        "count": 720416
+      },
+      {
+        "value": "2012",
+        "count": 612231
+      },
+      {
+        "value": "2013",
+        "count": 631228
+      },
+      {
+        "value": "2014",
+        "count": 663260
+      },
+      {
+        "value": "2015",
+        "count": 676479
+      },
+      {
+        "value": "2016",
+        "count": 673515
+      },
+      {
+        "value": "2017",
+        "count": 631338
+      },
+      {
+        "value": "2018",
+        "count": 674641
+      },
+      {
+        "value": "2019",
+        "count": 618622
+      },
+      {
+        "value": "2020",
+        "count": 475234
+      },
+      {
+        "value": "2021",
+        "count": 617503
+      },
+      {
+        "value": "2022",
+        "count": 733471
+      },
+      {
+        "value": "2023",
+        "count": 747466
+      },
+      {
+        "value": "2024",
+        "count": 823169
+      },
+      {
+        "value": "2025",
+        "count": 856280
+      },
+      {
+        "value": "2026",
+        "count": 869078
+      }
+    ]
+  }
+}
