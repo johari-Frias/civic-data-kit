@@ -5,7 +5,7 @@ fileMatchPattern: ["**/*.tsx"]
 
 # User interface and accessibility
 
-Source: docs/build-spec.md section 12 and docs/design.md. Read docs/design.md and the reference screens in `docs/design-reference/` before any interface work. If the build specification and docs/design.md disagree, ask the user.
+Source: docs/build-spec.md section 12 and docs/design.md. Read docs/design.md and the reference screens in `docs/design-reference/` before any interface work. Open the PNG images first to see the approved look (390 px screens drawn at double size), and read the HTML files for exact sizes and colours. When a screen is built, compare it with its image side by side and fix any visible difference. If the build specification and docs/design.md disagree, ask the user.
 
 ## The look: Friendly X-Ray
 

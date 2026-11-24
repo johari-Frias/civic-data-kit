@@ -351,18 +351,20 @@ Design each of these in this look and show the user before building it:
 
 ## 10. Reference screens
 
-The `design-reference/` folder holds the four chosen screens as plain HTML files that open in any browser:
+The `design-reference/` folder holds the four chosen screens, each as an image and as a plain HTML file that opens in any browser:
 
-| File | Screen |
-|---|---|
-| `home-dark.html` | Lease Check home, dark theme |
-| `report-dark.html` | Building report, dark theme |
-| `home-light.html` | Lease Check home, light theme |
-| `report-light.html` | Building report, light theme |
+| Screen | Image | HTML |
+|---|---|---|
+| Lease Check home, dark theme | `home-dark.png` | `home-dark.html` |
+| Building report, dark theme | `report-dark.png` | `report-dark.html` |
+| Lease Check home, light theme | `home-light.png` | `home-light.html` |
+| Building report, light theme | `report-light.png` | `report-light.html` |
 
 How to use them:
 
-- Read them for exact sizes, spacing and colours. They are the source the values in this file were taken from.
+- Open the images first to see the approved look. They are 390 px wide screens drawn at double size, so each image is 780 px wide.
+- Read the HTML files for exact sizes, spacing and colours. They are the source the values in this file were taken from.
+- When a screen is built, compare it with its image side by side and fix any visible difference.
 - They are static pictures of the design, written with inline styles. Do not copy their code structure into the product. Build real components that use the tokens.
 - Their address and records are invented. Do not ship them or use them as test data for real cities.
 - They load three typefaces from Google Fonts. In the product, serve the fonts in the way the build specification's privacy rules allow.

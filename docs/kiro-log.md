@@ -39,3 +39,16 @@ Bugfix specs and Quick Specs are recorded here too.
   - Workflow: `.kiro/workflows/add-a-city.workflow.json`.
   - MCP configuration: `.kiro/settings/mcp.json` with the `socrata` and `opengov-chicago` servers, both disabled until the maintainer reviews them. This file could not be written by the agent because a permission rule blocks agent writes under `.kiro/settings/`. The maintainer must create it by hand.
 - **Evidence:** `.kiro/`
+
+## kit-core: tasks 1 to 15
+
+- **Spec and task:** `kit-core`, tasks 1 to 13, 14.1, 14.2, 14.4, 14.6 and 15. Tasks 14.3, 14.5 and 16 stay open for the `housing-violations` mapping (see C14 in `.kiro/specs/kit-core/requirements.md`).
+- **Kiro features used:** spec (requirements, design and tasks approved by the maintainer); steering (`00-operating-rules`, `product`, `tech`, `structure`, and the `domain-model` and `city-mapping` fileMatch files); custom agents `privacy-reviewer` and `plain-language-reviewer`; sub-agents for live data collection and glossary drafting; property-based tests with fast-check. Surface: IDE. No MCP server or power was used: both MCP servers are disabled until the maintainer reviews them.
+- **What happened:**
+  - Built `@civic-data-kit/core`: model and schemas, city, mapping and glossary files, value and date reading, status, severity, address normalisation (USPS Publication 28 tables copied from the live pages), the normaliser, summaries, freshness, questions to ask the landlord, the conformance suite and the Node-only city loader. Built the privacy check in `scripts/privacy.ts`.
+  - Property tests P1 to P11 pass at 200 runs each. No property test produced a counterexample. Two unit tests failed on the first run and were fixed: `12½` merged into `121 2` (vulgar fractions now keep a space before them), and blocked-field paths printed `join.1` instead of `join[1]`.
+  - New York: `city.json`, the `housing-complaints` and `restaurant-inspections` mappings and a 26-entry draft glossary pass conformance. The live check found 225 exact duplicate restaurant rows, which the normaliser rejects as `duplicate`.
+  - A re-fetch of the violations sample with `novdescription` found a person's first name and part of a phone number in 2 of 42 rows. The file was discarded, the column stays blocked, and C14 was revised. The privacy reviewer also found that the deployment log quoted part of that text; the quote was removed before any commit.
+  - The privacy reviewer's findings led to new privacy-check rules: apartment tokens, free-text columns, case-insensitive key matching and email addresses. The plain-language reviewer's wording fixes were applied to seven glossary entries.
+  - Changes C1 to C14 were written into `docs/build-spec.md`, the steering files and `docs/decisions/001` to `003`.
+- **Evidence:** `pnpm verify` (14 test files, 113 tests), `pnpm test:conformance` (20 tests), `pnpm test:glossary` (3 tests). `pnpm check:privacy` reports only the four unmapped `housing-violations` fixtures. Data evidence: `docs/deployments/nyc.md`.

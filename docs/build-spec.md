@@ -215,11 +215,13 @@ type Status = "open" | "closed" | "other";
 type RecordKind = "violation" | "complaint" | "inspection" | "service-request" | "permit";
 
 interface Place {
-  placeId: string;            // `${city}:${officialId}` or `${city}:addr:${normalisedAddress}`
+  placeId: string;            // `${city}:${scheme}:${value}` or `${city}:addr:${normalisedAddress}`
   city: string;               // city key, for example "nyc"
   kind: "building" | "business";
   address: string;            // display form
   normalisedAddress: string;
+  locality?: string;          // borough or neighbourhood, as published
+  postcode?: string;          // as published
   lat?: number;
   lon?: number;
   officialIds?: Record<string, string>;  // identifiers the city publishes
@@ -241,6 +243,7 @@ interface CivicRecord {
   category?: string;          // glossary key
   description: string;        // original text, unchanged
   result?: string;            // inspections: result as published
+  grade?: string;             // letter grade or placard, as published
   score?: number;
   sourceUrl: string;          // link to the official record or dataset
   loadedAt: string;           // ISO date-time
@@ -264,6 +267,9 @@ Rules:
 - `description` is never rewritten. Plain-language text comes from the glossary or the AI layer and is shown beside it.
 - `severity` comes only from a mapping rule. If a city publishes no severity, it is `unknown`.
 - A record that cannot be normalised goes to a rejects list with a reason. It is never dropped silently.
+- `scheme` and `value` in `placeId` come from the mapping's `place` block (section 6.2). The `addr:` form is used only when the row has no value in the identifier column.
+- A row whose record ID has already appeared in the same batch goes to the rejects list with the reason `duplicate`. The earlier record is kept.
+- Places are built from every row with a valid place identity, including rows rejected for another reason. A restaurant whose only row is rejected can still be found, and is shown as having no records.
 
 ## 6. City configuration
 
@@ -296,46 +302,139 @@ cities/<city>/
 
 ### 6.2 Mapping file
 
-Column names below are illustrative. Read the real ones from the portal.
+Each dataset has one mapping file, `<datasetKey>.mapping.json`. This example is the New York restaurant mapping, `cities/nyc/restaurant-inspections.mapping.json`. Its column names were read from the live portal. Read the column names of any other dataset from its own portal.
 
 ```json
 {
   "schemaVersion": 1,
-  "city": "chicago",
-  "datasetKey": "building-violations",
-  "kind": "violation",
-  "app": "lease-check",
-  "placeKind": "building",
+  "city": "nyc",
+  "datasetKey": "restaurant-inspections",
+  "kind": "inspection",
+  "app": "inspection-finder",
+  "placeKind": "business",
   "source": {
     "portal": "socrata",
-    "domain": "data.cityofchicago.org",
-    "id": "22u3-xenr",
-    "landingUrl": "https://data.cityofchicago.org/d/22u3-xenr"
+    "domain": "data.cityofnewyork.us",
+    "id": "43nn-pn8j",
+    "landingUrl": "https://data.cityofnewyork.us/d/43nn-pn8j"
+  },
+  "place": {
+    "idScheme": "camis",
+    "idField": "camis",
+    "officialIds": { "bin": "bin", "bbl": "bbl" }
   },
   "fields": {
-    "sourceId": "id",
-    "address": "address",
-    "eventDate": "violation_date",
-    "status": "violation_status",
-    "description": "violation_description",
-    "category": "violation_code",
+    "sourceId": { "join": ["camis", "inspection_date", "inspection_type", "violation_code"], "separator": "|" },
+    "eventDate": "inspection_date",
+    "description": { "first": ["violation_description", "action"] },
+    "address": { "join": ["building", "street"], "separator": " " },
+    "locality": "boro",
+    "postcode": "zipcode",
     "lat": "latitude",
-    "lon": "longitude"
+    "lon": "longitude",
+    "category": "violation_code",
+    "result": "action",
+    "grade": "grade",
+    "score": "score",
+    "tradeName": "dba"
   },
-  "status": { "open": ["OPEN"], "closed": ["COMPLIED"], "default": "other" },
-  "severity": { "rule": "none" },
-  "blockedFields": ["<every column that can hold a person's name>"],
-  "recordUrlTemplate": "<URL pattern for one record, using {sourceId}>",
-  "freshness": { "expectedUpdate": "daily", "staleAfterDays": 14 }
+  "status": { "open": [], "closed": [], "default": "other" },
+  "severity": {
+    "rule": "map",
+    "field": "critical_flag",
+    "map": { "Critical": "high", "Not Critical": "low", "Not Applicable": "info" }
+  },
+  "blockedFields": ["phone"],
+  "privacyReview": [
+    {
+      "column": "violation_description",
+      "reason": "DOHMH's standard wording for each violation code. On 2026-11-24 the whole dataset had 226 distinct values, with no email address, phone number or honorific."
+    },
+    {
+      "column": "cuisine_description",
+      "reason": "A cuisine type. On 2026-11-24 the whole dataset had 91 distinct values, with no email address, phone number or honorific."
+    }
+  ],
+  "recordUrlTemplate": "https://a816-health.nyc.gov/ABCEatsRestaurants/#!/Search/{camis}",
+  "firstYear": 2007,
+  "notice": "The dataset contains every sustained or not yet adjudicated violation citation from every full or special program inspection conducted up to three years prior to the most recent inspection for restaurants and college cafeterias in an active status on the RECORD DATE (date of the data pull). Because this dataset is compiled from several large administrative data systems, it contains some illogical values that could be a result of data entry or transfer errors. Data may also be missing.",
+  "freshness": { "expectedUpdate": "daily", "staleAfterDays": 7 }
 }
 ```
+
+The `source` block above is the Socrata form. The `portal-adapters` spec defines the `source` block for CKAN and ArcGIS. Ask before writing one.
+
+| Key | Required | Meaning |
+|---|---|---|
+| `schemaVersion` | Yes | Always `1` |
+| `city` | Yes | The city key. It must equal `key` in `city.json`. |
+| `datasetKey` | Yes | Lower-case letters and digits joined by single hyphens. It must equal the file name before `.mapping.json`. |
+| `kind` | Yes | One of the `RecordKind` values in section 5 |
+| `app` | Yes | `lease-check` or `inspection-finder` |
+| `placeKind` | Yes | `building` or `business` |
+| `source` | Yes | Where the dataset lives |
+| `place` | Yes | How rows are joined to places |
+| `fields` | Yes | Where each model field comes from |
+| `status` | Yes | Status rules |
+| `severity` | Yes | The severity rule |
+| `blockedFields` | Yes | Columns that are never requested (section 6.4) |
+| `privacyReview` | No | Columns the privacy check flags that a person checked and found to hold no personal data, each with the reason |
+| `recordUrlTemplate` | No | Link pattern for the official page of a record or place |
+| `firstYear` | Yes | The first year of real data |
+| `notice` | No | The dataset's own caveat, copied word for word. Screens that use the dataset show it. |
+| `freshness` | Yes | `expectedUpdate` (`daily`, `weekly`, `monthly`, `quarterly`, `yearly` or `irregular`) and `staleAfterDays`, a whole number of days |
+
+Unknown keys are an error. Every column the mapping names in `fields`, `place`, the severity rule and `recordUrlTemplate` is a requested column. Requested columns are the only columns ever asked of a portal.
+
+Place:
+
+- `place` names the city's own identifier for the place.
+- `idScheme` is a short name for the identifier, such as `camis` or `hpd-building`. It uses lower-case letters, digits and single hyphens. `addr` is kept for address-based IDs.
+- `idField` is the column that holds the identifier.
+- `officialIds` is optional. It maps a name to a column for each other identifier the city publishes. The values are copied into `Place.officialIds`.
+- The place ID is `{city}:{idScheme}:{value}`. When `idField` is empty in a row, the place ID is `{city}:addr:{normalisedAddress}`. A row with neither is rejected with the reason `no-place`.
+
+Field references. Each entry in `fields` takes one of three forms:
+
+| Form | Example | Value |
+|---|---|---|
+| A column | `"eventDate": "inspection_date"` | The column's text, trimmed |
+| A join | `{ "join": ["building", "street"], "separator": " " }` | The non-empty columns, joined with the separator |
+| A first-of list | `{ "first": ["violation_description", "action"] }` | The first non-empty column |
+
+- A join or a first-of list names at least two columns.
+- In `sourceId`, an empty part of a join is kept as empty text, so each part keeps its position.
+- `sourceId`, `eventDate` and `description` are required. The optional fields are `address`, `locality`, `postcode`, `lat`, `lon`, `status`, `closedDate`, `category`, `result`, `grade`, `score`, `tradeName` and `unitCount`.
+- A `building` mapping must not name `tradeName`. A `business` mapping must not name `unitCount`.
+
+Status rules, for example `{ "open": ["OPEN"], "closed": ["CLOSE"], "default": "other" }` from the New York complaints mapping:
+
+- Values are compared trimmed and without regard to case.
+- A value may appear in only one of the lists `open`, `closed` and `other`. The `other` list is optional.
+- A value in no list gets `default`. So does every row of a mapping with no status field.
+- Conformance check 5 fails on a status value in the sample that is in no list. To classify a value as `other`, list it under `other`.
 
 Severity rules:
 
 - `{ "rule": "none" }` gives `unknown`.
-- `{ "rule": "map", "field": "<column>", "map": { "<source value>": "<severity>" } }`.
+- `{ "rule": "none", "labelField": "<column>" }` also gives `unknown`, and keeps the column's value as the city's own label. New York complaints use this with `type`.
+- `{ "rule": "map", "field": "<column>", "map": { "<source value>": "<severity>" }, "default": "<severity>" }` sets severity from the table. Values are compared trimmed and without regard to case. A value not in the table gets `default`, or `unknown` when there is no `default`. The field's value is kept as the city's own label.
 
 For New York housing violations the city's classes map as: C to `high`, B to `medium`, A to `low`, I to `info`.
+
+Record links:
+
+- `recordUrlTemplate` is optional.
+- Each placeholder `{column}` names a column of the dataset, such as `{camis}`. Placeholder columns are requested columns, so they can never be blocked fields.
+- Each value is URL-encoded when the template is filled.
+- The template must be an absolute `https` URL once its placeholders are filled.
+- When there is no template, or a placeholder's column is empty in a row, the record links to `source.landingUrl`.
+
+Other keys:
+
+- `firstYear` is a whole number, 1800 or later, and not after the current year. A row whose event date falls in an earlier year is rejected with the reason `before-first-year`.
+- `privacyReview` holds `{ "column": "<column>", "reason": "<why it holds no personal data>" }` entries. List a column only after a person has checked its values.
+- `staleAfterDays` is 7 for datasets the city updates daily (`docs/decisions/003-stale-after-days.md`).
 
 ### 6.3 `glossary.json`
 
@@ -359,7 +458,11 @@ An entry with `"reviewed": false` is never shown to users.
 
 ### 6.4 Blocked fields
 
-Every mapping lists the source columns that can contain a person's name or contact details: owner, respondent, licensee, operator, inspector, complainant, phone, email. These columns are removed when rows are read and never reach storage, logs, fixtures or prompts.
+Every mapping lists the source columns that can contain a person's name or contact details: owner, respondent, licensee, operator, inspector, complainant, phone, email. These columns are removed when rows are read and never reach storage, logs, fixtures or prompts. A mapping that names a blocked field anywhere fails the schema.
+
+Free-text columns can hold anything an inspector typed, including a name or a phone number. Every free-text column must be either blocked or listed in `privacyReview` with the reason it holds no personal data. The privacy check (`pnpm check:privacy`) flags text columns whose names contain description, comment, remark or narrative, or the words note, notes or details. It also flags columns whose names suggest a person, contact details or an apartment.
+
+In New York, `novdescription` in housing violations is blocked. A sample of 42 rows held a person's first name and part of a phone number in 2 rows. How violation wording is shown waits for the maintainer's decision. `apartment` is blocked in both housing datasets, because it ties a complaint to the household that made it.
 
 ## 7. Data sources
 
@@ -390,11 +493,16 @@ Rules for all portals: always request explicit fields, always page, always escap
 | Detroit | ArcGIS | Restaurant inspections | Restaurant Inspections | **confirm** service and layer | Dataset exists |
 | More cities | Mostly Socrata | Both purposes | **Confirm.** Candidates: Seattle and King County, San Francisco, Los Angeles, Dallas, Kansas City, Cincinnati, Montgomery County MD. | | |
 
-Column names for every dataset are unconfirmed. Read them from the portal.
+Column names are confirmed only for the three New York datasets, whose column lists are saved in `cities/nyc/fixtures/`. Read the column names of every other dataset from its portal.
 
 ### 7.3 Per-city notes
 
-- **New York.** Violations carry classes A, B, C and I. Show the class beside the shared severity.
+- **New York.** Violations carry classes A, B, C and I. Show the class beside the shared severity. These facts were checked against the live portal on 2026-11-23 and are saved in `cities/nyc/fixtures/` and `docs/deployments/nyc.md`:
+  - Status comes from `violationstatus` (`Open`, `Close`) for violations and from `problem_status` (`OPEN`, `CLOSE`) for complaints. `currentstatus` does not map one to one to open or closed, so it is not used.
+  - Complaint severity is `unknown`. HPD's complaint `type`, such as `EMERGENCY` or `NON EMERGENCY`, is shown as the city's label. It describes how urgently HPD responds, not how serious the problem is.
+  - The restaurant dataset has no single ID column. The record ID is `camis|inspection_date|inspection_type|violation_code`. Exact duplicate rows under that ID are rejected as `duplicate`.
+  - A restaurant that has not been inspected yet has one row dated 1900-01-01. That row is rejected as `before-first-year`, because the first year is 2007. The restaurant's place is still built, so it can be found and is shown as having no records.
+  - `novdescription` is blocked (section 6.4). How violation wording is shown waits for the maintainer's decision, and the `housing-violations` mapping is written after it.
 - **Chicago.** The dataset carries a notice that the data is historical and should not be relied on by lenders and title companies. Show it.
 - **Austin.** These are complaint cases, not violations. Label them as complaints.
 - **Detroit.** Tickets are issued to property owners. Block every name field. Use the current tickets dataset, not the one marked deprecated.
@@ -411,9 +519,10 @@ Column names for every dataset are unconfirmed. Read them from the portal.
 | `normalise` | Raw row to `CivicRecord` and `Place`, with a rejects list |
 | `address` | Address normalisation. Must be idempotent. |
 | `summary` | Builds `Summary` from records |
-| `freshness` | Decides whether data is stale from load time and the mapping's threshold |
-| `questions` | Rule-based "questions to ask" from record categories |
+| `freshness` | Decides whether data is stale from the mapping's threshold. Age is measured from the source's last update when it is known, and from the load time otherwise. |
+| `questions` | Rule-based "questions to ask" from a building's records. Each question is a rule ID, its numbers and the IDs of the records behind it. The wording lives in the English and Spanish message catalogues. |
 | `conformance` | Test suite every mapping must pass |
+| `cities` | Node only. Reads and validates the `cities/` folder from disk. It is a separate entry point, `@civic-data-kit/core/cities`, so the main entry point stays safe for browsers. |
 
 ### 8.2 Adapter interface
 
@@ -432,14 +541,16 @@ One adapter per portal type. Nothing outside `skeleton/adapters` knows which por
 
 For every mapping file:
 
-1. The file matches the mapping schema.
-2. Every column it names exists in the saved column list.
-3. No blocked field appears in `fields`.
-4. The saved sample normalises with rows in equal to records out plus rejects.
-5. Every status value in the sample maps to exactly one of open, closed or other.
-6. Every date parses, is not in the future, and is not before the dataset's first year.
-7. Every record has a working `sourceUrl` pattern.
+1. The file matches the mapping schema. Its `city` equals the city key, its `datasetKey` equals the file name, and its `firstYear` is not after the current year in the city timezone. If the schema fails, checks 2 to 8 are reported as not checked.
+2. Every column it names exists in the saved column list. So does every column in `blockedFields` and `privacyReview`.
+3. No blocked field is requested, and no saved sample row holds a blocked field.
+4. The saved sample normalises with rows in equal to records out plus rejects, and gives at least one record.
+5. Every status value in the sample is in exactly one of the `open`, `closed` and `other` lists. A mapping with no status field passes.
+6. Every record's event date, and closed date when present, names a real calendar day, is not after today in the city timezone, and is not before `firstYear`. This re-checks the records independently of the normaliser.
+7. Every record's `sourceUrl` is an absolute `https` URL. When the mapping has a `recordUrlTemplate`, no record falls back to the dataset's landing page.
 8. Every category in the sample has a glossary entry.
+
+Each check runs on its own, so one failure does not hide another. A failure names the city, the dataset, the check and each column, value or row position at fault.
 
 ## 9. Data drivers
 
@@ -1043,7 +1154,7 @@ A separate public repository under the same GitHub account. It shows, per datase
 
 ## 22. Facts to confirm before relying on them
 
-- Every column name in every dataset.
+- Every column name in every dataset other than the three New York datasets.
 - Dataset or resource identifiers for Boston, Detroit and any city beyond New York, Chicago and Austin.
 - Whether Boston's food inspection dataset is still updated.
 - Whether each Socrata dataset still answers on the `/resource/` path.

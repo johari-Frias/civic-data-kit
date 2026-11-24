@@ -32,7 +32,7 @@ flowchart LR
   G --> CF
   F --> CF
   CF --> T["conformance.test.ts<br/>glossary.test.ts"]
-  L --> P[scripts/check-privacy.ts]
+  L --> P[scripts/privacy.ts]
 ```
 
 ### Files
@@ -67,7 +67,10 @@ skeleton/core/
    ├─ *.property.test.ts  property tests
    ├─ conformance.test.ts runs conformance on every mapping under cities/
    └─ glossary.test.ts    runs check 8 on every mapping under cities/
-scripts/check-privacy.ts  the privacy check (root package)
+scripts/                  root package
+├─ privacy.ts             the privacy check: checkPrivacy and its rules
+├─ check-privacy.ts       the command behind pnpm check:privacy
+└─ privacy.test.ts        tests for both, on temporary city folders
 cities/nyc/               the reference city
 ```
 
@@ -158,7 +161,7 @@ Schema rules beyond the types:
 
 - `source.id` matches Socrata's `^[a-z0-9]{4}-[a-z0-9]{4}$`. `source.domain` is a bare host name. `landingUrl` is an absolute `https` URL. The `portal-adapters` spec adds the `ckan` and `arcgis` forms.
 - `join` and `first` list at least two columns. `separator` may be empty.
-- `firstYear` is an integer from 1800 up to the current year. `staleAfterDays` is a positive integer.
+- `firstYear` is an integer of 1800 or later. The schema does not read the clock, so conformance check 1 also requires `firstYear` to be no later than the current year in the city timezone. `staleAfterDays` is a positive integer.
 - `placeKind` is `building` → no `tradeName`. `placeKind` is `business` → no `unitCount` (requirement 3.6).
 - A value in more than one of the status lists, compared trimmed and case-insensitively, is an error that names the value (requirement 3.4).
 - Keys in a severity `map` that are equal when trimmed and case-folded are an error.
@@ -195,7 +198,7 @@ interface Column { fieldName: string; name: string; dataTypeName: string }
 - **`join`** → the `cell` of each column, joined with `separator`.
   - Missing parts are dropped. If every part is missing, the result is missing.
   - With `keepEmptyParts: true`, missing parts are kept as empty strings. The result is missing only if every part is missing. Only `sourceId` reads with `keepEmptyParts`, so that the position of each part stays fixed and two different rows cannot produce the same ID.
-- Runs of whitespace in the result are collapsed to one space.
+- Text is otherwise kept as published, so `description` stays the source text (requirement 1.4).
 
 `parseNumber(text)` accepts `^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$` and a finite result. Anything else is `invalid`.
 
@@ -226,6 +229,8 @@ The checks run in order, and the first failure gives the reason:
 
 Dates compare correctly as strings because they are all `YYYY-MM-DD`.
 
+Instants before the year 1000 UTC use their UTC date instead of the city's date. Calendar formatting of such years differs between platforms, and every such date is before any allowed `firstYear`, so the row is rejected either way.
+
 ### Status (`status.ts`)
 
 `mapStatus(value, rules)`:
@@ -249,7 +254,7 @@ Description text is never read.
 
 `normaliseAddress(text)`:
 
-1. Decompose with Unicode NFKD and remove combining marks.
+1. Put a space before each vulgar fraction such as `½`, decompose with Unicode NFKD, remove combining marks, and turn the fraction slash `⁄` into `/`. So `12½` becomes `12 1/2`.
 2. Convert to upper case with `toLocaleUpperCase("en-US")`.
 3. Replace `&` with ` AND `.
 4. Keep `-` or `/` only where a digit stands on both sides, with any spaces around it removed, so `37 - 12` becomes `37-12`. Replace every other character that is not `A–Z`, `0–9` or whitespace with a space.
@@ -277,7 +282,7 @@ interface NormaliseInput {
 type RejectReason =
   | "no-place" | "no-source-id" | "invalid-date" | "future-date" | "before-first-year"
   | "invalid-closed-date" | "no-description" | "invalid-number" | "duplicate";
-interface Reject { position: number; reason: RejectReason; detail: string; row: RawRow }
+interface Reject { position: number; reason: RejectReason; detail: string; row: RawRow; duplicateOf?: number }
 interface NormaliseResult { records: CivicRecord[]; places: Place[]; rejects: Reject[] }
 
 normaliseBatch(input: NormaliseInput): NormaliseResult
@@ -285,7 +290,7 @@ normaliseBatch(input: NormaliseInput): NormaliseResult
 
 For each row, at position `i`:
 
-1. **Strip.** Copy the row without its blocked fields. Later steps see only this copy (requirement 4.1).
+1. **Strip.** Copy only the requested columns of the row. Requested columns never include a blocked field, so every blocked field is removed, and no other column is ever read (requirements 3.7 and 4.1, property P10). Later steps see only this copy.
 2. **Place identity.**
    - If `place.idField` has a value, the place ID is `{city}:{idScheme}:{value}`.
    - Otherwise, if an address is present, the place ID is `{city}:addr:{placeAddressKey}`.
@@ -347,8 +352,8 @@ Only the place's own records are used. A business gets no questions, because thi
 | `open-serious` | Open records with severity `high` | `count` |
 | `open-other` | Open records with any other severity | `count` |
 | `open-over-a-year` | Open records with an event date more than 365 days before `today` | `count`, `oldestYear` |
-| `repeated-category` | Each category with 3 or more records with an event date in the 3 years up to `today`. At most 3 categories, by count descending and then category ascending. | `category`, `count` |
-| `recent-complaints` | Records of kind `complaint` with an event date in the 365 days up to `today` | `count` |
+| `repeated-category` | Each category with 3 or more records whose event date is 0 to 1,095 days before `today`. At most 3 categories, by count descending and then category ascending. | `category`, `count` |
+| `recent-complaints` | Records of kind `complaint` whose event date is 0 to 365 days before `today` | `count` |
 
 `recordIds` lists the matching record IDs in ascending order. The English and Spanish wording for each rule belongs to the `i18n` and `lease-check` specs. Text must ask, never judge. For example: "The city lists 3 serious problems that are still open. When will they be fixed?"
 
@@ -371,7 +376,7 @@ The default is `includeUnreviewed: false`. Only conformance and the drafting too
 
 ```ts
 interface ConformanceInput {
-  city: City; mapping: Mapping; mappingFile: string;
+  city: City; mappingJson: unknown; mappingFile: string; fileDatasetKey: string;
   columns: Column[]; sample: RawRow[]; glossary: Glossary; now: Date;
 }
 interface CheckResult { check: 1|2|3|4|5|6|7|8; name: string; passed: boolean; problems: Problem[] }
@@ -382,10 +387,10 @@ The function is pure. Each check is run independently, so one failure does not h
 
 | # | Check | Passes when |
 |---|---|---|
-| 1 | Schema | `parseMapping` succeeds, and `mapping.city` equals the city key |
-| 2 | Columns exist | `checkColumns` finds nothing. Each missing column is named. |
+| 1 | Schema | `parseMapping` succeeds, `mapping.city` equals the city key, `datasetKey` equals the file name, and `firstYear` is not after the current year. If the schema fails, checks 2 to 8 are reported as not checked. |
+| 2 | Columns exist | `checkColumns` finds nothing. It also checks the `blockedFields` and `privacyReview` columns, so a mistyped blocked column cannot leave the real one unblocked. Each missing column is named. |
 | 3 | No blocked field used | No blocked field is in `requestedColumns`, and no sample row has a blocked key |
-| 4 | Rows are conserved | `records + rejects = sample rows`, every position appears exactly once, and there is at least one record. The problem lists rejects by reason. |
+| 4 | Rows are conserved | `records + rejects = sample rows`, every position appears exactly once, and there is at least one record. When there is none, the problem lists rejects by reason and shows the first reject. |
 | 5 | Statuses are classified | Every distinct folded status value in the sample is in exactly one list. A mapping with no status field passes. |
 | 6 | Dates are valid | Every record's `eventDate`, and `closedDate` when present, names a real day, is not after today in the city timezone, and is not before `firstYear`. This re-checks the normaliser independently. |
 | 7 | Source links work | Every record's `sourceUrl` is an absolute `https` URL. When a template exists, no record falls back to the landing page. |
@@ -398,33 +403,44 @@ listCityKeys(root: string): string[]
 loadCity(root: string, key: string): Result<LoadedCity>
 interface LoadedCity {
   city: City; glossary: Glossary;
-  datasets: Array<{ mapping: Mapping; mappingFile: string; columns: Column[]; sample: RawRow[] }>;
+  root: string; dir: string;
+  datasets: Array<{ datasetKey: string; mappingFile: string; mappingJson: unknown; columns: Column[]; sample: RawRow[]; problems: Problem[] }>;
   snapshotFiles: string[];
+  columnFiles: Record<string, string>;
 }
 findRepoRoot(from: string): string   // the nearest folder above that holds pnpm-workspace.yaml
 ```
 
-The loader reads `city.json`, `glossary.json`, every `*.mapping.json`, and each dataset's `fixtures/<datasetKey>.columns.json` and `fixtures/<datasetKey>.sample.json`. It checks that the folder name equals `city.key` (requirement 2.3), and it lists `snapshots/**/*.json`. A missing or invalid file is a problem that names the path.
+The loader reads `city.json`, `glossary.json`, every `*.mapping.json`, and each dataset's `fixtures/<datasetKey>.columns.json` and `fixtures/<datasetKey>.sample.json`. It checks that the folder name equals `city.key` (requirement 2.3) and `glossary.city`, and it lists `snapshots/**/*.json`. Mapping files are kept as raw JSON, so the conformance suite can report schema problems as check 1. A missing or unreadable fixture is a problem on its dataset. A missing or invalid file is a problem that names the path.
 
 ### Test entry points
 
 - `test/conformance.test.ts` creates one `describe` block per city and dataset and one `it` per check. A failure message lists the problems, so `pnpm test:conformance` output explains itself.
 - `test/glossary.test.ts` runs check 8 alone for `pnpm test:glossary`, and also validates every `glossary.json`.
 
-### Privacy check (`scripts/check-privacy.ts`)
+### Privacy check (`scripts/privacy.ts`)
 
-The script uses the loader and exits with code 1 if it finds anything:
+The logic is `checkPrivacy(root): Finding[]` in `scripts/privacy.ts`, with `Finding = { file, dataset?, message }`. `scripts/check-privacy.ts` is the command behind `pnpm check:privacy`. It finds the repository root with `findRepoRoot`, prints every finding, and sets exit code 1 if there is any. `scripts/privacy.test.ts` tests the rules and `checkPrivacy` on temporary city folders.
 
-1. **Blocked keys in saved data.** For each sample and snapshot file of a dataset, it searches every object in the file for a key that is one of that dataset's blocked fields.
-   - A snapshot file belongs to the dataset whose key starts its name (`<datasetKey>.<anything>.json`).
-   - A snapshot whose name matches no dataset is itself a finding.
-2. **Columns that look personal.** For each column in the column list, it splits `fieldName` into lower-case tokens at non-letters and case changes.
-   - The column is flagged when a token is one of: owner, respondent, licensee, operator, inspector, complainant, tenant, landlord, agent, officer, applicant, contractor, defendant, plaintiff, person, contact, phone, telephone, fax, email, signature, firstname, lastname, fullname, surname.
-   - It is also flagged when the token `name` sits next to first, last, full, middle, given, family, owner, contact or person, or when the whole name is `name`.
-   - A flagged column must be in `blockedFields` or `privacyReview`. Otherwise it is a finding.
-3. **Blocked fields referenced by a mapping.** Any blocked field the mapping names is a finding (requirement 16.4).
+`checkPrivacy` walks every folder under `cities/`. It reads files with the loader's `readJson` and `repoPath`, and validates mapping files with `parseMapping`.
 
-Each finding prints the file, the dataset and the column or key. Task 13 also widens the `privacy-check` hook to `cities/`, so that saving fixtures runs the check too.
+1. **Mapping files.**
+   - A mapping file that cannot be read, or that fails the schema, is a finding: its blocked fields cannot be trusted.
+   - The schema rejects a mapping that names one of its blocked fields, so such a mapping is reported this way, with the path of the reference (requirement 16.4). The script also checks the `columnReferences` of every mapping that passes the schema against its blocked fields. That repeats the schema rule, so it finds nothing new today.
+2. **Blocked keys and email addresses in saved data.** This runs on every fixture file except the column list, so on samples, `*.meta.json` and `*.profile.json`, and on every snapshot file.
+   - It searches every object in the file for a key that is one of that dataset's blocked fields. Keys are compared without regard to case, so a key `Apartment` matches the blocked field `apartment`.
+   - It searches every string value for an email address.
+   - A fixture or snapshot file belongs to the dataset whose key starts its name (`<datasetKey>.<anything>.json`). When several keys match, the longest wins.
+   - A fixture file that belongs to no mapping file, and a snapshot whose name matches no dataset, are findings.
+3. **Columns that look personal or hold free text.** This runs on each column in `<datasetKey>.columns.json` whose `fieldName` is in neither `blockedFields` nor `privacyReview`.
+   - A name is split into lower-case tokens at non-letters, at a change from lower to upper case, and where a run of capitals meets a capitalised word. So `ContactEmail` gives `contact`, `email`, and `NOVDescription` gives `nov`, `description`.
+   - The column looks personal when a token is one of: owner, respondent, licensee, operator, inspector, complainant, tenant, landlord, agent, officer, applicant, contractor, defendant, plaintiff, person, contact, phone, telephone, fax, email, signature, firstname, lastname, fullname, surname, apartment, apt, suite.
+   - It also looks personal when the token `name` sits next to first, last, full, middle, given, family, owner, contact or person, or when the whole name is `name`.
+   - The same test runs on the column's display `name`, which catches run-together field names such as `ownerfirstname`.
+   - Otherwise, the column is free text when its `dataTypeName` is `text` and its field name or display name contains description, comment, remark or narrative anywhere, or has the token note, notes or details. So `novdescription` and `case_notes` are free text, and `description_id` of type `number` is not.
+   - A flagged column is a finding. The message says whether it looks personal or is free text, and asks for it to be added to `blockedFields`, or to `privacyReview` with the reason it holds no personal data.
+
+Each finding prints the file, the dataset and a message that names the column, key or path. Task 13 also widens the `privacy-check` hook to `cities/`, so that saving fixtures runs the check too.
 
 ## Data models
 
@@ -441,22 +457,22 @@ All values come from `cities/nyc/fixtures/` and from live queries made on 2026-1
 | `eventDate` | `inspectiondate` | `received_date` | `inspection_date` |
 | `status` | `violationstatus`: open `Open`, closed `Close` | `problem_status`: open `OPEN`, closed `CLOSE` | none, so the default is `other` |
 | `closedDate` | `currentstatusdate` | `problem_status_date` | none |
-| `description` | `novdescription` (C14) | join of `major_category`, `minor_category`, `problem_code` with ` / ` | first of `violation_description`, `action` |
+| `description` | pending (C14) | join of `major_category`, `minor_category`, `problem_code` with ` / ` | first of `violation_description`, `action` |
 | `category` | `ordernumber` | `major_category` | `violation_code` |
 | `result` / `grade` / `score` | none | `result` from `status_description` | `action` / `grade` / `score` |
 | Severity | map on `class`: C high, B medium, A low, I info | `none`, with `type` as the city's label (C6) | map on `critical_flag`: Critical high, Not Critical low, Not Applicable info |
 | Address | join of `housenumber`, `streetname`; locality `boro`; postcode `zip` | join of `house_number`, `street_name`; locality `borough`; postcode `post_code` | join of `building`, `street`; locality `boro`; postcode `zipcode`; `tradeName` from `dba` |
-| `blockedFields` | `apartment` | `apartment` | `phone` |
+| `blockedFields` | `apartment`, `novdescription` | `apartment` | `phone` |
 | `firstYear` | 1959 | 2003 | 2007 |
 | `recordUrlTemplate` | `https://hpdonline.nyc.gov/hpdonline/building/{buildingid}/overview` | none (dataset page) | `https://a816-health.nyc.gov/ABCEatsRestaurants/#!/Search/{camis}` |
 
 Reasons behind the less obvious choices:
 
 - **Restaurant `sourceId`.** Live queries found groups of rows with the same `camis`, `inspection_date` and `violation_code` but a different `inspection_type`. That is why the type is part of the key. They also found groups of fully identical rows, for example `camis` 50178594 on 2026-02-10 with code `10D`, cited twice with identical text. The second copy is rejected as `duplicate` (C10).
-- **Restaurant placeholder date.** The 1900-01-01 date is rejected as `before-first-year`. The `detail` text says it is the city's placeholder for an establishment not yet inspected. The restaurant's place is still built (C11).
+- **Restaurant placeholder date.** The 1900-01-01 date is rejected as `before-first-year`. The `detail` text names the value and the first year; the kit holds no city-specific wording. `docs/deployments/nyc.md` records that the city uses 1900-01-01 for establishments not yet inspected. The restaurant's place is still built (C11).
 - **Violation dates.** Invalid `inspectiondate` years such as 0217, 0219 and 0800, and the scattered rows before 1959, are rejected as `before-first-year`.
 - **Freshness and notices.** `freshness` and `notice` for each dataset are read from `fixtures/<datasetKey>.meta.json` and the dataset's live page during implementation. `staleAfterDays` is 7 for datasets that update daily.
-- **Violation sample.** The saved sample excludes `novdescription` and must be fetched again with it before the mapping can pass check 2.
+- **Violation descriptions.** A re-fetch of the sample with `novdescription` found a person's first name and part of a phone number in 2 of 42 rows. The column stays blocked, the sample stays without it, and the `housing-violations` mapping waits for the maintainer's decision on how violation wording is shown (C14).
 
 ## Error handling
 

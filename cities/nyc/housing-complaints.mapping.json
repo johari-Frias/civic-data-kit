@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "city": "nyc",
+  "datasetKey": "housing-complaints",
+  "kind": "complaint",
+  "app": "lease-check",
+  "placeKind": "building",
+  "source": {
+    "portal": "socrata",
+    "domain": "data.cityofnewyork.us",
+    "id": "ygpa-z7cr",
+    "landingUrl": "https://data.cityofnewyork.us/d/ygpa-z7cr"
+  },
+  "place": {
+    "idScheme": "hpd-building",
+    "idField": "building_id",
+    "officialIds": { "bin": "bin", "bbl": "bbl" }
+  },
+  "fields": {
+    "sourceId": "problem_id",
+    "eventDate": "received_date",
+    "description": { "join": ["major_category", "minor_category", "problem_code"], "separator": " / " },
+    "address": { "join": ["house_number", "street_name"], "separator": " " },
+    "locality": "borough",
+    "postcode": "post_code",
+    "lat": "latitude",
+    "lon": "longitude",
+    "status": "problem_status",
+    "closedDate": "problem_status_date",
+    "category": "major_category",
+    "result": "status_description"
+  },
+  "status": { "open": ["OPEN"], "closed": ["CLOSE"], "default": "other" },
+  "severity": { "rule": "none", "labelField": "type" },
+  "blockedFields": ["apartment"],
+  "privacyReview": [
+    {
+      "column": "status_description",
+      "reason": "HPD's standard status messages. On 2026-11-24 the whole dataset had 47 distinct values, with no email address, no honorific and no phone number other than HPD's own 212-863 lines."
+    }
+  ],
+  "firstYear": 2003,
+  "freshness": { "expectedUpdate": "daily", "staleAfterDays": 7 }
+}

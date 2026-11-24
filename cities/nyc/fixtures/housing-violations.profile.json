@@ -971,5 +971,10 @@
         "count": 841543
       }
     ]
-  }
+  },
+  "notes": [
+    "2026-11-24T01:42:10Z: the 42 sample rows were fetched again with novdescription included. In 2 of the 42 rows, novdescription contains what looks like a person's first name and part of a phone number, typed after the apartment number. The re-fetched file was discarded and the earlier sample, without novdescription, was kept.",
+    "novdescription stays blocked until the maintainer decides how violation descriptions are shown. It is never saved in fixtures.",
+    "apartment stays blocked. It is never requested and never saved."
+  ]
 }

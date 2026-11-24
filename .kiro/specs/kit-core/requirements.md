@@ -27,7 +27,7 @@ The live New York data does not fit the format in sections 5 and 6 as written. A
 | C11 | Places are also built from rejected rows whose place identity is valid. | A restaurant that has not been inspected yet has one placeholder row dated 1900-01-01. That row is rejected, but the restaurant should still be found and shown as having no records. |
 | C12 | The questions module returns a rule ID, numbers and record IDs, not sentences. | Section 12.5 forbids hard-coded user-facing strings. The wording lives in the English and Spanish message catalogues. |
 | C13 | A mapping may carry `privacyReview`: columns whose names look personal but that were checked and hold no personal data, each with the reason. | The privacy check flags column names such as `owner_name`. A city may publish a column whose name looks personal but holds none. This lets the person adding that city record the decision without changing code. |
-| C14 | New York housing violations show `novdescription`, the city's own wording, unchanged. The `apartment` column is blocked in both housing datasets. | `novdescription` is the only readable description of a violation. A scan of 400 recent rows found no person names. About 77% of rows name the apartment, and HPD publishes the same text on its own building pages. The apartment column on a complaint ties the complaint to the household that made it, so it is never requested. |
+| C14 | **Revised after approval.** `novdescription` stays blocked in New York housing violations, and so does `apartment` in both housing datasets. How violation wording is shown waits for the maintainer's decision, and the `housing-violations` mapping is written after it. | The approved version showed `novdescription` unchanged. A re-fetch of the sample with that column found a person's first name and part of a phone number in 2 of 42 rows, typed after the apartment number. Rule 5 forbids storing or showing a person's name, so the column cannot be shown as it is. The apartment column on a complaint ties the complaint to the household that made it, so it is never requested. |
 
 ## Glossary
 
@@ -236,7 +236,7 @@ The live New York data does not fit the format in sections 5 and 6 as written. A
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL include `cities/nyc/` with `city.json`, `glossary.json` and mapping files for `housing-violations` (`wvxf-dwi5`), `housing-complaints` (`ygpa-z7cr`) and `restaurant-inspections` (`43nn-pn8j`).
+1. THE SYSTEM SHALL include `cities/nyc/` with `city.json`, `glossary.json` and mapping files for `housing-violations` (`wvxf-dwi5`), `housing-complaints` (`ygpa-z7cr`) and `restaurant-inspections` (`43nn-pn8j`). The `housing-violations` mapping follows the decision in C14.
 2. THE SYSTEM SHALL take every column name and value in those files from the saved live fixtures.
 3. THE SYSTEM SHALL map housing violation classes as C to `high`, B to `medium`, A to `low` and I to `info`, and SHALL keep the class as the city's label.
 4. THE SYSTEM SHALL map restaurant `critical_flag` values as `Critical` to `high`, `Not Critical` to `low` and `Not Applicable` to `info`, and SHALL keep the flag as the city's label.

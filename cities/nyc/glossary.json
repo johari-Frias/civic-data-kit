@@ -1,0 +1,291 @@
+{
+  "city": "nyc",
+  "entries": [
+    {
+      "datasetKey": "housing-complaints",
+      "category": "DOOR/WINDOW",
+      "plain": {
+        "en": "Someone reported a problem with a door or window.",
+        "es": "Alguien reportó un problema con una puerta o ventana."
+      },
+      "sourceText": "DOOR/WINDOW",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-complaints",
+      "category": "ELECTRIC",
+      "plain": {
+        "en": "Someone reported a problem with electricity.",
+        "es": "Alguien reportó un problema con la electricidad."
+      },
+      "sourceText": "ELECTRIC",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-complaints",
+      "category": "FLOORING/STAIRS",
+      "plain": {
+        "en": "Someone reported a problem with flooring or stairs.",
+        "es": "Alguien reportó un problema con el piso o las escaleras."
+      },
+      "sourceText": "FLOORING/STAIRS",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-complaints",
+      "category": "GENERAL",
+      "plain": {
+        "en": "Someone reported a general problem.",
+        "es": "Alguien reportó un problema general."
+      },
+      "sourceText": "GENERAL",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-complaints",
+      "category": "HEAT/HOT WATER",
+      "plain": {
+        "en": "Someone reported a problem with heat or hot water.",
+        "es": "Alguien reportó un problema con la calefacción o el agua caliente."
+      },
+      "sourceText": "HEAT/HOT WATER",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-complaints",
+      "category": "HEATING",
+      "plain": {
+        "en": "Someone reported a problem with heating.",
+        "es": "Alguien reportó un problema con la calefacción."
+      },
+      "sourceText": "HEATING",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-complaints",
+      "category": "PAINT/PLASTER",
+      "plain": {
+        "en": "Someone reported a problem with paint or plaster.",
+        "es": "Alguien reportó un problema con la pintura o el yeso."
+      },
+      "sourceText": "PAINT/PLASTER",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-complaints",
+      "category": "PLUMBING",
+      "plain": {
+        "en": "Someone reported a problem with plumbing.",
+        "es": "Alguien reportó un problema de plomería."
+      },
+      "sourceText": "PLUMBING",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "housing-complaints",
+      "category": "UNSANITARY CONDITION",
+      "plain": {
+        "en": "Someone reported dirty or unclean conditions.",
+        "es": "Alguien reportó condiciones de suciedad o falta de higiene."
+      },
+      "sourceText": "UNSANITARY CONDITION",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "02B",
+      "plain": {
+        "en": "The inspector noted that a hot food item was not kept at 140 °F or hotter.",
+        "es": "El inspector anotó que un alimento caliente no se mantenía a 140 °F o más."
+      },
+      "sourceText": "Hot TCS food item not held at or above 140 °F.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "02G",
+      "plain": {
+        "en": "The inspector noted that a cold food was kept above its temperature limit. The limits are 41 °F for cold food, 38 °F for smoked or processed fish, 45 °F for unbroken raw eggs, and the required temperature for food in low-oxygen packaging.",
+        "es": "El inspector anotó que un alimento frío se mantenía por encima de su límite de temperatura. Los límites son 41 °F para alimentos fríos, 38 °F para pescado ahumado o procesado, 45 °F para huevos crudos sin romper y la temperatura requerida para alimentos en envases con poco oxígeno."
+      },
+      "sourceText": "Cold TCS food item held above 41 °F; smoked or processed fish held above 38 °F; intact raw eggs held above 45 °F; or reduced oxygen packaged (ROP) TCS foods held above required temperatures except during active necessary preparation.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "04H",
+      "plain": {
+        "en": "The inspector noted that raw, cooked or prepared food was contaminated, or was not thrown out as the business's food safety plan (HACCP plan) requires.",
+        "es": "El inspector anotó que había alimentos crudos, cocidos o preparados contaminados, o que no se desecharon como lo exige el plan de seguridad alimentaria del negocio (plan HACCP)."
+      },
+      "sourceText": "Raw, cooked or prepared food is adulterated, contaminated, cross-contaminated, or not discarded in accordance with HACCP plan.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "04L",
+      "plain": {
+        "en": "The inspector noted signs of mice, or live mice, in food or non-food areas.",
+        "es": "El inspector anotó señales de ratones, o ratones vivos, en áreas con o sin alimentos."
+      },
+      "sourceText": "Evidence of mice or live mice in establishment's food or non-food areas.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "04N",
+      "plain": {
+        "en": "The inspector noted flies linked to food, garbage or sewage, or other nuisance pests, in food or non-food areas. These flies include house flies, drain flies and fruit flies.",
+        "es": "El inspector anotó la presencia de moscas asociadas con alimentos, basura o aguas residuales, u otras plagas molestas, en áreas con o sin alimentos. Entre estas moscas están la mosca doméstica, la mosca de drenaje y la mosca de la fruta."
+      },
+      "sourceText": "Filth flies or food/refuse/sewage associated with (FRSA) flies or other nuisance pests in establishment’s food and/or non-food areas. FRSA flies include house flies, blow flies, bottle flies, flesh flies, drain flies, Phorid flies and fruit flies.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "05D",
+      "plain": {
+        "en": "The inspector noted a problem with hand washing. This can mean a hand washing sink was missing, too far away, blocked, out of reach or used for other things, or had no hot and cold water, weak water pressure, no soap or nothing to dry hands.",
+        "es": "El inspector anotó un problema con el lavado de manos. Puede significar que faltaba un lavamanos o estaba demasiado lejos, bloqueado, fuera de alcance o se usaba para otras cosas, o que no tenía agua caliente y fría, buena presión de agua, jabón ni con qué secarse las manos."
+      },
+      "sourceText": "No hand washing facility in or adjacent to toilet room or within 25 feet of a food preparation, food service or ware washing area. Hand washing facility not accessible, obstructed or used for non-hand washing purposes. No hot and cold running water or water at inadequate pressure. No soap or acceptable hand-drying device.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "06C",
+      "plain": {
+        "en": "The inspector noted a problem with protecting food from contamination. This can mean food, supplies or equipment were not protected during storage, preparation, transport, display or service, or from a customer's refillable container, or condiments were not in single-serving containers or given out directly by the business.",
+        "es": "El inspector anotó un problema con la protección de los alimentos contra la contaminación. Puede significar que alimentos, suministros o equipos no estaban protegidos al guardarlos, prepararlos, transportarlos, exhibirlos o servirlos, o del envase reutilizable de un cliente, o que los condimentos no estaban en envases individuales ni los entregaba directamente el negocio."
+      },
+      "sourceText": "Food, supplies, or equipment not protected from potential source of contamination during storage, preparation, transportation, display, service or from customer’s refillable, reusable container. Condiments not in single-service containers or dispensed directly by the vendor.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "06D",
+      "plain": {
+        "en": "The inspector noted that a surface that touches food was not properly washed, rinsed and sanitized after use or after something that may have contaminated it.",
+        "es": "El inspector anotó que una superficie que toca alimentos no se lavó, enjuagó y desinfectó correctamente después de usarla o después de algo que pudo contaminarla."
+      },
+      "sourceText": "Food contact surface not properly washed, rinsed and sanitized after each use and following any activity when contamination may have occurred.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "06E",
+      "plain": {
+        "en": "The inspector noted that sanitized equipment or utensils, including utensils in use for serving food, were not used or stored properly.",
+        "es": "El inspector anotó que equipos o utensilios desinfectados, incluidos los utensilios en uso para servir alimentos, no se usaban o guardaban correctamente."
+      },
+      "sourceText": "Sanitized equipment or utensil, including in-use food dispensing utensil, improperly used or stored.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "08A",
+      "plain": {
+        "en": "The inspector noted places where rodents, insects or other pests could hide, or conditions that favor them.",
+        "es": "El inspector anotó lugares donde podían esconderse roedores, insectos u otras plagas, o condiciones que los favorecían."
+      },
+      "sourceText": "Establishment is not free of harborage or conditions conducive to rodents, insects or other pests.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "08C",
+      "plain": {
+        "en": "The inspector noted a problem with pesticides or other toxic chemicals. This can mean a pesticide was not properly labeled or was used by someone without a license, a pesticide or other toxic chemical was not used or stored properly, or an unprotected, unlocked bait station was used.",
+        "es": "El inspector anotó un problema con pesticidas u otros químicos tóxicos. Puede significar que un pesticida no tenía la etiqueta correcta o lo usó alguien sin licencia, que un pesticida u otro químico tóxico no se usaba o guardaba correctamente, o que se usaba una estación de cebo sin protección y sin cerrar con llave."
+      },
+      "sourceText": "Pesticide not properly labeled or used by unlicensed individual. Pesticide, other toxic chemical improperly used/stored. Unprotected, unlocked bait station used.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "09C",
+      "plain": {
+        "en": "The inspector noted a problem with a surface that touches food. This can mean it was not designed, built or kept up properly, was made of the wrong materials, was not easy to clean, or was not sanitized and kept in good repair.",
+        "es": "El inspector anotó un problema con una superficie que toca alimentos. Puede significar que no estaba bien diseñada, construida o mantenida, que era de materiales no adecuados, que no era fácil de limpiar, o que no estaba desinfectada y en buen estado."
+      },
+      "sourceText": "Design, construction, materials used or maintenance of food contact surface improper. Surface not easily cleanable, sanitized and maintained.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "09E",
+      "plain": {
+        "en": "The inspector noted that a sign telling people to wash their hands was not posted near or above the hand washing sink.",
+        "es": "El inspector anotó que el letrero para lavarse las manos no estaba colocado cerca o encima del lavamanos."
+      },
+      "sourceText": "Wash hands sign not posted near or above hand washing sink.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "10B",
+      "plain": {
+        "en": "The inspector noted a problem with plumbing or drainage. This can mean a required device to stop water from flowing backward was missing, equipment or floors did not drain properly, the sewage system needed repair or was not working properly, or condensation or liquid waste was not disposed of properly.",
+        "es": "El inspector anotó un problema de plomería o drenaje. Puede significar que faltaba un dispositivo requerido para evitar que el agua fluya en sentido contrario, que el equipo o el piso no drenaba bien, que el sistema de aguas residuales necesitaba reparación o no funcionaba bien, o que la condensación o los desechos líquidos no se eliminaban correctamente."
+      },
+      "sourceText": "Anti-siphonage or back-flow prevention device not provided where required; equipment or floor not properly drained; sewage disposal system in disrepair or not functioning properly. Condensation or liquid waste improperly disposed of.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "10E",
+      "plain": {
+        "en": "The inspector noted that an accurate thermometer was missing or not in the right place in a refrigerator, cold storage or equipment that keeps food hot.",
+        "es": "El inspector anotó que faltaba un termómetro preciso, o que no estaba en el lugar correcto, en un refrigerador, una cámara fría o un equipo que mantiene caliente la comida."
+      },
+      "sourceText": "Accurate thermometer not provided or properly located in refrigerated, cold storage or hot holding equipment",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "10F",
+      "plain": {
+        "en": "The inspector noted a problem with a surface or equipment that does not touch food. This can mean it was made of a material that is not allowed, was not kept clean, or was not sealed, raised, spaced or movable so it can be cleaned on all sides, above and underneath.",
+        "es": "El inspector anotó un problema con una superficie o un equipo que no toca alimentos. Puede significar que era de un material no permitido, que no se mantenía limpio, o que no estaba sellado, elevado, separado o movible para poder limpiarlo por todos los lados, por arriba y por debajo."
+      },
+      "sourceText": "Non-food contact surface or equipment made of unacceptable material, not kept clean, or not properly sealed, raised, spaced or movable to allow accessibility for cleaning on all sides, above and underneath the unit.",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "restaurant-inspections",
+      "category": "10G",
+      "plain": {
+        "en": "The inspector noted that the cleaning and sanitizing of dishes, utensils or other tableware and equipment was not done properly.",
+        "es": "El inspector anotó que la limpieza y desinfección de platos, utensilios u otra vajilla y equipo no se hacía correctamente."
+      },
+      "sourceText": "Dishwashing and ware washing: Cleaning and sanitizing of tableware, including dishes, utensils, and equipment deficient.",
+      "reviewedBy": "",
+      "reviewed": false
+    }
+  ]
+}

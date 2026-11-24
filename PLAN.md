@@ -1,0 +1,109 @@
+# Civic Data Kit: end-to-end plan
+
+This file tracks everything needed to finish the Civic Data Kit, from setup to the hackathon submission. It is a checklist, not the specification.
+
+- What to build and how it must behave: `docs/build-spec.md`.
+- How it looks: `docs/design.md` and `docs/design-reference/`.
+- The detailed tasks of each spec: `.kiro/specs/<spec>/tasks.md`. Each spec's tasks are written when that spec is created.
+
+Status marks: `[x]` done, `[~]` in progress, `[ ]` not started. Items marked **Needs you** wait on the maintainer.
+
+## Needs you
+
+- [ ] **Decide how New York violation wording is shown.** HPD's violation text (`novdescription`) sometimes contains a tenant's first name and part of a phone number, so it is blocked. Until this is decided, the `housing-violations` mapping is not written and `pnpm check:privacy` reports its fixtures. The options:
+  1. Show HPD's standard wording for each order number, kept in the glossary and checked by a person, with a link to HPD's page for the full text. No row text is stored. A record's `description` becomes optional when a dataset has no safe description column.
+  2. Show HPD's text only up to "LOCATED AT", where the names appeared. More specific, but it cannot guarantee that no name appears earlier in the text.
+- [ ] **Review the New York glossary.** All 26 entries in `cities/nyc/glossary.json` are drafts marked `"reviewed": false`, so none is shown to users. A person reads each one, edits it if needed, and sets `"reviewed": true` with their role in `reviewedBy`.
+- [ ] **Approve publishing to GitHub** as the public repository `civic-data-kit`, and create it (or allow the GitHub CLI to be installed).
+- [ ] **Approve each AWS change** before it is made. The planned changes are listed in the `infrastructure` spec before anything is created.
+- [ ] **Add the `KIRO_API_KEY` secret** to the GitHub repository for the headless Kiro check in CI.
+- [ ] **Create `.kiro/settings/mcp.json`** by hand. Kiro blocks agents from writing it. The content is in `docs/kiro-log.md`.
+- [ ] **Choose the final logo.** The designs use a placeholder house icon.
+
+## 1. Setup
+
+- [x] Workspace: pnpm, Turborepo, TypeScript, Vitest, fast-check, zod.
+- [x] MIT licence, `.gitignore` (private planning files stay out of the repository).
+- [x] Build specification and design moved into `docs/`, with the four reference screens.
+- [x] Kiro configuration: steering files, custom agents, hooks, the add-a-city skill and workflow.
+- [x] New York fixtures read from the live portal.
+- [ ] Install the Kiro powers listed in build-spec section 17.6.
+- [ ] Pre-commit script and CI that run the same checks as the hooks.
+
+## 2. Specs, in build order
+
+Each spec gets `requirements.md`, `design.md` and `tasks.md`, approved before code. After each task: `pnpm verify` and an entry in `docs/kiro-log.md`.
+
+| # | Spec | Covers | Status |
+|---|---|---|---|
+| 1 | `kit-core` | Shared model, mapping format, normaliser, summaries, freshness, questions, conformance, privacy check, New York reference city | `[~]` Built and tested. Waits on the violation wording decision. |
+| 2 | `portal-adapters` | Socrata, CKAN and ArcGIS adapters, live driver, snapshots | `[ ]` |
+| 3 | `design-system` | Tokens, components, Storybook, accessibility checks | `[ ]` |
+| 4 | `kit-ui` | Shared screens and every screen state, sharing, print | `[ ]` |
+| 5 | `lease-check` | Application 1 on the live driver | `[ ]` |
+| 6 | `inspection-finder` | Application 2 on the live driver | `[ ]` |
+| 7 | `add-a-city` | The repeatable add-a-city process with Kiro | `[ ]` |
+| 8 | `infrastructure` | AWS CDK stacks, environments, secrets | `[ ]` |
+| 9 | `warehouse-ingest` | Nightly loading pipeline in Python | `[ ]` |
+| 10 | `sql-models` | dbt models and the comparison statistic | `[ ]` |
+| 11 | `search-and-geocode` | Address and business search | `[ ]` |
+| 12 | `report-api` | The report API | `[ ]` |
+| 13 | `ai-glossary` | Drafting glossary entries with AI for human review | `[ ]` |
+| 14 | `ai-explain` | Grounded AI summaries and the checker | `[ ]` |
+| 15 | `ai-evaluation` | Test set and model comparison | `[ ]` |
+| 16 | `ai-ask` | "Ask about this building" agent | `[ ]` |
+| 17 | `i18n` | English and Spanish | `[ ]` |
+| 18 | `ops-monitoring` | Alarms, dashboards, synthetic checks | `[ ]` |
+| 19 | `self-maintenance` | Nightly maintenance job and the maintainer dashboard (Kiro Crew app, separate repository) | `[ ]` |
+| 20 | `deployment-profiles` | One deployment per organisation, proven in a second AWS account | `[ ]` |
+| 21 | `kit-power` | The kit packaged as a Kiro power | `[ ]` |
+
+Designs still to draw in the chosen look and show before building (design.md section 9): Inspection Finder screens, the map and its list, Glossary, Method and sources, Saved, every screen state, severity labels, the comparison card, search suggestions, Spanish layouts, print layout.
+
+## 3. Cities
+
+Each city follows build-spec section 19 and gets a log in `docs/deployments/<city>.md`.
+
+- [~] New York City: housing complaints and restaurant inspections pass conformance. Housing violations wait on the wording decision.
+- [ ] Chicago: building violations, food inspections.
+- [ ] Austin: code complaints, food inspection scores.
+- [ ] Boston (CKAN): building violations, food inspections. Confirm resource IDs and that the food dataset is current.
+- [ ] Detroit (ArcGIS): blight tickets, restaurant inspections. Confirm services and layers.
+- [ ] Further cities to reach eight to ten, chosen from the candidates in build-spec section 7.2.
+
+## 4. Accounts and cloud
+
+- [ ] Confirm the AWS account and region to use, and that Bedrock model access is enabled.
+- [ ] Two Amplify apps, one per application folder.
+- [ ] Amazon Location Service key restricted to the apps' domains.
+- [ ] A second AWS account to prove deployment profiles.
+- [ ] Spending alarm in place.
+
+## 5. Quality
+
+- [ ] Unit, property, conformance, agreement, contract, end-to-end, accessibility, visual and load tests, as in build-spec section 16.
+- [ ] Speed targets measured in CI.
+- [ ] AI evaluation report comparing at least three models.
+- [ ] Accessibility report, with every colour pair measured.
+
+## 6. Documentation
+
+- [ ] `README.md`: what it is, live links, both application folders, how to run, add a city and deploy, data sources and terms, licence.
+- [~] `docs/kiro-log.md`, after every task.
+- [ ] `docs/experiments.md`: one mapping built by plain chat and once with spec, steering and MCP.
+- [~] `docs/deployments/<city>.md` for each city.
+- [~] `docs/decisions/` for each significant choice.
+- [ ] `docs/reports/`: data quality, AI evaluation, accessibility.
+- [ ] `docs/architecture.md`, `docs/deploy.md`, `docs/runbook.md`, `docs/method.md`.
+
+## 7. Hackathon submission
+
+The rules and deadline are on <https://kiroween.devpost.com/rules>.
+
+- [ ] Public GitHub repository with the MIT licence detected, all source and setup instructions, and `.kiro/` at the root.
+- [ ] Exactly two application folders: `apps/lease-check` and `apps/inspection-finder`.
+- [ ] A working link to each app, free and without login for judges, kept live through judging.
+- [ ] Text description, in English.
+- [ ] Demo video under three minutes, public on YouTube, with no third-party trademarks or copyrighted music.
+- [ ] Kiro write-up covering: Kiro IDE, CLI, Web and Crew; custom agents; hooks; spec-driven development compared with vibe coding; steering; MCP; property-based testing; powers.
+- [ ] Optional bonuses: blog post and social post, in the maintainer's own words.

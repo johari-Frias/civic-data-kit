@@ -15,11 +15,13 @@ type Status = "open" | "closed" | "other";
 type RecordKind = "violation" | "complaint" | "inspection" | "service-request" | "permit";
 
 interface Place {
-  placeId: string;            // `${city}:${officialId}` or `${city}:addr:${normalisedAddress}`
+  placeId: string;            // `${city}:${scheme}:${value}` or `${city}:addr:${normalisedAddress}`
   city: string;               // city key, for example "nyc"
   kind: "building" | "business";
   address: string;            // display form
   normalisedAddress: string;
+  locality?: string;          // borough or neighbourhood, as published
+  postcode?: string;          // as published
   lat?: number;
   lon?: number;
   officialIds?: Record<string, string>;  // identifiers the city publishes
@@ -41,6 +43,7 @@ interface CivicRecord {
   category?: string;          // glossary key
   description: string;        // original text, unchanged
   result?: string;            // inspections: result as published
+  grade?: string;             // letter grade or placard, as published
   score?: number;
   sourceUrl: string;          // link to the official record or dataset
   loadedAt: string;           // ISO date-time
@@ -68,7 +71,9 @@ The types and their zod schemas live in the `model` module of `skeleton/core`. E
 - Keep the city's own severity label in `sourceSeverityLabel` so screens can show it beside the shared severity.
 - `tradeName` holds a business trade name only. Never put a person's name in any field.
 - A record that cannot be normalised goes to a rejects list with a reason. Never drop a row silently.
-- Where a city publishes official building identifiers, join records to places by identifier, not by address text (section 10). Use the `addr:` form of `placeId` only when no identifier is published.
+- Where a city publishes official building identifiers, join records to places by identifier, not by address text (section 10). `scheme` and `value` in `placeId` come from the mapping's `place` block (section 6.2). Use the `addr:` form only when the row has no value in the identifier column.
+- A row whose record ID has already appeared in the same batch goes to the rejects list with the reason `duplicate`. The earlier record is kept.
+- Places are built from every row with a valid place identity, including rows rejected for another reason. A restaurant whose only row is rejected can still be found, and is shown as having no records.
 
 ## Core modules (`skeleton/core`)
 
@@ -79,9 +84,10 @@ The types and their zod schemas live in the `model` module of `skeleton/core`. E
 | `normalise` | Raw row to `CivicRecord` and `Place`, with a rejects list |
 | `address` | Address normalisation. Must be idempotent. |
 | `summary` | Builds `Summary` from records |
-| `freshness` | Decides whether data is stale from load time and the mapping's threshold |
-| `questions` | Rule-based "questions to ask" from record categories |
+| `freshness` | Decides whether data is stale from the mapping's threshold. Age is measured from the source's last update when it is known, and from the load time otherwise. |
+| `questions` | Rule-based "questions to ask" from a building's records. Each question is a rule ID, its numbers and the IDs of the records behind it. The wording lives in the English and Spanish message catalogues. |
 | `conformance` | Test suite every mapping must pass |
+| `cities` | Node only. Reads and validates the `cities/` folder from disk. It is a separate entry point, `@civic-data-kit/core/cities`, so the main entry point stays safe for browsers. |
 
 ## Requirements
 

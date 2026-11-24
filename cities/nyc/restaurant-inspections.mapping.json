@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "city": "nyc",
+  "datasetKey": "restaurant-inspections",
+  "kind": "inspection",
+  "app": "inspection-finder",
+  "placeKind": "business",
+  "source": {
+    "portal": "socrata",
+    "domain": "data.cityofnewyork.us",
+    "id": "43nn-pn8j",
+    "landingUrl": "https://data.cityofnewyork.us/d/43nn-pn8j"
+  },
+  "place": {
+    "idScheme": "camis",
+    "idField": "camis",
+    "officialIds": { "bin": "bin", "bbl": "bbl" }
+  },
+  "fields": {
+    "sourceId": { "join": ["camis", "inspection_date", "inspection_type", "violation_code"], "separator": "|" },
+    "eventDate": "inspection_date",
+    "description": { "first": ["violation_description", "action"] },
+    "address": { "join": ["building", "street"], "separator": " " },
+    "locality": "boro",
+    "postcode": "zipcode",
+    "lat": "latitude",
+    "lon": "longitude",
+    "category": "violation_code",
+    "result": "action",
+    "grade": "grade",
+    "score": "score",
+    "tradeName": "dba"
+  },
+  "status": { "open": [], "closed": [], "default": "other" },
+  "severity": {
+    "rule": "map",
+    "field": "critical_flag",
+    "map": { "Critical": "high", "Not Critical": "low", "Not Applicable": "info" }
+  },
+  "blockedFields": ["phone"],
+  "privacyReview": [
+    {
+      "column": "violation_description",
+      "reason": "DOHMH's standard wording for each violation code. On 2026-11-24 the whole dataset had 226 distinct values, with no email address, phone number or honorific."
+    },
+    {
+      "column": "cuisine_description",
+      "reason": "A cuisine type. On 2026-11-24 the whole dataset had 91 distinct values, with no email address, phone number or honorific."
+    }
+  ],
+  "recordUrlTemplate": "https://a816-health.nyc.gov/ABCEatsRestaurants/#!/Search/{camis}",
+  "firstYear": 2007,
+  "notice": "The dataset contains every sustained or not yet adjudicated violation citation from every full or special program inspection conducted up to three years prior to the most recent inspection for restaurants and college cafeterias in an active status on the RECORD DATE (date of the data pull). Because this dataset is compiled from several large administrative data systems, it contains some illogical values that could be a result of data entry or transfer errors. Data may also be missing.",
+  "freshness": { "expectedUpdate": "daily", "staleAfterDays": 7 }
+}

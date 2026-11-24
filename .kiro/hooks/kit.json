@@ -17,9 +17,9 @@
     },
     {
       "name": "privacy-check",
-      "description": "Runs the privacy check when core, warehouse or service code is saved.",
+      "description": "Runs the privacy check when city files, core, warehouse or service code is saved.",
       "trigger": "PostFileSave",
-      "matcher": "(skeleton/core|skeleton/warehouse|services)/.*",
+      "matcher": "(cities|skeleton/core|skeleton/warehouse|services)/.*",
       "action": { "type": "command", "command": "pnpm check:privacy" }
     },
     {
