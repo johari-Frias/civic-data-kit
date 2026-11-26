@@ -11,7 +11,7 @@ Status marks: `[x]` done, `[~]` in progress, `[ ]` not started. Items marked **N
 ## Needs you
 
 - [x] **Decide how New York violation wording is shown.** Decided: standard wording per order number from HPD's data dictionary, kept in the reviewed glossary, with a link to HPD's page for the full text (`docs/decisions/004`).
-- [ ] **Approve the `portal-adapters` spec** in `.kiro/specs/portal-adapters/`. Code for spec 2 starts after approval.
+- [x] **Approve the `portal-adapters` spec.** Approved.
 - [ ] **Review the New York glossary.** All 49 entries in `cities/nyc/glossary.json` are drafts marked `"reviewed": false`, so none is shown to users. A person reads each one, edits it if needed, and sets `"reviewed": true` with their role in `reviewedBy`.
 - [ ] **Approve publishing to GitHub** as the public repository `civic-data-kit`, and create it (or allow the GitHub CLI to be installed).
 - [ ] **Approve each AWS change** before it is made. The planned changes are listed in the `infrastructure` spec before anything is created.
@@ -37,7 +37,7 @@ Each spec gets `requirements.md`, `design.md` and `tasks.md`, approved before co
 | # | Spec | Covers | Status |
 |---|---|---|---|
 | 1 | `kit-core` | Shared model, mapping format, normaliser, summaries, freshness, questions, conformance, privacy check, New York reference city | `[x]` |
-| 2 | `portal-adapters` | Socrata, CKAN and ArcGIS adapters, live driver, snapshots | `[~]` Spec written, waiting for approval |
+| 2 | `portal-adapters` | Socrata, CKAN and ArcGIS adapters, live driver, snapshots | `[x]` |
 | 3 | `design-system` | Tokens, components, Storybook, accessibility checks | `[ ]` |
 | 4 | `kit-ui` | Shared screens and every screen state, sharing, print | `[ ]` |
 | 5 | `lease-check` | Application 1 on the live driver | `[ ]` |

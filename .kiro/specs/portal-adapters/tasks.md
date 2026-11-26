@@ -171,16 +171,17 @@ Property-test tasks are required. Every property test runs at least 200 cases. N
   - [x] 12.4 Property test PA8: fallback is total and honest
     - _Requirements: 9.5–9.8, 10.1, 10.4, 10.6_
 
-- [ ] 13. Live smoke test
-  - [ ] 13.1 Write `vitest.live.config.ts`, `live/portals.live.ts` and the root command `test:live`, as in design.md "Testing strategy"
+- [x] 13. Live smoke test
+  - [x] 13.1 Write `vitest.live.config.ts`, `live/portals.live.ts` and the root command `test:live`, as in design.md "Testing strategy"
     - Confirm that `pnpm test --run` lists no file from `live/`, and that the live tests contain no skipped test.
+    - Follow decision 21 for Detroit: its column list, metadata and the row read narrowed by the indexed `neighborhood`, and no live search. The details settled here are in design.md "Testing strategy".
     - _Requirements: 12.4_
-  - [ ] 13.2 Run `pnpm test:live` and record its output in the Kiro log entry
+  - [x] 13.2 Run `pnpm test:live` and record its output in the Kiro log entry
     - A failure caused by a changed portal is a finding: stop and report it with the evidence. Do not change a test to make it pass.
     - _Requirements: 12.4_
 
-- [ ] 14. New York snapshots
-  - [ ] 14.1 Save a snapshot of each New York dataset with `pnpm snapshot:save --place …`, with scope `places` (decision 1 in design.md)
+- [x] 14. New York snapshots
+  - [x] 14.1 Save a snapshot of each New York dataset with `pnpm snapshot:save --place …`, with scope `places` (decision 1 in design.md)
     - Places for `housing-violations` and `housing-complaints`: every `nyc:hpd-building:` place ID that `normaliseBatch` builds from `cities/nyc/fixtures/housing-violations.sample.json` and `cities/nyc/fixtures/housing-complaints.sample.json`, the same list for both datasets, so that a sample building's report stays complete when the portal fails.
     - Places for `restaurant-inspections`: every `nyc:camis:` place ID that `normaliseBatch` builds from `cities/nyc/fixtures/restaurant-inspections.sample.json`.
     - Leave out `addr:` places, because `--place` takes only the mapping's own scheme. When deployment profiles exist (spec 20, `deployment-profiles`), the places in a profile's demo list are added and the snapshots saved again.
@@ -189,15 +190,18 @@ Property-test tasks are required. Every property test runs at least 200 cases. N
     - Record the command, the scope, the place IDs, the row counts and the file sizes in `docs/deployments/nyc.md`.
     - _Requirements: 10.1, 11.1–11.3, 11.7_
 
-- [ ] 15. Keep the build specification the single source of truth
-  - [ ] 15.1 Write changes C16 to C26 into `docs/build-spec.md`, sections 6, 7.1, 7.2, 7.3, 8.2, 9.1, 19 and 22
+- [x] 15. Keep the build specification the single source of truth
+  - [x] 15.1 Write changes C16 to C27 into `docs/build-spec.md`, sections 6, 7.1, 7.2, 7.3, 8.2, 9.1, 19, 22 and 23
+    - C27 (Boston's date forms) goes into the Boston note in section 7.3, and the term "Snapshot" in section 23 follows C22. The snapshot rules are a new section 6.5.
     - _Requirements: all_
-  - [ ] 15.2 Update `.kiro/steering/portals.md` and `.kiro/steering/city-mapping.md` to match, and add `pnpm test:live`, `pnpm snapshot:save` and `pnpm fixtures:record` to the commands table in `.kiro/steering/tech.md`
+  - [x] 15.2 Update `.kiro/steering/portals.md` and `.kiro/steering/city-mapping.md` to match, and add `pnpm test:live`, `pnpm snapshot:save` and `pnpm fixtures:record` to the commands table in `.kiro/steering/tech.md`
     - _Requirements: all_
-  - [ ] 15.3 Write decision records `docs/decisions/005` to `008` for the decisions listed in design.md "Decisions", each including the decisions on the open questions that it names
+  - [x] 15.3 Write decision records `docs/decisions/005` to `008` for the decisions listed in design.md "Decisions", each including the decisions on the open questions that it names
+    - C27 and decisions 16 to 22 go into 005, and decision 23 into 007 (design.md "Decisions").
     - _Requirements: all_
 
-- [ ] 16. Final check
-  - [ ] 16.1 Run `pnpm verify`, `pnpm test:conformance`, `pnpm test:glossary`, `pnpm check:privacy` and `pnpm test:live`
+- [x] 16. Final check
+  - [x] 16.1 Run `pnpm verify`, `pnpm test:conformance`, `pnpm test:glossary`, `pnpm check:privacy` and `pnpm test:live`
     - Confirm that every acceptance criterion in requirements.md is covered by at least one test, and list the mapping in the Kiro log entry.
+    - The check found two criteria without a test of their own: 1.4 (the platform's `fetch` as the default) and 12.4 (the command kept out of `pnpm verify`, with no skipped tests). A test in `test/http.test.ts` and `test/live-smoke.test.ts` now cover them.
     - _Requirements: all_

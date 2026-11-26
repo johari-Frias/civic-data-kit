@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { PortalError } from "../src/errors";
 import { BATCH_RETRY, getJson, INTERACTIVE_RETRY, parseHttpDate, parseRetryAfter, resolveContext, type JsonRequest, type RetryPolicy } from "../src/http";
 import { scriptedFetch, type Scripted } from "./scripted-fetch";
@@ -60,6 +60,23 @@ describe("getJson", () => {
     const response = await getJson(s.request, s.context);
     expect(response).toEqual({ status: 200, body: [{ camis: "41" }], lastModified: "Mon, 23 Nov 2026 23:09:46 GMT", attempts: 1 });
     expect(s.calls).toEqual([{ url: URL_WITH_QUERY, method: "GET", headers: {}, hasSignal: true }]);
+  });
+
+  it("uses the platform's fetch when the caller supplies none, and only the caller's when it supplies one (requirement 1.4)", async () => {
+    const platform = scriptedFetch([ok, ok]);
+    vi.stubGlobal("fetch", platform.fetch);
+    try {
+      const request: JsonRequest<unknown> = { portal: "socrata", url: URL_WITH_QUERY, schema: z.array(z.record(z.string(), z.unknown())) };
+      const response = await getJson(request, resolveContext({ now: () => NOW }));
+      expect(response.body).toEqual([{ camis: "41" }]);
+      expect(platform.calls).toEqual([{ url: URL_WITH_QUERY, method: "GET", headers: {}, hasSignal: true }]);
+      const own = setup([ok]);
+      await getJson(own.request, own.context);
+      expect(own.calls).toHaveLength(1);
+      expect(platform.calls).toHaveLength(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it.each([202, 429, 500, 502, 503, 504])("retries HTTP %i and then succeeds", async (status) => {

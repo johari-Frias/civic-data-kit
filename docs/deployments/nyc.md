@@ -170,6 +170,51 @@ The restaurant dataset was reloaded at 2026-11-23T23:06:06Z. Its row count went 
 - Each entry's `sourceText` is the "Full Description" for its order number in HPD's data dictionary, `HPD_Code_Violations_Data_Dictionary.xlsx`, "Order Number" tab. The tab lists 417 order numbers. The file is attached to the dataset at <https://data.cityofnewyork.us/d/wvxf-dwi5> (see "Data dictionaries and guides").
 - 23 order numbers in the sample have draft entries in `cities/nyc/glossary.json`. All are unreviewed.
 
+## Snapshots
+
+The live driver serves these files when the portal fails (portal-adapters spec, decisions 1 to 3). All three use scope `places` (decision 1). The smallest dataset, restaurant-inspections, has 296,232 rows, and its 35 snapshot rows take 23,284 bytes, so a full snapshot of any of the three would be far larger than the 10 MB limit for snapshots committed to Git. They cover the places that `normaliseBatch` builds from the saved samples in `cities/nyc/fixtures/`, without `addr:` places, because `--place` takes only the mapping's own scheme. Both housing snapshots cover the combined building list of both housing samples, so a sample building's report stays complete when the portal fails. When deployment profiles exist (spec 20), the places in each profile's demo list are added and the snapshots saved again.
+
+`pnpm test:live` passed just before the snapshots were saved (2026-11-26T21:54:17Z to 21:56:02Z). Each command read the dataset's live column list, its metadata (`/api/views/{id}.json` and a `count(*)` request) and then the rows of each place in place ID order, with the batch retry policy, no app token and pages of up to 50,000 rows.
+
+Housing commands, started 2026-11-26T21:58:00Z and 21:58:24Z:
+
+```
+pnpm snapshot:save --city nyc --dataset housing-violations --place nyc:hpd-building:116247 --place nyc:hpd-building:31602 --place nyc:hpd-building:376108 --place nyc:hpd-building:9176
+pnpm snapshot:save --city nyc --dataset housing-complaints --place nyc:hpd-building:116247 --place nyc:hpd-building:31602 --place nyc:hpd-building:376108 --place nyc:hpd-building:9176
+```
+
+Restaurant command, started 2026-11-26T21:58:31Z:
+
+```
+pnpm snapshot:save --city nyc --dataset restaurant-inspections --place nyc:camis:41147913 --place nyc:camis:41460077 --place nyc:camis:50004089 --place nyc:camis:50189238
+```
+
+| File | Scope | Places | Rows | Bytes | `takenAt` | `sourceUpdatedAt` |
+|---|---|---|---|---|---|---|
+| `cities/nyc/snapshots/housing-violations.2026-11-26.json` | places | 4 | 42 | 17,809 | 2026-11-26T21:58:23.915Z | 2026-11-26T16:03:30.000Z |
+| `cities/nyc/snapshots/housing-complaints.2026-11-26.json` | places | 4 | 95 | 71,606 | 2026-11-26T21:58:30.756Z | 2026-11-26T15:05:31.000Z |
+| `cities/nyc/snapshots/restaurant-inspections.2026-11-26.json` | places | 4 | 35 | 23,284 | 2026-11-26T21:58:33.347Z | 2026-11-25T23:07:15.000Z |
+
+Rows per place:
+
+| Place ID | housing-violations | housing-complaints |
+|---|---|---|
+| `nyc:hpd-building:116247` | 9 | 15 |
+| `nyc:hpd-building:31602` | 7 | 12 |
+| `nyc:hpd-building:376108` | 16 | 53 |
+| `nyc:hpd-building:9176` | 10 | 15 |
+
+| Place ID | restaurant-inspections |
+|---|---|
+| `nyc:camis:41147913` | 12 |
+| `nyc:camis:41460077` | 10 |
+| `nyc:camis:50004089` | 12 |
+| `nyc:camis:50189238` | 1 |
+
+The violations sample gives all four buildings and the complaints sample three of them. The violations snapshot holds 42 rows, as many as the sample. A count at 2026-11-26T22:17:38Z, `https://data.cityofnewyork.us/resource/wvxf-dwi5.json?$select=count(*) AS n&$where=buildingid in ('116247','31602','376108','9176')`, also gave 42, so the snapshot holds every violation of the four buildings. Each snapshot holds only its mapping's requested columns: 16 for violations, 18 for complaints and 18 for restaurants. No command removed or left in place an older file, because none existed.
+
+Checks: `pnpm check:privacy` passed, and `pnpm test:conformance` passed (29 tests). The `privacy-reviewer` agent read all three files in full and reported no findings. It noted one limit: the complaint columns `minor_category` and `problem_code`, which the description joins, are not in `housing-complaints.profile.json`, so it judged them standard HPD codes from the 95 snapshot rows only.
+
 ## Map centre
 
 - Latitude: 40.7293

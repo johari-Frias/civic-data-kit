@@ -15,6 +15,7 @@
     "verify": "pnpm typecheck && pnpm test --run",
     "test:conformance": "vitest --run conformance",
     "test:glossary": "vitest --run glossary",
+    "test:live": "vitest --run --config skeleton/adapters/vitest.live.config.ts",
     "check:privacy": "tsx scripts/check-privacy.ts",
     "fixtures:record": "tsx skeleton/adapters/scripts/record-fixtures.ts",
     "snapshot:save": "tsx scripts/save-snapshot.ts",

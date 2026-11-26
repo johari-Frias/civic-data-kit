@@ -284,7 +284,8 @@ cities/<city>/
 ├─ fixtures/
 │  ├─ <datasetKey>.columns.json     saved column list from the portal
 │  └─ <datasetKey>.sample.json      saved sample rows, blocked fields removed
-└─ snapshots/                       saved responses used when sources are down
+└─ snapshots/
+   └─ <datasetKey>.<YYYY-MM-DD>.json  saved rows, served when the portal fails (section 6.5)
 ```
 
 ### 6.1 `city.json`
@@ -363,7 +364,18 @@ Each dataset has one mapping file, `<datasetKey>.mapping.json`. This example is 
 }
 ```
 
-The `source` block above is the Socrata form. The `portal-adapters` spec defines the `source` block for CKAN and ArcGIS. Ask before writing one.
+The `source` block above is the Socrata form. The block takes one of three forms, chosen by `portal`:
+
+| Portal | Form |
+|---|---|
+| Socrata | `{ "portal": "socrata", "domain": "data.cityofnewyork.us", "id": "43nn-pn8j", "landingUrl": "<https URL>" }` |
+| CKAN | `{ "portal": "ckan", "baseUrl": "https://data.boston.gov", "resourceId": "<resource UUID>", "landingUrl": "<https URL>" }` |
+| ArcGIS | `{ "portal": "arcgis", "serviceUrl": "https://…/FeatureServer", "layerId": 0, "landingUrl": "<https URL>" }` |
+
+- Unknown keys are an error in every form. `landingUrl` is an absolute `https` URL.
+- CKAN `baseUrl` is an absolute `https` URL with no user name, password, query or fragment, and it does not end in `/`. `resourceId` is the DataStore resource's ID, a lower-case UUID.
+- ArcGIS `serviceUrl` is the FeatureServer URL the portal publishes for the dataset. It is an absolute `https` URL with no user name, password, query or fragment, and its path ends in `/FeatureServer`. `layerId` is a whole number of 0 or more. One service can hold several layers and tables. A mapping reads one of them.
+- A mapping names only plain columns: letters, digits and underscores, not starting with a digit. So it never names Socrata's `:@computed_region_*` columns.
 
 | Key | Required | Meaning |
 |---|---|---|
@@ -373,7 +385,7 @@ The `source` block above is the Socrata form. The `portal-adapters` spec defines
 | `kind` | Yes | One of the `RecordKind` values in section 5 |
 | `app` | Yes | `lease-check` or `inspection-finder` |
 | `placeKind` | Yes | `building` or `business` |
-| `source` | Yes | Where the dataset lives |
+| `source` | Yes | Where the dataset lives, in one of the three forms above |
 | `place` | Yes | How rows are joined to places |
 | `fields` | Yes | Where each model field comes from |
 | `status` | Yes | Status rules |
@@ -467,17 +479,45 @@ Free-text columns can hold anything an inspector typed, including a name or a ph
 
 In New York, `novdescription` in housing violations is blocked. A sample of 42 rows held a person's first name and part of a phone number in 2 rows. The `housing-violations` mapping therefore maps no description. Each record's wording comes from the reviewed glossary entry for its order number, and the record links to HPD's page for the full text (`docs/decisions/004-wording-without-a-description-column.md`). `apartment` is blocked in both housing datasets, because it ties a complaint to the household that made it.
 
+### 6.5 Snapshots
+
+A snapshot is a saved copy of a dataset's rows. The live driver serves it when the portal fails (section 9.1).
+
+- Each file is `cities/<city>/snapshots/<datasetKey>.<YYYY-MM-DD>.json`, where the date is the UTC date of `takenAt`. The format is in `.kiro/specs/portal-adapters/design.md`, "Snapshots". It holds the city, the dataset key, `takenAt`, the source's last update, the source block, the columns with their types, the scope and the rows.
+- A snapshot holds only the mapping's requested columns. It never holds a blocked field or an email address.
+- A snapshot holds every row of the dataset (scope `all`) or the rows of a listed set of places (scope `places`).
+- A snapshot committed to Git is at most 10 MB (10 000 000 bytes as written). A dataset whose full snapshot would be larger uses scope `places`. All three New York datasets use scope `places`. GitHub warns above 50 MiB and blocks files larger than 100 MiB, so the limit keeps every file far below both.
+- `pnpm snapshot:save --city <key> --dataset <datasetKey> --all` saves every row. With `--place <placeId>`, repeated, it saves the rows of those places. It refuses to write a file larger than 10 MB and says why. It writes nothing when a read fails or when the live column list lacks a requested column.
+- Running the command again replaces the previous snapshot of the same dataset and scope. Git history keeps the older ones.
+- The newest snapshot is the valid file with the latest `takenAt`.
+- A place outside a snapshot's scope is reported as not covered, never as having no records.
+- Each app build bundles its snapshots as static files, so the live driver needs no back end. Snapshots in S3 (section 14.1) belong to the warehouse.
+
 ## 7. Data sources
 
 ### 7.1 Portal types
 
-| Portal | Read rows | Read columns | Notes |
-|---|---|---|---|
-| Socrata | `https://{domain}/resource/{id}.json` with `$select`, `$where`, `$order`, `$limit`, `$offset`, `$q` | `https://{domain}/api/views/{id}/columns.json` | Send the app token in the `X-App-Token` header. Text comparison is case-sensitive, so use `upper()`. Handle HTTP 429. |
-| CKAN | `{portal}/api/3/action/datastore_search` with `resource_id`, `filters`, `q`, `limit`, `offset` | The `fields` list in the same response | **Confirm** whether SQL search is enabled on the portal |
-| ArcGIS | `{service}/FeatureServer/{layer}/query` with `where`, `outFields`, `orderByFields`, `resultOffset`, `resultRecordCount`, `f=json` | `{service}/FeatureServer/{layer}?f=json` | Respect the service's maximum record count |
+| Portal | Read rows | Search | Read columns | Read the update time |
+|---|---|---|---|---|
+| Socrata | `https://{domain}/resource/{id}.json` (SODA 2.1) with `$select`, `$where`, `$order`, `$limit`, `$offset` | The same endpoint with `$select`, `$where`, `$group`, `$order`, `$limit` | `https://{domain}/api/views/{id}/columns.json` | `rowsUpdatedAt` from `https://{domain}/api/views/{id}.json` |
+| CKAN | `{baseUrl}/api/3/action/datastore_search` with `resource_id`, `fields`, `filters`, `sort`, `limit`, `offset` | `{baseUrl}/api/3/action/datastore_search_sql` | The `fields` list of `datastore_search` with `limit=0` | `last_modified` from `{baseUrl}/api/3/action/resource_show` |
+| ArcGIS | `{serviceUrl}/{layerId}/query` with `where`, `outFields`, `orderByFields`, `resultOffset`, `resultRecordCount`, `returnGeometry=false`, `f=json` | The same endpoint with `returnDistinctValues=true` | `{serviceUrl}/{layerId}?f=json` | `editingInfo.lastEditDate` from the same layer document |
 
-Rules for all portals: always request explicit fields, always page, always escape user text, never request blocked fields.
+Rules for all portals:
+
+- Always request explicit fields. Never request blocked fields. Remove any blocked field that arrives anyway, before any other step.
+- Always page, ordered by the portal's own row identifier, until the portal shows that the last page has been reached.
+- Always clean user text, limit its length, and place it only inside quoted literals.
+- Search never uses a full-text search across all columns: no Socrata `$q`, no CKAN `q` given as text and no CKAN `full_text`. These search every column, blocked ones included, so a match on a person's name in a blocked column would reveal which building it belongs to. Search matches the mapping's address columns and, for business datasets, its trade-name columns, by exact house number and street prefix. On New York violations a contains search timed out after 120 seconds, while house number plus street prefix took 362 ms.
+- Live search matches raw text, so `W 86 ST` does not find `WEST 86 STREET`. Spec 11 (`search-and-geocode`) matches normalised addresses.
+- Only HTTP 429 and an ArcGIS error object with code 429 count as throttling. A `Retry-After` header is honoured when present. Undocumented throttling codes are handled as ordinary errors.
+- Column lists use one type vocabulary: Socrata's type names, such as `text`, `number`, `calendar_date` and `checkbox`, for every portal. CKAN and ArcGIS types are translated by the table in `.kiro/specs/portal-adapters/design.md`. An unknown type keeps the portal's name with a `ckan:` or `arcgis:` prefix. Each portal's own row identifier column is left out of the column list.
+
+Notes per portal:
+
+- **Socrata.** Rows come from SODA 2.1 `/resource/{id}.json`, which answers cross-origin requests without a token. SODA 3 needs a token or a signed-in user for every query, so moving to it is a later change, made when Socrata retires SODA 2. Send the app token only in the `X-App-Token` header. Text comparison is case-sensitive, so use `upper()`. Pages are ordered by `:id` and hold at most 50,000 rows. HTTP 202 means "retry", and is retried.
+- **CKAN.** Search uses `datastore_search_sql`, so the portal must have SQL search enabled. It is enabled on data.boston.gov. `datastore_search` cannot match a prefix of one column. Pages are sorted by `_id`, and the page size is the `limit` in the response, which can be lower than asked. `last_modified` carries no zone and is read as UTC. CKAN 2.9 fills `metadata_modified` with UTC, so this is inferred, not documented.
+- **ArcGIS.** The paths are `{serviceUrl}/{layerId}/query` and `{serviceUrl}/{layerId}?f=json`. Pages are ordered by the layer's `objectIdField`, hold at most `maxRecordCount` rows, and continue while `exceededTransferLimit` is true. A layer must support pagination. Errors come with HTTP 200 and an `error` object. A layer whose metadata does not state UTC as its date time reference (`dateFieldsTimeReference`) is refused as `unsupported`, because dates in an unknown time reference come back as stored and could move by a day. A `null` reference states UTC, as the ArcGIS documentation says.
 
 ### 7.2 Datasets
 
@@ -490,13 +530,13 @@ Rules for all portals: always request explicit fields, always page, always escap
 | Chicago | Socrata | Restaurant inspections | Food Inspections | `4ijn-s7e5` | ID verified |
 | Austin | Socrata, data.austintexas.gov | Code complaints | Austin Code Complaint Cases | `6wtj-zbtb` | ID verified |
 | Austin | Socrata, datahub.austintexas.gov | Restaurant inspections | Food Establishment Inspection Scores | `ecmv-9xxi` | ID verified |
-| Boston | CKAN, data.boston.gov | Building violations | Building and Property Violations | **confirm** resource ID | Dataset exists |
-| Boston | CKAN | Restaurant inspections | Food Establishment Inspections | **confirm** resource ID | Described as legacy. **Confirm** it is current. |
-| Detroit | ArcGIS, data.detroitmi.gov | Blight tickets | Blight Tickets | **confirm** service and layer | Dataset exists |
-| Detroit | ArcGIS | Restaurant inspections | Restaurant Inspections | **confirm** service and layer | Dataset exists |
+| Boston | CKAN, data.boston.gov | Building violations | Building and Property Violations | DataStore resource `800a2663-1d6a-46e7-9356-bedb70f5332c` | ID verified |
+| Boston | CKAN | Restaurant inspections | Food Establishment Inspections | DataStore resource `4582bec6-2b4f-4f9e-bc55-cbaa73117f4c` | ID verified. Described as legacy, but still updated daily. |
+| Detroit | ArcGIS, data.detroitmi.gov | Blight tickets | Blight Tickets | `https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/blight_tickets/FeatureServer`, layer 0 | Service and layer verified |
+| Detroit | ArcGIS | Restaurant inspections | Restaurant Inspections | `https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/food_service_establishment_inspections/FeatureServer`: layer 0 "Restaurant Establishments", table 1 "Restaurant Inspections", table 2 "Violations Cited per Restaurant Inspection" | Service and layers verified |
 | More cities | Mostly Socrata | Both purposes | **Confirm.** Candidates: Seattle and King County, San Francisco, Los Angeles, Dallas, Kansas City, Cincinnati, Montgomery County MD. | | |
 
-Column names are confirmed only for the three New York datasets, whose column lists are saved in `cities/nyc/fixtures/`. Read the column names of every other dataset from its portal.
+Column names are confirmed only for the three New York datasets, whose column lists are saved in `cities/nyc/fixtures/`. Read the column names of every other dataset from its portal. The column lists of Boston's building violations and Detroit's blight tickets are saved as adapter test fixtures in `skeleton/adapters/test/fixtures/mappings/`. Those cities are not added yet.
 
 ### 7.3 Per-city notes
 
@@ -508,7 +548,11 @@ Column names are confirmed only for the three New York datasets, whose column li
   - `novdescription` is blocked (section 6.4), so the `housing-violations` mapping maps no description. Its category is `ordernumber`. Each glossary entry's `sourceText` is the "Full Description" for that order number in HPD's data dictionary: `HPD_Code_Violations_Data_Dictionary.xlsx`, "Order Number" tab, 417 order numbers. The file is attached to the dataset at https://data.cityofnewyork.us/d/wvxf-dwi5. Each record links to its HPD Online building page for the full text (`docs/decisions/004-wording-without-a-description-column.md`).
 - **Chicago.** The dataset carries a notice that the data is historical and should not be relied on by lenders and title companies. Show it.
 - **Austin.** These are complaint cases, not violations. Label them as complaints.
-- **Detroit.** Tickets are issued to property owners. Block every name field. Use the current tickets dataset, not the one marked deprecated.
+- **Boston.** Both datasets are CKAN DataStore resources named by UUID. The portal calls the food inspections dataset "legacy", but it is still updated daily. Dates are text, written as `2026-11-19 14:25:05` (violations) and `2018-03-20 14:54:25+00` (food). The core date reader accepts both: one space before the time, and the zone forms `±HHmm` and `±HH` beside `Z` and `±HH:mm`. A date-time without a zone keeps its own date. One with a zone is converted to the city's date.
+- **Detroit.** Tickets are issued to property owners. Block every name field. Use the current tickets dataset, Blight Tickets, not the deprecated "Blight Violations (Archive)".
+  - The blight layer indexes only `OBJECTID`, `Shape`, `ticket_id`, `neighborhood` and `ordinance_law`. A read by `parcel_id` alone, and an address search, run into the server's time limit of about 55 seconds. The live driver then serves the snapshot with its date. Detroit's search and reads come from the warehouse (specs 9 and 11).
+  - The layer compares text without regard to letter case, while snapshot reads compare exactly. When Detroit is added, check its identifier columns for mixed letter case and record the result in `docs/deployments/detroit.md`.
+  - The restaurant data is split across the "Restaurant Establishments" layer, which alone holds addresses and coordinates, and the inspections and violations tables, joined by `establishment_id`. A mapping reads one layer or table, so a way to combine them is decided when Detroit is added.
 - **All cities.** Copy the portal's own disclaimer and terms link into `city.json`.
 
 ## 8. Skeleton core
@@ -530,15 +574,28 @@ Column names are confirmed only for the three New York datasets, whose column li
 ### 8.2 Adapter interface
 
 ```ts
+type Source = Mapping["source"];   // the mapping's source block (section 6.2)
+
+interface SearchQuery {
+  text: string;             // what the user typed
+  limit: number;            // 1 to 50
+  columns: string[];        // the place columns to return
+  blockedFields: string[];  // the mapping's blockedFields
+  address?: FieldRef;       // fields.address
+  tradeName?: FieldRef;     // fields.tradeName, business datasets only
+}
+
 interface PortalAdapter {
   listColumns(source: Source): Promise<Column[]>;
   getDatasetMeta(source: Source): Promise<{ updatedAt?: string; rowCount?: number }>;
   fetchRows(source: Source, query: RowQuery): AsyncIterable<RawRow[]>;
-  searchAddresses(source: Source, text: string, limit: number): Promise<AddressHit[]>;
+  searchAddresses(source: Source, query: SearchQuery): Promise<AddressHit[]>;
 }
 ```
 
 One adapter per portal type. Nothing outside `skeleton/adapters` knows which portal a city uses.
+
+An adapter cannot know which columns hold an address unless it is told, and it must never search every column (section 7.1). So the search query names the mapping's address reference and, for business datasets, its trade-name reference. Inspection Finder searches by business name through the same method. The adapters have no "near me" query: spec 11 (`search-and-geocode`) designs it.
 
 ### 8.3 Conformance suite
 
@@ -561,9 +618,14 @@ The kit reads data through one interface with two implementations.
 
 ### 9.1 Live driver
 
-- Queries the portal directly through the adapter. Works with no back end.
+- Queries the portal directly through the adapter. Works with no back end. It lives in `skeleton/adapters`.
 - This is the free path for anyone who forks the kit, and the fallback for deployed apps.
-- If the portal fails, it serves the newest file in `snapshots/` with a visible "snapshot from {date}" label.
+- It joins a place's datasets only where they share the identifier scheme in the place ID, or, for a place whose ID uses the `addr:` form, where a search hit supplies the matching column values. It does not join datasets through `officialIds`, because records found through another scheme would carry another place ID (section 5). The `kit-ui` spec decides how report links carry the column values of an `addr:` place.
+- Requests time out after 15 seconds and are retried once, so a user sees the snapshot quickly when a portal is slow or busy.
+- If the portal fails, it serves the newest snapshot of the dataset (section 6.5) with a visible "snapshot from {date}" label.
+- A dataset it cannot join, or cannot read and has no usable snapshot for, is reported as not covered, and the report is marked incomplete. So is a dataset whose snapshot does not hold the place. An incomplete report never says that no records were found.
+- A report for an `addr:` place is never complete, because rows that spell the same address another way are not read. Spec 11 (`search-and-geocode`) removes this limit.
+- It has no comparison statistic, which needs `place_stats` from the warehouse (section 9.6). With the `warehouse` switch off, Lease Check hides the comparison.
 
 ### 9.2 Warehouse driver
 
@@ -990,44 +1052,50 @@ Custom agents do not load steering on their own, so list the files they need und
   "hooks": [
     {
       "name": "mapping-conformance",
+      "description": "Runs the mapping conformance suite when a city mapping file is saved.",
       "trigger": "PostFileSave",
       "matcher": "cities/.*\\.mapping\\.json$",
       "action": { "type": "command", "command": "pnpm test:conformance" }
     },
     {
       "name": "glossary-coverage",
+      "description": "Checks that every category in the saved samples has a glossary entry when a city glossary is saved.",
       "trigger": "PostFileSave",
       "matcher": "cities/.*/glossary\\.json$",
       "action": { "type": "command", "command": "pnpm test:glossary" }
     },
     {
       "name": "privacy-check",
+      "description": "Runs the privacy check when city files, core, adapters, warehouse or service code is saved.",
       "trigger": "PostFileSave",
-      "matcher": "(skeleton/core|skeleton/warehouse|services)/.*",
+      "matcher": "(cities|skeleton/core|skeleton/adapters|skeleton/warehouse|services)/.*",
       "action": { "type": "command", "command": "pnpm check:privacy" }
     },
     {
       "name": "accessibility-review",
+      "description": "Asks the agent to review a saved component against the accessibility steering file, without editing files.",
       "trigger": "PostFileSave",
       "matcher": "\\.tsx$",
       "action": { "type": "agent", "prompt": "A component was saved. Check it against the accessibility steering file and report each violation with the fix you recommend. Do not edit files from this hook." }
     },
     {
       "name": "prompt-change-evaluation",
+      "description": "Runs the AI evaluation when a prompt file is saved.",
       "trigger": "PostFileSave",
       "matcher": "skeleton/ai/prompts/.*",
       "action": { "type": "command", "command": "pnpm ai:evaluate" }
     },
     {
       "name": "tests-after-each-task",
+      "description": "Type-checks and runs all tests after each spec task.",
       "trigger": "PostTaskExec",
-      "action": { "type": "command", "command": "pnpm typecheck && pnpm test --run" }
+      "action": { "type": "command", "command": "pnpm verify" }
     }
   ]
 }
 ```
 
-File hooks fire only when the agent changes a file. Run the same commands in a pre-commit script and in CI.
+File hooks fire only when the agent changes a file. The same commands run in the pre-commit script (`.githooks/pre-commit`) and in CI (`.github/workflows/ci.yml`). Hook commands call one `pnpm` script each, such as `pnpm verify`, because chaining with `&&` in a hook command is not portable to Windows.
 
 ### 17.5 Skill (`.kiro/skills/add-a-city/SKILL.md`)
 
@@ -1128,7 +1196,7 @@ When a real defect appears, fix it through a Bugfix spec. Use a Quick Spec for o
 5. Run the conformance suite. Fix until it passes.
 6. Run the privacy reviewer.
 7. Draft glossary entries for every category in the sample. Mark them unreviewed.
-8. Save a snapshot for fallback.
+8. Save a snapshot for fallback with `pnpm snapshot:save`, in the format of section 6.5. A dataset whose full snapshot would be larger than 10 MB uses scope `places`.
 9. Add the city to the relevant deployment profiles.
 10. Write `docs/deployments/<city>.md`: what the data looked like, what was unusual, what failed and how it was resolved.
 
@@ -1164,8 +1232,7 @@ A separate public repository under the same GitHub account. It shows, per datase
 ## 22. Facts to confirm before relying on them
 
 - Every column name in every dataset other than the three New York datasets.
-- Dataset or resource identifiers for Boston, Detroit and any city beyond New York, Chicago and Austin.
-- Whether Boston's food inspection dataset is still updated.
+- Dataset or resource identifiers for any city beyond New York, Chicago, Austin, Boston and Detroit.
 - Whether each Socrata dataset still answers on the `/resource/` path.
 - Which cities publish unit counts and official building identifiers.
 - The Next.js version Amplify Hosting supports.
@@ -1185,7 +1252,7 @@ A separate public repository under the same GitHub account. It shows, per datase
 | Mapping file | The file that translates one dataset's columns into the shared model |
 | Blocked field | A source column that may hold a person's name or contact details |
 | Fixture | A saved column list or sample used in tests |
-| Snapshot | A saved response shown when live sources fail |
+| Snapshot | A saved copy of a dataset's rows, shown when its portal fails (section 6.5) |
 | Live driver | Reads the portal directly |
 | Warehouse driver | Reads the nightly copy through the API |
 | Conformance suite | The tests every mapping must pass |
