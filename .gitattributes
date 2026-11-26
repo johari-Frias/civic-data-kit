@@ -1,3 +1,6 @@
 # Git hooks run under sh, so they must keep LF line endings on every platform.
 .githooks/* text eol=lf
 *.sh text eol=lf
+
+# Keep every text file LF in the working copy, as the checks expect.
+* text=auto eol=lf

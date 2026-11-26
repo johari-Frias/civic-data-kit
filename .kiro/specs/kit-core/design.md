@@ -215,8 +215,8 @@ interface Column { fieldName: string; name: string; dataTypeName: string }
 | Input | Rule |
 |---|---|
 | `YYYY-MM-DD` | Used as it is |
-| `YYYY-MM-DDTHH:mm[:ss[.fff]]` with no zone | The date part is used. Socrata floating timestamps such as `2026-11-22T00:00:00.000` take this path. |
-| The same with `Z` or `±HH:mm` | Converted to the date in `timezone` |
+| `YYYY-MM-DDTHH:mm[:ss[.fff]]` with no zone, with `T` or one space before the time | The date part is used. Socrata floating timestamps such as `2026-11-22T00:00:00.000`, and Boston's `2026-11-19 14:25:05`, take this path. |
+| The same with `Z`, `±HH:mm`, `±HHmm` or `±HH` (Boston writes `+00`; C27) | Converted to the date in `timezone` |
 | An integer of 10 to 13 digits, optionally negative | Milliseconds since 1970-01-01 UTC, converted to the date in `timezone` |
 | Anything else | Not a date |
 

@@ -110,7 +110,7 @@ The live New York data does not fit the format in sections 5 and 6 as written. A
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL read dates given as `YYYY-MM-DD`, as date-times with or without a time zone, or as numbers of milliseconds since 1970-01-01 UTC.
+1. THE SYSTEM SHALL read dates given as `YYYY-MM-DD`, as date-times with `T` or one space before the time and with or without a time zone (`Z`, `±HH:mm`, `±HHmm` or `±HH`), or as numbers of milliseconds since 1970-01-01 UTC. The space and the short zone forms were added by portal-adapters change C27 for Boston.
 2. THE SYSTEM SHALL record dates as `YYYY-MM-DD`. A date-time with no time zone keeps its own date. Any other date-time, and any millisecond value, is converted to the date in the city timezone.
 3. WHEN an event date is missing or does not name a real calendar day, THE SYSTEM SHALL reject the row with the reason `invalid-date`.
 4. WHEN an event date is later than today in the city timezone, THE SYSTEM SHALL reject the row with the reason `future-date`.

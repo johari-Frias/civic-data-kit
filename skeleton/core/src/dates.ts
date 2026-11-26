@@ -4,8 +4,12 @@
  */
 
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+/**
+ * A date-time with `T` or one space between date and time (Boston writes `2026-11-19 14:25:05`),
+ * and an optional zone: `Z`, `±HH:mm`, `±HHmm` or `±HH` (Boston writes `+00`).
+ */
 const DATE_TIME_RE =
-  /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(Z|[+-]\d{2}:\d{2})?$/;
+  /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(Z|[+-]\d{2}(?::?\d{2})?)?$/;
 const MILLIS_RE = /^-?\d{10,13}$/;
 const MS_PER_DAY = 86_400_000;
 
@@ -118,7 +122,8 @@ export function parseSourceDate(text: string, timeZone: string): ParsedDate {
     let offsetMinutes = 0;
     if (zone !== "Z") {
       const oh = Number(zone.slice(1, 3));
-      const om = Number(zone.slice(4, 6));
+      const minutes = zone.slice(3).replace(":", "");
+      const om = minutes === "" ? 0 : Number(minutes);
       if (oh > 23 || om > 59) return { ok: false };
       offsetMinutes = (zone.startsWith("-") ? -1 : 1) * (oh * 60 + om);
     }

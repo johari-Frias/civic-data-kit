@@ -1,4 +1,4 @@
-import { normaliseBatch, PlaceSchema, requestedColumns, type RawRow } from "@civic-data-kit/core";
+import { CivicRecordSchema, normaliseBatch, PlaceSchema, requestedColumns, type RawRow } from "@civic-data-kit/core";
 import { describe, expect, it } from "vitest";
 import { createAdapters } from "../src/adapters";
 import { ckanFailure, ckanFilters, ckanTimeAsUtc } from "../src/ckan";
@@ -80,7 +80,7 @@ describe("the CKAN adapter, with recordings of data.boston.gov", () => {
     expect(new Set(rest.map((r) => r._id)).size).toBe(6);
   });
 
-  it("rejects every Boston row as invalid-date and still builds the place, because kit-core does not read Boston's date form yet (decision 4)", async () => {
+  it("normalises the recorded Boston rows into records on one place, reading Boston's date form (decision 20)", async () => {
     const fixtures = entry("ckan", "boston-violations-rows");
     const { adapter } = adapterFor(fixtures);
     const rows = (await collect(adapter.fetchRows(BOSTON.source, rowsQuery()))).flat();
@@ -88,8 +88,14 @@ describe("the CKAN adapter, with recordings of data.boston.gov", () => {
     for (const row of rows) expect(String(row.status_dttm)).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
     const recordedAt = (fixtures[0] as Fixture).recordedAt;
     const result = normaliseBatch({ mapping: BOSTON, timezone: "America/New_York", rows, loadedAt: recordedAt, now: new Date(recordedAt) });
-    expect(result.records).toEqual([]);
-    expect(result.rejects.map((r) => [r.position, r.reason])).toEqual(rows.map((_, i) => [i, "invalid-date"]));
+    expect(result.records.length + result.rejects.length).toBe(rows.length);
+    expect(result.rejects.filter((r) => r.reason === "invalid-date")).toEqual([]);
+    expect(result.records.length).toBeGreaterThan(0);
+    rows.forEach((row, i) => {
+      const record = result.records.find((r) => r.id.endsWith(`:${String(row.case_no)}|${String(row.code)}`));
+      if (record !== undefined) expect(record.eventDate, `row ${i}`).toBe(String(row.status_dttm).slice(0, 10));
+    });
+    for (const record of result.records) expect(CivicRecordSchema.safeParse(record).success).toBe(true);
     expect(result.places.map((p) => p.placeId)).toEqual([`boston:sam:${SAM_ID}`]);
     for (const place of result.places) expect(PlaceSchema.safeParse(place).success).toBe(true);
   });

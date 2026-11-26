@@ -67,7 +67,7 @@ Each city follows build-spec section 19 and gets a log in `docs/deployments/<cit
 - [x] New York City: housing violations, housing complaints and restaurant inspections pass conformance, glossary and privacy checks. The glossary still needs a person's review (see "Needs you").
 - [ ] Chicago: building violations, food inspections.
 - [ ] Austin: code complaints, food inspection scores.
-- [ ] Boston (CKAN): building violations, food inspections. Resource IDs are verified and the food data is still updated. Needs a kit-core change to read Boston's date formats first.
+- [ ] Boston (CKAN): building violations, food inspections. Resource IDs are verified, the food data is still updated, and kit-core reads Boston's date forms (C27).
 - [ ] Detroit (ArcGIS): blight tickets, restaurant inspections. Services and layers are verified. The restaurant data is split across a layer and two tables, which needs a way to combine them.
 - [ ] Further cities to reach eight to ten, chosen from the candidates in build-spec section 7.2.
 

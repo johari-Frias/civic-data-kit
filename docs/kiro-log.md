@@ -148,3 +148,9 @@ Bugfix specs and Quick Specs are recorded here too.
   - Open point for the maintainer, before task 10.3: with decision 19, rows from the CKAN fake are rejected as `invalid-date` wherever their event date is present, while the Socrata and ArcGIS fakes give records. PA3 (requirement 13.1) cannot hold for those rows until the later `kit-core` date-format spec, so task 10.3 needs a decision.
   - Failures on the first runs, all in test code: one test expected `PortalError` to have no `portalCode` key, but the class always declares the field. PowerShell 5.1's `ConvertFrom-Json` hides `__type` keys, which looked like a portal change until the raw files were read.
 - **Evidence:** `pnpm verify` (31 test files, 399 tests: adapters 16 files and 239 tests, core 14 and 140, scripts 1 and 20). `pnpm check:privacy` passed.
+## portal-adapters: decision 20 (kit-core change C27)
+
+- **Spec and task:** `portal-adapters`, decision 20, which supersedes decision 4, and the kit-core change C27. Follows task 7.
+- **Kiro features used:** spec change recorded in both specs; steering (`domain-model`, `portals`); unit and property tests. Surface: IDE.
+- **What happened:** task 7 showed that every Boston row was rejected as `invalid-date`, which would have blocked property PA3 (task 10.3). `parseSourceDate` now also reads one space before the time and the zone forms `±HHmm` and `±HH`, the forms read live from Boston (V32). The CKAN test now asserts that the recorded Boston rows become valid records on one place, and the fake-portal test asserts that both Boston forms read back to the same local date.
+- **Evidence:** `pnpm verify` (31 test files, 400 tests).

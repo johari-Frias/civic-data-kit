@@ -70,7 +70,7 @@ describe("encodings", () => {
     }
   });
 
-  it("writes CKAN dates in the two forms read live from Boston (V32, decision 19), which kit-core does not read yet (decision 4)", () => {
+  it("writes CKAN dates in the two forms read live from Boston (V32, decision 19), which kit-core reads back to the same local date (decision 20)", () => {
     const wallForm: LogicalColumn = { name: "d", kind: "date" };
     const utcForm: LogicalColumn = { name: "d", kind: "date", ckanDate: "utc" };
     expect(encodeCkan(wallForm, "2026-11-19T14:25:05", "America/New_York")).toBe("2026-11-19 14:25:05");
@@ -80,7 +80,7 @@ describe("encodings", () => {
       for (const wall of ["2026-11-19T09:00:00", "2026-03-08T17:59:59", "2024-02-29T12:30:00"]) {
         const utc = String(encodeCkan(utcForm, wall, tz));
         expect(Date.parse(`${utc.slice(0, 10)}T${utc.slice(11, 19)}Z`)).toBe(wallTimeToUtc(wall, tz));
-        for (const e of [encodeCkan(wallForm, wall, tz), utc]) expect(parseSourceDate(String(e), tz), `${tz} ${String(e)}`).toEqual({ ok: false });
+        for (const e of [encodeCkan(wallForm, wall, tz), utc]) expect(parseSourceDate(String(e), tz), `${tz} ${String(e)}`).toEqual({ ok: true, date: wall.slice(0, 10) });
       }
     }
     expect(encodeCkan(wallForm, null, "UTC")).toBeNull();

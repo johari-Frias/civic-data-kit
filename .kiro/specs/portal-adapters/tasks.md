@@ -104,7 +104,7 @@ Property-test tasks are required. Every property test runs at least 200 cases. N
     - _Requirements: 3.2, 12.2_
   - [x] 7.3 Unit tests with the recorded fixtures
     - `_id` left out of the column list and removed from rows, `last_modified` read as UTC from the recorded `resource_show` response (decision 8 in design.md), `total_was_estimated`, a response `limit` lower than asked, the SQL search, HTTP 409 as `schema-drift` naming the field, HTTP 404 as `not-found`, HTTP 403 as `rejected-query`, and no `q` or `full_text` in any request.
-    - The Boston rows are rejected as `invalid-date` with every place built, because `kit-core` does not read Boston's date formats until a later spec changes them (decision 4 in design.md). Assert exactly that.
+    - The Boston rows normalise into records with no `invalid-date` rejects, and every place is built (decision 20 in design.md, which supersedes decision 4).
     - _Requirements: 3.1, 3.4, 4.3, 5.1, 5.2, 7.1–7.4, 8.4, 8.6_
 
 - [ ] 8. ArcGIS adapter

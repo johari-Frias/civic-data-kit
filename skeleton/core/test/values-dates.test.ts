@@ -72,8 +72,27 @@ describe("parseSourceDate", () => {
     expect(parseSourceDate("1900-01-01T00:00:00.000", NY)).toEqual({ ok: true, date: "1900-01-01" });
   });
 
+  it("reads Boston's forms: a space before the time, and an hours-only offset (C27)", () => {
+    expect(parseSourceDate("2026-11-19 14:25:05", NY)).toEqual({ ok: true, date: "2026-11-19" });
+    expect(parseSourceDate("2018-03-20 14:54:25+00", NY)).toEqual({ ok: true, date: "2018-03-20" });
+    expect(parseSourceDate("2018-03-21 02:00:00+00", NY)).toEqual({ ok: true, date: "2018-03-20" });
+    expect(parseSourceDate("2018-03-21 02:00:00+0000", NY)).toEqual({ ok: true, date: "2018-03-20" });
+    expect(parseSourceDate("2018-03-21T02:00:00-05", NY)).toEqual({ ok: true, date: "2018-03-21" });
+  });
+
   it("rejects text that is not a date", () => {
-    for (const bad of ["garbage", "2026-13-01", "2026-11-23T24:00:00", "2026-1-1", "23/11/2026", "2026-11-23T10:00:00+25:00"]) {
+    for (const bad of [
+      "garbage",
+      "2026-13-01",
+      "2026-11-23T24:00:00",
+      "2026-1-1",
+      "23/11/2026",
+      "2026-11-23T10:00:00+25:00",
+      "2026-11-23  10:00:00",
+      "2026-11-23 10:00:00+0",
+      "2026-11-23 10:00:00+00:6",
+      "2026-11-23 10:00:00+0060",
+    ]) {
       expect(parseSourceDate(bad, NY).ok).toBe(false);
     }
   });
