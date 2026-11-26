@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-11-26T20:04:53.209Z",
+  "mapping": "skeleton/adapters/test/fixtures/mappings/detroit-blight-tickets.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/blight_tickets/FeatureServer/9?f=json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "error": {
+        "code": 400,
+        "message": "",
+        "details": [
+          "The requested layer (layerId: 9) was not found."
+        ]
+      }
+    }
+  }
+}

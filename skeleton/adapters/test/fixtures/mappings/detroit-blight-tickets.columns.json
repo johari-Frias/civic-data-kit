@@ -1,0 +1,237 @@
+[
+  {
+    "fieldName": "ticket_id",
+    "name": "Ticket ID",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "ticket_number",
+    "name": "Ticket Number",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "address",
+    "name": "Address",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "ordinance_law",
+    "name": "Ordinance Law",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "ordinance_description",
+    "name": "Ordinance Description",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "disposition",
+    "name": "Disposition",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "agency_name",
+    "name": "Agency Name",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "inspector_name",
+    "name": "Inspector Name",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "ticket_issued_date",
+    "name": "Ticket Issued Date",
+    "dataTypeName": "calendar_date"
+  },
+  {
+    "fieldName": "ticket_issued_time",
+    "name": "Ticket Issued Time",
+    "dataTypeName": "arcgis:esriFieldTypeTimeOnly"
+  },
+  {
+    "fieldName": "hearing_date",
+    "name": "Hearing Date",
+    "dataTypeName": "calendar_date"
+  },
+  {
+    "fieldName": "hearing_time",
+    "name": "Hearing Time",
+    "dataTypeName": "arcgis:esriFieldTypeTimeOnly"
+  },
+  {
+    "fieldName": "judgment_date",
+    "name": "Judgement Date",
+    "dataTypeName": "calendar_date"
+  },
+  {
+    "fieldName": "payment_date",
+    "name": "Payment Date",
+    "dataTypeName": "calendar_date"
+  },
+  {
+    "fieldName": "ticket_updated_at",
+    "name": "Ticket Updated At",
+    "dataTypeName": "calendar_date"
+  },
+  {
+    "fieldName": "amt_fine",
+    "name": "Fine Amount",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "amt_admin_fee",
+    "name": "Admin Fee",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "amt_state_fee",
+    "name": "State Fee",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "amt_late_fee",
+    "name": "Late Fee",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "amt_discount",
+    "name": "Discount Amount",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "amt_clean_up_cost",
+    "name": "Clean Up Cost",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "amt_judgment",
+    "name": "Judgement Amount",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "amt_payment",
+    "name": "Payment Amount",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "amt_balance_due",
+    "name": "Balance Due",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "payment_status",
+    "name": "Payment Status",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "collection_status",
+    "name": "Collection Status",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "property_owner_id",
+    "name": "Property Owner ID",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "property_owner_name",
+    "name": "Property Owner Name",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "property_owner_address",
+    "name": "Property Owner Address",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "property_owner_street_number",
+    "name": "Property Owner Street Number",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "property_owner_street_name",
+    "name": "Property Owner Street Name",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "property_owner_city",
+    "name": "Property Owner City",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "property_owner_state",
+    "name": "Property Owner State",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "property_owner_zip_code",
+    "name": "Property Owner Zip Code",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "property_owner_non_us_address",
+    "name": "Property Owner Non US Address",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "property_owner_country",
+    "name": "Property Owner Country",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "neighborhood",
+    "name": "Neighborhood",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "council_district",
+    "name": "Council District",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "zip_code",
+    "name": "Zip Code",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "street_number",
+    "name": "Street Number",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "street_prefix",
+    "name": "Street Prefix",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "street_name",
+    "name": "Street Name",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "street_type",
+    "name": "Street Type",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "parcel_id",
+    "name": "Parcel ID",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "address_id",
+    "name": "Address ID",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "longitude",
+    "name": "Longitude",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "latitude",
+    "name": "Latitude",
+    "dataTypeName": "number"
+  }
+]

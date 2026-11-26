@@ -471,7 +471,7 @@ describe("the fixtures:record command", () => {
     expect(await run([])).toBe(1);
   });
 
-  it("uses createAdapters from src/adapters.ts by default: the Socrata and CKAN adapters record, and a portal type with no adapter yet is refused", async () => {
+  it("uses createAdapters from src/adapters.ts by default: the Socrata, CKAN and ArcGIS adapters record", async () => {
     const r = makeRoot();
     const outcomes: Plan["entries"] = [
       entry({ name: "columns", operation: "listColumns" }),
@@ -481,8 +481,8 @@ describe("the fixtures:record command", () => {
     const result = await recordPlan({ entries: outcomes }, { root: r, fetch: portals().fetch, print: () => undefined });
     expect(result[0]).toMatchObject({ written: true, files: ["socrata/columns.1.json"], problems: [] });
     expect(result[1]).toMatchObject({ written: true, files: ["ckan/ckan-columns.1.json"], problems: [] });
-    expect(result[2]?.problems[0]).toMatch(/^made no request: arcgis .*: unsupported, no adapter is registered for the portal type arcgis$/);
-    expect(() => createAdapters().for(FAKE_SOURCES.arcgis)).toThrow(PortalError);
+    expect(result[2]).toMatchObject({ written: true, files: ["arcgis/arcgis-columns.1.json"], problems: [] });
+    for (const source of Object.values(FAKE_SOURCES)) expect(createAdapters().for(source)).toBeDefined();
   });
 });
 

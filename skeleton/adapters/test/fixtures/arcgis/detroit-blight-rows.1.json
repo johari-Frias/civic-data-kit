@@ -1,0 +1,275 @@
+{
+  "recordedAt": "2026-11-26T20:20:34.599Z",
+  "mapping": "skeleton/adapters/test/fixtures/mappings/detroit-blight-tickets.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/blight_tickets/FeatureServer/0?f=json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "last-modified": "Thu, 26 Nov 2026 19:58:38 GMT"
+    },
+    "body": {
+      "name": "Blight Tickets",
+      "type": "Feature Layer",
+      "maxRecordCount": 1000,
+      "objectIdField": "OBJECTID",
+      "dateFieldsTimeReference": {
+        "timeZone": "UTC",
+        "timeZoneIANA": "Etc/UTC",
+        "respectsDaylightSaving": false
+      },
+      "advancedQueryCapabilities": {
+        "supportsPagination": true,
+        "supportsDistinct": true
+      },
+      "editingInfo": {
+        "lastEditDate": 1795723118199
+      },
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "alias": "ObjectId"
+        },
+        {
+          "name": "ticket_id",
+          "type": "esriFieldTypeDouble",
+          "alias": "Ticket ID"
+        },
+        {
+          "name": "ticket_number",
+          "type": "esriFieldTypeString",
+          "alias": "Ticket Number"
+        },
+        {
+          "name": "address",
+          "type": "esriFieldTypeString",
+          "alias": "Address"
+        },
+        {
+          "name": "ordinance_law",
+          "type": "esriFieldTypeString",
+          "alias": "Ordinance Law"
+        },
+        {
+          "name": "ordinance_description",
+          "type": "esriFieldTypeString",
+          "alias": "Ordinance Description"
+        },
+        {
+          "name": "disposition",
+          "type": "esriFieldTypeString",
+          "alias": "Disposition"
+        },
+        {
+          "name": "agency_name",
+          "type": "esriFieldTypeString",
+          "alias": "Agency Name"
+        },
+        {
+          "name": "inspector_name",
+          "type": "esriFieldTypeString",
+          "alias": "Inspector Name"
+        },
+        {
+          "name": "ticket_issued_date",
+          "type": "esriFieldTypeDateOnly",
+          "alias": "Ticket Issued Date"
+        },
+        {
+          "name": "ticket_issued_time",
+          "type": "esriFieldTypeTimeOnly",
+          "alias": "Ticket Issued Time"
+        },
+        {
+          "name": "hearing_date",
+          "type": "esriFieldTypeDateOnly",
+          "alias": "Hearing Date"
+        },
+        {
+          "name": "hearing_time",
+          "type": "esriFieldTypeTimeOnly",
+          "alias": "Hearing Time"
+        },
+        {
+          "name": "judgment_date",
+          "type": "esriFieldTypeDateOnly",
+          "alias": "Judgement Date"
+        },
+        {
+          "name": "payment_date",
+          "type": "esriFieldTypeDateOnly",
+          "alias": "Payment Date"
+        },
+        {
+          "name": "ticket_updated_at",
+          "type": "esriFieldTypeDate",
+          "alias": "Ticket Updated At"
+        },
+        {
+          "name": "amt_fine",
+          "type": "esriFieldTypeDouble",
+          "alias": "Fine Amount"
+        },
+        {
+          "name": "amt_admin_fee",
+          "type": "esriFieldTypeDouble",
+          "alias": "Admin Fee"
+        },
+        {
+          "name": "amt_state_fee",
+          "type": "esriFieldTypeDouble",
+          "alias": "State Fee"
+        },
+        {
+          "name": "amt_late_fee",
+          "type": "esriFieldTypeDouble",
+          "alias": "Late Fee"
+        },
+        {
+          "name": "amt_discount",
+          "type": "esriFieldTypeDouble",
+          "alias": "Discount Amount"
+        },
+        {
+          "name": "amt_clean_up_cost",
+          "type": "esriFieldTypeDouble",
+          "alias": "Clean Up Cost"
+        },
+        {
+          "name": "amt_judgment",
+          "type": "esriFieldTypeDouble",
+          "alias": "Judgement Amount"
+        },
+        {
+          "name": "amt_payment",
+          "type": "esriFieldTypeDouble",
+          "alias": "Payment Amount"
+        },
+        {
+          "name": "amt_balance_due",
+          "type": "esriFieldTypeDouble",
+          "alias": "Balance Due"
+        },
+        {
+          "name": "payment_status",
+          "type": "esriFieldTypeString",
+          "alias": "Payment Status"
+        },
+        {
+          "name": "collection_status",
+          "type": "esriFieldTypeString",
+          "alias": "Collection Status"
+        },
+        {
+          "name": "property_owner_id",
+          "type": "esriFieldTypeDouble",
+          "alias": "Property Owner ID"
+        },
+        {
+          "name": "property_owner_name",
+          "type": "esriFieldTypeString",
+          "alias": "Property Owner Name"
+        },
+        {
+          "name": "property_owner_address",
+          "type": "esriFieldTypeString",
+          "alias": "Property Owner Address"
+        },
+        {
+          "name": "property_owner_street_number",
+          "type": "esriFieldTypeString",
+          "alias": "Property Owner Street Number"
+        },
+        {
+          "name": "property_owner_street_name",
+          "type": "esriFieldTypeString",
+          "alias": "Property Owner Street Name"
+        },
+        {
+          "name": "property_owner_city",
+          "type": "esriFieldTypeString",
+          "alias": "Property Owner City"
+        },
+        {
+          "name": "property_owner_state",
+          "type": "esriFieldTypeString",
+          "alias": "Property Owner State"
+        },
+        {
+          "name": "property_owner_zip_code",
+          "type": "esriFieldTypeString",
+          "alias": "Property Owner Zip Code"
+        },
+        {
+          "name": "property_owner_non_us_address",
+          "type": "esriFieldTypeString",
+          "alias": "Property Owner Non US Address"
+        },
+        {
+          "name": "property_owner_country",
+          "type": "esriFieldTypeString",
+          "alias": "Property Owner Country"
+        },
+        {
+          "name": "neighborhood",
+          "type": "esriFieldTypeString",
+          "alias": "Neighborhood"
+        },
+        {
+          "name": "council_district",
+          "type": "esriFieldTypeString",
+          "alias": "Council District"
+        },
+        {
+          "name": "zip_code",
+          "type": "esriFieldTypeString",
+          "alias": "Zip Code"
+        },
+        {
+          "name": "street_number",
+          "type": "esriFieldTypeDouble",
+          "alias": "Street Number"
+        },
+        {
+          "name": "street_prefix",
+          "type": "esriFieldTypeString",
+          "alias": "Street Prefix"
+        },
+        {
+          "name": "street_name",
+          "type": "esriFieldTypeString",
+          "alias": "Street Name"
+        },
+        {
+          "name": "street_type",
+          "type": "esriFieldTypeString",
+          "alias": "Street Type"
+        },
+        {
+          "name": "parcel_id",
+          "type": "esriFieldTypeString",
+          "alias": "Parcel ID"
+        },
+        {
+          "name": "address_id",
+          "type": "esriFieldTypeDouble",
+          "alias": "Address ID"
+        },
+        {
+          "name": "longitude",
+          "type": "esriFieldTypeDouble",
+          "alias": "Longitude"
+        },
+        {
+          "name": "latitude",
+          "type": "esriFieldTypeDouble",
+          "alias": "Latitude"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-11-26T20:04:52.410Z",
+  "mapping": "skeleton/adapters/test/fixtures/mappings/detroit-blight-tickets.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/blight_tickets/FeatureServer/0/query?where=parcel_id+%3D+%2705000047-9%27+AND+neighborhood+%3D+%27Downtown%27&outFields=neighborhood%2Cno_such_field%2Cparcel_id%2COBJECTID&orderByFields=OBJECTID+ASC&resultOffset=0&resultRecordCount=2&returnGeometry=false&f=json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "error": {
+        "code": 400,
+        "message": "Cannot perform query. Invalid query parameters.",
+        "details": [
+          "'outFields' parameter is invalid"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "recordedAt": "2026-11-26T20:20:34.599Z",
+  "mapping": "skeleton/adapters/test/fixtures/mappings/detroit-blight-tickets.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/blight_tickets/FeatureServer/0/query?where=parcel_id+%3D+%2705000047-9%27+AND+neighborhood+%3D+%27Downtown%27&outFields=address%2Clatitude%2Clongitude%2Cneighborhood%2Cordinance_law%2Cparcel_id%2Cticket_id%2Cticket_issued_date%2COBJECTID&orderByFields=OBJECTID+ASC&resultOffset=6&resultRecordCount=2&returnGeometry=false&f=json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "last-modified": "Thu, 26 Nov 2026 19:58:38 GMT"
+    },
+    "body": {
+      "objectIdFieldName": "OBJECTID",
+      "uniqueIdField": {
+        "name": "OBJECTID",
+        "isSystemMaintained": true
+      },
+      "globalIdFieldName": "",
+      "geometryType": "esriGeometryPoint",
+      "spatialReference": {
+        "wkid": 102100,
+        "latestWkid": 3857
+      },
+      "fields": [
+        {
+          "name": "address",
+          "type": "esriFieldTypeString",
+          "alias": "Address",
+          "sqlType": "sqlTypeOther",
+          "length": 256,
+          "domain": null,
+          "defaultValue": null,
+          "description": "{\"value\": \"Address where the violation occurred.\", \"fieldValueType\": \"locationOrPlaceName\"}"
+        },
+        {
+          "name": "latitude",
+          "type": "esriFieldTypeDouble",
+          "alias": "Latitude",
+          "sqlType": "sqlTypeOther",
+          "domain": null,
+          "defaultValue": null,
+          "description": "{\"value\": \"Latitudinal coordinate of where the violation occurred.\"}"
+        },
+        {
+          "name": "longitude",
+          "type": "esriFieldTypeDouble",
+          "alias": "Longitude",
+          "sqlType": "sqlTypeOther",
+          "domain": null,
+          "defaultValue": null,
+          "description": "{\"value\": \"Longitudinal coordinate of where the violation occurred.\"}"
+        },
+        {
+          "name": "neighborhood",
+          "type": "esriFieldTypeString",
+          "alias": "Neighborhood",
+          "sqlType": "sqlTypeOther",
+          "length": 256,
+          "domain": null,
+          "defaultValue": null,
+          "description": "{\"value\": \"Neighborhood where the violation occurred.\"}"
+        },
+        {
+          "name": "ordinance_law",
+          "type": "esriFieldTypeString",
+          "alias": "Ordinance Law",
+          "sqlType": "sqlTypeOther",
+          "length": 256,
+          "domain": null,
+          "defaultValue": null,
+          "description": "{\"value\": \"Name of the ordinance or law violated.\", \"fieldValueType\": \"typeOrCategory\"}"
+        },
+        {
+          "name": "parcel_id",
+          "type": "esriFieldTypeString",
+          "alias": "Parcel ID",
+          "sqlType": "sqlTypeOther",
+          "length": 2147483647,
+          "domain": null,
+          "defaultValue": null,
+          "description": "{\"value\": \"Unique parcel identifier used to track the parcel of land where the violation occurred. Parcel numbers are assigned by the Office of the Assessor.\"}"
+        },
+        {
+          "name": "ticket_id",
+          "type": "esriFieldTypeDouble",
+          "alias": "Ticket ID",
+          "sqlType": "sqlTypeOther",
+          "domain": null,
+          "defaultValue": null,
+          "description": "{\"value\": \"Unique identifier for the ticket.\", \"fieldValueType\": \"uniqueIdentifier\"}"
+        },
+        {
+          "name": "ticket_issued_date",
+          "type": "esriFieldTypeDateOnly",
+          "alias": "Ticket Issued Date",
+          "sqlType": "sqlTypeOther",
+          "domain": null,
+          "defaultValue": null,
+          "description": "{\"value\": \"Date the ticket was issued.\", \"fieldValueType\": \"dateAndTime\"}"
+        },
+        {
+          "name": "OBJECTID",
+          "type": "esriFieldTypeOID",
+          "alias": "ObjectId",
+          "sqlType": "sqlTypeOther",
+          "domain": null,
+          "defaultValue": null
+        }
+      ],
+      "exceededTransferLimit": true,
+      "features": [
+        {
+          "attributes": {
+            "address": "260 SCHWEITZER PL",
+            "latitude": 42.331491,
+            "longitude": -83.035251,
+            "neighborhood": "Downtown",
+            "ordinance_law": "22-2-88(a)",
+            "parcel_id": "05000047-9",
+            "ticket_id": 84292,
+            "ticket_issued_date": "2006-07-19",
+            "OBJECTID": 60829
+          }
+        },
+        {
+          "attributes": {
+            "address": "260 SCHWEITZER PL",
+            "latitude": 42.331491,
+            "longitude": -83.035251,
+            "neighborhood": "Downtown",
+            "ordinance_law": "22-2-88(a)",
+            "parcel_id": "05000047-9",
+            "ticket_id": 84301,
+            "ticket_issued_date": "2006-07-19",
+            "OBJECTID": 60850
+          }
+        }
+      ]
+    }
+  }
+}

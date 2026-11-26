@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-11-26T20:21:29.763Z",
+  "mapping": "skeleton/adapters/test/fixtures/mappings/detroit-blight-tickets.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/blight_tickets/FeatureServer/0/query?where=UPPER%28address%29+LIKE+%27260+SCHWEITZER%25%27&outFields=address%2Cneighborhood%2Cparcel_id&returnDistinctValues=true&orderByFields=address%2Cneighborhood%2Cparcel_id&resultRecordCount=5&returnGeometry=false&f=json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "error": {
+        "code": 400,
+        "message": "Cannot perform query. Invalid query parameters.",
+        "details": [
+          "Unable to perform query. Please check your parameters."
+        ]
+      }
+    }
+  }
+}

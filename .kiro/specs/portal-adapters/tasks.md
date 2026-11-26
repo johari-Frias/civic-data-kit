@@ -107,21 +107,21 @@ Property-test tasks are required. Every property test runs at least 200 cases. N
     - The Boston rows normalise into records with no `invalid-date` rejects, and every place is built (decision 20 in design.md, which supersedes decision 4).
     - _Requirements: 3.1, 3.4, 4.3, 5.1, 5.2, 7.1–7.4, 8.4, 8.6_
 
-- [ ] 8. ArcGIS adapter
-  - [ ] 8.1 Write `src/arcgis.ts` as in design.md
+- [x] 8. ArcGIS adapter
+  - [x] 8.1 Write `src/arcgis.ts` as in design.md
     - Include the UTC time reference check (decision 15 in design.md). Task 8.2 confirms its exact form against the recorded layer document.
     - _Requirements: 1.1, 3.1, 3.2, 3.5, 5.1, 5.2, 5.5, 5.6, 6.3, 6.4, 7.1–7.4, 8.1, 8.6, 8.7, 13.3, 13.4_
-  - [ ] 8.2 Write `test/fixtures/mappings/detroit-blight-tickets.mapping.json` and record the ArcGIS entries
+  - [x] 8.2 Write `test/fixtures/mappings/detroit-blight-tickets.mapping.json` and record the ArcGIS entries
     - Record the column list first and save it beside the mapping. Take every column name from it.
-    - Block every column listed for blight tickets in V43, and `ordinance_description`. Have the `privacy-reviewer` agent check the blocked list against the column list before recording any rows, and apply its findings.
+    - Block every column listed for blight tickets in V43, and `ordinance_description`. Have the `privacy-reviewer` agent check the blocked list against the column list before recording any rows, and apply its findings. Task 8.4 also blocked `zip_code` (V53), and the column list, rows and search were recorded again.
     - Choose a `parcel_id` with at least five tickets with a query that returns only identifiers and counts.
     - Read from the recorded layer document the exact form in which it states UTC as its date time reference (`dateFieldsTimeReference`, V38), and confirm that `arcgis.ts` accepts exactly that form and refuses every other.
     - Run `pnpm check:privacy`.
     - _Requirements: 3.2, 12.2, 13.4_
-  - [ ] 8.3 Unit tests with the recorded fixtures
+  - [x] 8.3 Unit tests with the recorded fixtures
     - `exceededTransferLimit` paging, `resultRecordCount` capped at `maxRecordCount`, the object ID left out of the column list and removed from rows, no geometry, a numeric literal and a value that cannot match a number column, date-only and date values passed through, an error object with HTTP 200 for each mapping in design.md, a layer without pagination as `unsupported`, a layer document changed to leave out or alter its UTC time reference refused as `unsupported` by `fetchRows`, `searchAddresses` and `getDatasetMeta` while `listColumns` answers, and records that pass `CivicRecordSchema` and `PlaceSchema`.
     - _Requirements: 3.1, 3.5, 4.3, 5.1, 5.2, 5.6, 7.1–7.3, 8.1, 8.4, 8.6, 13.3, 13.4_
-  - [ ] 8.4 Run the `privacy-reviewer` agent on `skeleton/adapters/test/fixtures/` and apply its findings
+  - [x] 8.4 Run the `privacy-reviewer` agent on `skeleton/adapters/test/fixtures/` and apply its findings
     - _Requirements: 12.2, 12.3_
 
 - [ ] 9. Choosing an adapter

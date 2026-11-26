@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "city": "detroit",
+  "datasetKey": "blight-tickets",
+  "kind": "violation",
+  "app": "lease-check",
+  "placeKind": "building",
+  "source": {
+    "portal": "arcgis",
+    "serviceUrl": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/blight_tickets/FeatureServer",
+    "layerId": 0,
+    "landingUrl": "https://data.detroitmi.gov/datasets/9ce72b42872844bdbe272c607224e3b3"
+  },
+  "place": {
+    "idScheme": "parcel",
+    "idField": "parcel_id"
+  },
+  "fields": {
+    "sourceId": "ticket_id",
+    "eventDate": "ticket_issued_date",
+    "address": "address",
+    "locality": "neighborhood",
+    "lat": "latitude",
+    "lon": "longitude",
+    "category": "ordinance_law"
+  },
+  "status": { "open": [], "closed": [], "default": "other" },
+  "severity": { "rule": "none" },
+  "blockedFields": [
+    "inspector_name",
+    "property_owner_id",
+    "property_owner_name",
+    "property_owner_address",
+    "property_owner_street_number",
+    "property_owner_street_name",
+    "property_owner_city",
+    "property_owner_state",
+    "property_owner_zip_code",
+    "property_owner_non_us_address",
+    "property_owner_country",
+    "ordinance_description",
+    "zip_code"
+  ],
+  "firstYear": 2005,
+  "freshness": { "expectedUpdate": "daily", "staleAfterDays": 7 }
+}

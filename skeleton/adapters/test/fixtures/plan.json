@@ -74,6 +74,70 @@
       "operation": "fetchRows",
       "where": [{ "column": "sam_id", "value": "1021" }],
       "pageSize": 2
+    },
+    {
+      "name": "detroit-blight-columns",
+      "operation": "listColumns",
+      "source": {
+        "portal": "arcgis",
+        "serviceUrl": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/blight_tickets/FeatureServer",
+        "layerId": 0,
+        "landingUrl": "https://data.detroitmi.gov/datasets/9ce72b42872844bdbe272c607224e3b3"
+      },
+      "blockedFields": [
+        "inspector_name",
+        "property_owner_id",
+        "property_owner_name",
+        "property_owner_address",
+        "property_owner_street_number",
+        "property_owner_street_name",
+        "property_owner_city",
+        "property_owner_state",
+        "property_owner_zip_code",
+        "property_owner_non_us_address",
+        "property_owner_country",
+        "ordinance_description",
+        "zip_code"
+      ]
+    },
+    { "name": "detroit-blight-meta", "mapping": "skeleton/adapters/test/fixtures/mappings/detroit-blight-tickets.mapping.json", "operation": "getDatasetMeta" },
+    {
+      "name": "detroit-blight-rows",
+      "mapping": "skeleton/adapters/test/fixtures/mappings/detroit-blight-tickets.mapping.json",
+      "operation": "fetchRows",
+      "where": [
+        { "column": "parcel_id", "value": "05000047-9" },
+        { "column": "neighborhood", "value": "Downtown" }
+      ],
+      "pageSize": 2
+    },
+    { "name": "detroit-blight-search", "mapping": "skeleton/adapters/test/fixtures/mappings/detroit-blight-tickets.mapping.json", "operation": "searchAddresses", "text": "260 Schweitzer", "limit": 5 },
+    {
+      "name": "detroit-blight-drift",
+      "mapping": "skeleton/adapters/test/fixtures/mappings/detroit-blight-tickets.mapping.json",
+      "operation": "fetchRows",
+      "columns": ["neighborhood", "no_such_field", "parcel_id"],
+      "where": [
+        { "column": "parcel_id", "value": "05000047-9" },
+        { "column": "neighborhood", "value": "Downtown" }
+      ],
+      "pageSize": 2
+    },
+    {
+      "name": "detroit-blight-missing",
+      "mapping": "skeleton/adapters/test/fixtures/mappings/detroit-blight-tickets.mapping.json",
+      "source": {
+        "portal": "arcgis",
+        "serviceUrl": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/blight_tickets/FeatureServer",
+        "layerId": 9,
+        "landingUrl": "https://data.detroitmi.gov/datasets/9ce72b42872844bdbe272c607224e3b3"
+      },
+      "operation": "fetchRows",
+      "where": [
+        { "column": "parcel_id", "value": "05000047-9" },
+        { "column": "neighborhood", "value": "Downtown" }
+      ],
+      "pageSize": 2
     }
   ]
 }
