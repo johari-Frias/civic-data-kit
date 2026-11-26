@@ -49,7 +49,9 @@ function idKey(id: string | number): string {
  *   So does a page with no rows that the portal does not mark as the last.
  * - A read of one page is one response, so it is one version. Otherwise, when pages carry the version,
  *   every page must carry the first page's. When they do not, the version is read, the first page is read
- *   again, then the rest, and the version is read once more; the two must be equal.
+ *   again, then the rest, and the version is read once more; the two must be equal. A page that fails the
+ *   row-identifier checks in such a read makes the version be read once more: when it has changed, the change
+ *   explains the failure and the read stops with `data-changed`.
  * - A change stops the read with `data-changed`. Pages may already have been yielded: the caller must
  *   collect every page before using any, and discard them all on any error.
  */
@@ -94,9 +96,30 @@ export async function* readPages(read: PagedRead): AsyncGenerator<RawRow[], void
   }
 
   const before = await read.readVersion();
+  /**
+   * A page that fails the row-identifier checks, when the version has moved since `before`, is explained by the
+   * change: a row added or removed among the rows already read shifts the later pages. The read then stops with
+   * `data-changed`, which a caller may repeat. With the version unchanged, or unreadable, the problem stands.
+   */
+  const checked = async (page: Page): Promise<void> => {
+    try {
+      take(page);
+    } catch (problem) {
+      if (!(problem instanceof PortalError)) throw problem;
+      let now: string | undefined;
+      try {
+        now = await read.readVersion();
+      } catch (error) {
+        if (error instanceof PortalError) throw problem;
+        throw error;
+      }
+      if (now !== before) throw fail("data-changed", "the dataset version changed during the read; discard the pages already read", page.attempts);
+      throw problem;
+    }
+  };
   for (;;) {
     const page = await read.fetchPage(offset, pageSize);
-    take(page);
+    await checked(page);
     yield page.rows;
     if (page.last) {
       const after = await read.readVersion();

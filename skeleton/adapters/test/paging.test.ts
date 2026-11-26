@@ -113,6 +113,42 @@ describe("readPages", () => {
     expect((await failure(repeated.read)).message).toContain("repeats a row identifier");
   });
 
+  it("reads the version again when a page fails the identifier checks, and stops with data-changed when it has changed (found by PA2)", async () => {
+    // PA2's counterexample: a row inserted among the rows already read shifts the next page by one row.
+    const table: Table = { ids: [1, 3, 4, 5, 6], version: "v1" };
+    const inserted = source(table, {
+      before: (n, t) => {
+        if (n === 4) {
+          t.ids = [1, 2, 3, 4, 5, 6];
+          t.version = "v2";
+        }
+      },
+    });
+    const error = await failure(inserted.read);
+    expect(error.code).toBe("data-changed");
+    expect(error.message).toContain("discard the pages already read");
+    expect(inserted.log).toEqual(["page@0", "version", "page@0", "page@2", "version"]);
+  });
+
+  it("keeps paging-inconsistent when the version read again is unchanged, or cannot be read", async () => {
+    // The page at offset 2 starts with row 2 again.
+    const repeat = (_n: number, p: Page): Page => (p.ids[0] === 3 ? { ...p, rows: [{ id: "2" }, ...p.rows.slice(1)], ids: [2, ...p.ids.slice(1)] } : p);
+    const unchanged = source({ ids: [1, 2, 3, 4, 5], version: "v1" }, { alter: repeat });
+    expect((await failure(unchanged.read)).code).toBe("paging-inconsistent");
+    expect(unchanged.log).toEqual(["page@0", "version", "page@0", "page@2", "version"]);
+    const unreadable = source({ ids: [1, 2, 3, 4, 5], version: "v1" }, { alter: repeat });
+    let versions = 0;
+    const read: PagedRead = {
+      ...unreadable.read,
+      async readVersion() {
+        versions += 1;
+        if (versions === 2) throw new PortalError({ code: "unreachable", portal: "ckan", endpoint: at.endpoint, attempts: 2 });
+        return "v1";
+      },
+    };
+    expect((await failure(read)).code).toBe("paging-inconsistent");
+  });
+
   it("stops with paging-inconsistent on an empty page that is not marked as the last", async () => {
     const { read } = source({ ids: [1, 2, 3], version: "v1" }, { alter: (n, p) => (n === 4 ? { ...p, rows: [], ids: [], last: false } : p) });
     const error = await failure(read);

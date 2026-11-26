@@ -124,23 +124,25 @@ Property-test tasks are required. Every property test runs at least 200 cases. N
   - [x] 8.4 Run the `privacy-reviewer` agent on `skeleton/adapters/test/fixtures/` and apply its findings
     - _Requirements: 12.2, 12.3_
 
-- [ ] 9. Choosing an adapter
-  - [ ] 9.1 Finish `src/adapters.ts` (`createAdapters`) and write the test that no other file chooses behaviour by portal type
+- [x] 9. Choosing an adapter
+  - [x] 9.1 Finish `src/adapters.ts` (`createAdapters`) and write the test that no other file chooses behaviour by portal type
     - _Requirements: 1.2_
 
-- [ ] 10. Properties across adapters
-  - [ ] 10.1 Property test PA1: query safety
+- [x] 10. Properties across adapters
+  - [x] 10.1 Property test PA1: query safety
     - _Requirements: 3.2, 3.3, 3.4, 6.1–6.6_
-  - [ ] 10.2 Property test PA2: paging returns each row once
+  - [x] 10.2 Property test PA2: paging returns each row once
     - _Requirements: 5.1–5.5_
-  - [ ] 10.3 Property test PA3: the same shape from every portal
+  - [x] 10.3 Property test PA3: the same shape from every portal
     - _Requirements: 7.1, 13.1, 13.2, 13.3_
-  - [ ] 10.4 Property test PA4: blocked fields never pass the adapter
+  - [x] 10.4 Property test PA4: blocked fields never pass the adapter
+    - Covers requests, rows, search hits, metadata, error messages and normalised output. Built snapshots join the property in task 11.1, which writes `buildSnapshot`.
     - _Requirements: 3.1, 3.2, 4.1–4.4, 11.3_
 
 - [ ] 11. Snapshots
   - [ ] 11.1 Write `src/snapshot.ts`: `SnapshotSchema`, `snapshotFileName`, `SNAPSHOT_MAX_BYTES`, `buildSnapshot`, `serialiseSnapshot`, `memorySnapshotStore`, `newestSnapshot`, `snapshotRows`, `snapshotCovers` and `searchSnapshot`
-    - _Requirements: 10.2, 10.3, 10.5, 10.7, 10.8, 11.1, 11.6, 11.7_
+    - Extend property test PA4 (task 10.4) to the snapshots `buildSnapshot` builds from the rows it reads: no blocked key and no blocked value.
+    - _Requirements: 10.2, 10.3, 10.5, 10.7, 10.8, 11.1, 11.3, 11.6, 11.7_
   - [ ] 11.2 Write `src/node.ts`: `fileSnapshotStore`, `writeSnapshotFile` (temporary file, then rename) and `loadLiveCity`
     - _Requirements: 1.5, 10.8, 11.1, 11.4_
   - [ ] 11.3 Write `scripts/save-snapshot.ts` and the root command `snapshot:save`, following the steps in design.md "Making and refreshing a snapshot"

@@ -122,59 +122,66 @@ export interface TableSpec {
   houseKind: "text" | "number";
 }
 
-/** Logical tables over a fixed set of columns, with text, number, date and empty values. */
-export const tableArb: fc.Arbitrary<TableSpec> = fc
-  .record({
-    timezone: fc.constantFrom(...TIMEZONES),
-    houseKind: fc.constantFrom("text" as const, "number" as const),
-    arcgisDate: fc.constantFrom("esriFieldTypeDate" as const, "esriFieldTypeDateOnly" as const),
-    ckanDate: fc.constantFrom("wall" as const, "utc" as const),
-  })
-  .chain(({ timezone, houseKind, arcgisDate, ckanDate }) => {
-    const columns: LogicalColumn[] = [
-      { name: "rec_id", kind: "text" },
-      { name: "place_id", kind: "text" },
-      houseKind === "text" ? { name: "house", kind: "text" } : { name: "house", kind: "number", integer: true },
-      { name: "street", kind: "text", label: "Street name" },
-      { name: "boro", kind: "text" },
-      { name: "zip", kind: "text" },
-      { name: "event_date", kind: "date", arcgisDate, ckanDate },
-      { name: "closed_date", kind: "date" },
-      { name: "status", kind: "text" },
-      { name: "sev", kind: "text" },
-      { name: "descr", kind: "text" },
-      { name: "cat", kind: "text" },
-      { name: "score", kind: "number" },
-      { name: "units", kind: "number", integer: true },
-      { name: "trade", kind: "text" },
-      { name: "owner_name", kind: "text" },
-      { name: "owner_phone", kind: "text" },
-      { name: "contact_email", kind: "text" },
-      { name: UNREQUESTED_COLUMN, kind: "text" },
-    ];
-    const row: fc.Arbitrary<LogicalRow> = fc.record({
-      rec_id: opt(fc.integer({ min: 1, max: 40 }).map((n) => `R${n}`), 1),
-      place_id: opt(fc.constantFrom("P1", "P2", "P3", "P4"), 1),
-      house: houseKind === "text" ? opt(fc.constantFrom("413", "37-12", "1", "12A")) : opt(fc.constantFrom(413, 1, 12, 3712)),
-      street: opt(fc.oneof(fc.constantFrom("CENTRAL PARK WEST", "Central Park West", "82 STREET", "O'HARA'S WAY", "MAIN ST"), someText)),
-      boro: opt(fc.constantFrom("MANHATTAN", "Brooklyn", "QUEENS")),
-      zip: opt(fc.constantFrom("10025", "11217", "02118")),
-      event_date: opt(wallTime, 1),
-      closed_date: opt(wallTime),
-      status: opt(fc.constantFrom("OPEN", "CLOSE", "Pending")),
-      sev: opt(fc.constantFrom("A", "B", "C", "x")),
-      descr: opt(someText),
-      cat: opt(fc.constantFrom("A1", "B2", "C3")),
-      score: opt(decimal),
-      units: opt(fc.integer({ min: 0, max: 500 })),
-      trade: opt(fc.oneof(fc.constantFrom("JOE'S PIZZA", "Café Uno", "SUBWAY"), someText)),
-      owner_name: opt(marked(personName)),
-      owner_phone: opt(marked(phoneNumber)),
-      contact_email: opt(marked(emailAddress)),
-      [UNREQUESTED_COLUMN]: opt(marked(fc.oneof(personName, phoneNumber, emailAddress))),
+/** Logical tables over a fixed set of columns, with text, number, date and empty values, and `minRows` to `maxRows` rows. */
+export function tableArbOf(rows: { minRows?: number; maxRows?: number } = {}): fc.Arbitrary<TableSpec> {
+  const minLength = rows.minRows ?? 0;
+  const maxLength = rows.maxRows ?? 30;
+  return fc
+    .record({
+      timezone: fc.constantFrom(...TIMEZONES),
+      houseKind: fc.constantFrom("text" as const, "number" as const),
+      arcgisDate: fc.constantFrom("esriFieldTypeDate" as const, "esriFieldTypeDateOnly" as const),
+      ckanDate: fc.constantFrom("wall" as const, "utc" as const),
+    })
+    .chain(({ timezone, houseKind, arcgisDate, ckanDate }) => {
+      const columns: LogicalColumn[] = [
+        { name: "rec_id", kind: "text" },
+        { name: "place_id", kind: "text" },
+        houseKind === "text" ? { name: "house", kind: "text" } : { name: "house", kind: "number", integer: true },
+        { name: "street", kind: "text", label: "Street name" },
+        { name: "boro", kind: "text" },
+        { name: "zip", kind: "text" },
+        { name: "event_date", kind: "date", arcgisDate, ckanDate },
+        { name: "closed_date", kind: "date" },
+        { name: "status", kind: "text" },
+        { name: "sev", kind: "text" },
+        { name: "descr", kind: "text" },
+        { name: "cat", kind: "text" },
+        { name: "score", kind: "number" },
+        { name: "units", kind: "number", integer: true },
+        { name: "trade", kind: "text" },
+        { name: "owner_name", kind: "text" },
+        { name: "owner_phone", kind: "text" },
+        { name: "contact_email", kind: "text" },
+        { name: UNREQUESTED_COLUMN, kind: "text" },
+      ];
+      const row: fc.Arbitrary<LogicalRow> = fc.record({
+        rec_id: opt(fc.integer({ min: 1, max: 40 }).map((n) => `R${n}`), 1),
+        place_id: opt(fc.constantFrom("P1", "P2", "P3", "P4"), 1),
+        house: houseKind === "text" ? opt(fc.constantFrom("413", "37-12", "1", "12A")) : opt(fc.constantFrom(413, 1, 12, 3712)),
+        street: opt(fc.oneof(fc.constantFrom("CENTRAL PARK WEST", "Central Park West", "82 STREET", "O'HARA'S WAY", "MAIN ST"), someText)),
+        boro: opt(fc.constantFrom("MANHATTAN", "Brooklyn", "QUEENS")),
+        zip: opt(fc.constantFrom("10025", "11217", "02118")),
+        event_date: opt(wallTime, 1),
+        closed_date: opt(wallTime),
+        status: opt(fc.constantFrom("OPEN", "CLOSE", "Pending")),
+        sev: opt(fc.constantFrom("A", "B", "C", "x")),
+        descr: opt(someText),
+        cat: opt(fc.constantFrom("A1", "B2", "C3")),
+        score: opt(decimal),
+        units: opt(fc.integer({ min: 0, max: 500 })),
+        trade: opt(fc.oneof(fc.constantFrom("JOE'S PIZZA", "Café Uno", "SUBWAY"), someText)),
+        owner_name: opt(marked(personName)),
+        owner_phone: opt(marked(phoneNumber)),
+        contact_email: opt(marked(emailAddress)),
+        [UNREQUESTED_COLUMN]: opt(marked(fc.oneof(personName, phoneNumber, emailAddress))),
+      });
+      return fc.array(row, { minLength, maxLength }).map((generated) => ({ table: { timezone, columns, rows: generated }, houseKind }));
     });
-    return fc.array(row, { maxLength: 30 }).map((generated) => ({ table: { timezone, columns, rows: generated }, houseKind }));
-  });
+}
+
+/** Logical tables of 0 to 30 rows. */
+export const tableArb: fc.Arbitrary<TableSpec> = tableArbOf();
 
 // ---------------------------------------------------------------- mappings
 
