@@ -28,6 +28,16 @@ describe("the main entry point is browser-safe", () => {
     }
   });
 
+  it("exports from the Node entry exactly the snapshot file store, the snapshot file writer and the city loader (requirement 1.5)", async () => {
+    expect(Object.keys(await import("../src/node")).sort()).toEqual(["fileSnapshotStore", "loadLiveCity", "writeSnapshotFile"]);
+  });
+  it("exports the live driver, the memory snapshot store and the snapshot functions from the main entry point", async () => {
+    const main = await import("../src/index");
+    for (const name of ["createLiveDriver", "parseLiveCity", "memorySnapshotStore", "newestSnapshot", "buildSnapshot", "serialiseSnapshot", "snapshotFileName", "snapshotRows", "snapshotCovers", "searchSnapshot", "SnapshotSchema", "SNAPSHOT_MAX_BYTES", "SearchInputSchema", "ReadPlaceInputSchema"]) {
+      expect(Object.hasOwn(main, name), name).toBe(true);
+    }
+    for (const name of ["fileSnapshotStore", "writeSnapshotFile", "loadLiveCity"]) expect(Object.hasOwn(main, name), name).toBe(false);
+  });
   it("never imports node.ts from the browser-safe files, so index.ts exports nothing from it", () => {
     for (const file of browserFiles) {
       const source = readFileSync(join(srcDir, file), "utf8");

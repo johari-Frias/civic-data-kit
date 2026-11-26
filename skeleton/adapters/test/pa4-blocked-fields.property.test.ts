@@ -2,7 +2,8 @@
  * Property PA4: blocked fields never pass the adapter (design.md, "Correctness properties"; build-spec property 11,
  * the adapter step). Requirements 3.1, 3.2 and 4.1 to 4.4. The rows are then normalised, so the property also shows
  * that nothing marked reaches records, places or rejects; kit-core's P9 and P10 prove the normaliser step on its own.
- * Requirement 11.3, for built snapshots, joins this property when task 11.1 writes `buildSnapshot`.
+ * Built snapshots (requirement 11.3, task 11.1): `buildSnapshot` over the rows the adapter read, and over the raw table
+ * rows, which hold every blocked and unrequested column, gives a snapshot with no blocked key and no blocked value.
  *
  * Blocked and unrequested columns hold generated person-like names, phone numbers and email addresses wrapped in
  * `MARK`, and requested columns never hold `MARK`, so any marked text in an output is a blocked value that got
@@ -18,9 +19,11 @@ import { PortalError } from "../src/errors";
 import { placeColumns, rowQueryFor, searchQueryFor } from "../src/queries";
 import { allowedColumns } from "../src/rows";
 import { cleanSearchText } from "../src/search";
+import { buildSnapshot, serialiseSnapshot } from "../src/snapshot";
+import { findKeys } from "../../../scripts/privacy";
 import type { AdapterContext, Equals, PortalType } from "../src/types";
-import { BLOCKED_COLUMNS, emailAddress, MARK, mappingSetArb, NOW, personName, phoneNumber, RUNS, tableArb, UNREQUESTED_COLUMN } from "./arbitraries";
-import { fakePortals, type FakePortal, type Injection } from "./fake-portals";
+import { BLOCKED_COLUMNS, emailAddress, MARK, mappingSetArb, NOW, personName, phoneNumber, PROPERTY_TIMEOUT_MS, RUNS, tableArb, UNREQUESTED_COLUMN } from "./arbitraries";
+import { fakePortals, kitTypeOf, type FakePortal, type Injection } from "./fake-portals";
 import { collect } from "./recorded";
 import { forbiddenColumnsNamed } from "./request-columns";
 
@@ -137,7 +140,7 @@ function expectUnmarked(value: unknown, what: string): void {
 describe("Property PA4: blocked fields never pass the adapter", () => {
   it("never names a blocked field in a request, and lets no blocked key or blocked value into rows, hits, metadata, errors or normalised output", async () => {
     // Portal reads that gave rows, hits and errors, so that no check is empty.
-    const seen = { rows: 0, hits: 0, errors: 0 };
+    const seen = { rows: 0, hits: 0, errors: 0, snapshots: 0 };
     await fc.assert(
       fc.asyncProperty(caseArb, async (c) => {
         const { table } = c.spec;
@@ -218,6 +221,21 @@ describe("Property PA4: blocked fields never pass the adapter", () => {
           const result = normaliseBatch({ mapping, timezone: table.timezone, rows, loadedAt: NOW.toISOString(), now: NOW });
           expectUnmarked(result, `${portal} normalised`);
           for (const reject of result.rejects) for (const key of Object.keys(reject.row)) expect(blocked.has(key.toLowerCase()), key).toBe(false);
+
+          // Built snapshots: from the rows the adapter read, and from the raw table rows with every blocked and unrequested column.
+          const listed = columns ?? table.columns.map((col) => ({ fieldName: col.name, name: col.label ?? col.name, dataTypeName: kitTypeOf(col) }));
+          for (const [from, what] of [
+            [rows, "read rows"],
+            [table.rows, "raw rows"],
+          ] as const) {
+            const built = buildSnapshot({ mapping, columns: listed, takenAt: NOW.toISOString(), sourceUpdatedAt: meta?.updatedAt, scope: { kind: "all" }, rows: from });
+            expect(built.ok, `${portal} snapshot of ${what}`).toBe(true);
+            if (!built.ok) continue;
+            expect(findKeys(built.value, new Set([...mapping.blockedFields, UNREQUESTED_COLUMN])), `${portal} snapshot of ${what}`).toEqual([]);
+            for (const row of built.value.rows) for (const key of Object.keys(row)) expect(rowColumns.has(key), `${portal} snapshot of ${what}: ${key}`).toBe(true);
+            expect(serialiseSnapshot(built.value), `${portal} snapshot of ${what}`).not.toContain(MARK);
+            if (what === "read rows" && built.value.rows.length > 0) seen.snapshots += 1;
+          }
           expect(fake.violations).toEqual([]);
           if (rows.length > 0) seen.rows += 1;
           if ((hits ?? []).length > 0) seen.hits += 1;
@@ -230,5 +248,7 @@ describe("Property PA4: blocked fields never pass the adapter", () => {
     expect(seen.rows).toBeGreaterThan(150);
     expect(seen.hits).toBeGreaterThan(20);
     expect(seen.errors).toBeGreaterThan(100);
-  });
+    expect(seen.snapshots).toBeGreaterThan(150);
+    // 200 runs against the fake portals take several seconds while the whole suite runs in parallel.
+  }, PROPERTY_TIMEOUT_MS);
 });

@@ -13,6 +13,9 @@ import { FAKE_SOURCES, type LogicalColumn, type LogicalRow, type LogicalTable } 
 /** Every property test runs at least this many cases. */
 export const RUNS = { numRuns: 200 } as const;
 
+/** The time limit of a property test that reads the fake portals through the live driver or builds snapshots. */
+export const PROPERTY_TIMEOUT_MS = 60_000;
+
 /** A fixed "now", after every generated date. */
 export const NOW = new Date("2026-11-24T06:00:00.000Z");
 

@@ -17,6 +17,7 @@
     "test:glossary": "vitest --run glossary",
     "check:privacy": "tsx scripts/check-privacy.ts",
     "fixtures:record": "tsx skeleton/adapters/scripts/record-fixtures.ts",
+    "snapshot:save": "tsx scripts/save-snapshot.ts",
     "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
@@ -27,6 +28,7 @@
     "tsx": "^4.23.15",
     "turbo": "^2.11.13",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "zod": "^4.6.7"
   }
 }

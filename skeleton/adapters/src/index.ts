@@ -15,3 +15,6 @@ export * from "./http";
 export * from "./search";
 export * from "./paging";
 export * from "./adapters";
+export * from "./snapshot";
+export * from "./driver";
+export * from "./live-driver";

@@ -22,7 +22,8 @@ const PERSON_WORDS = new Set([
 const NAME_PARTNERS = new Set(["first", "last", "full", "middle", "given", "family", "owner", "contact", "person"]);
 /** Free-text columns can embed anything an inspector typed, so each needs a decision. */
 const FREE_TEXT_WORDS = new Set(["description", "comment", "comments", "note", "notes", "remark", "remarks", "narrative", "details"]);
-const EMAIL_RE = /[^\s@"]+@[^\s@"]+\.[A-Za-z]{2,}/;
+/** What counts as an email address. `holdsEmail` applies it in linear time. */
+export const EMAIL_RE = /[^\s@"]+@[^\s@"]+\.[A-Za-z]{2,}/;
 
 /** Lower-case word tokens, split at non-letters and at lower-to-upper case changes. */
 export function nameTokens(text: string): string[] {
@@ -64,9 +65,33 @@ export function findKeys(value: unknown, keys: ReadonlySet<string>, path = ""): 
   return walk(value, path);
 }
 
+/** A character an address may hold on either side of its `@`, as in `EMAIL_RE`. */
+const ADDRESS_CHAR_RE = /[^\s@"]/;
+const DOMAIN_END_RE = /\.[A-Za-z]{2}/;
+
+/**
+ * True when `text` holds an email address: exactly `EMAIL_RE.test(text)`, in time linear in the length of the text.
+ * `EMAIL_RE` itself backtracks over every start position, which takes about 40 ms for a 10 000-character value, and
+ * snapshots of up to 10 MB are checked (portal-adapters design, "Making and refreshing a snapshot", step 8).
+ * A match needs an address character before an `@`, and after it a run of address characters that holds a dot,
+ * with at least one character before the dot and two letters after it.
+ */
+export function holdsEmail(text: string): boolean {
+  let at = text.indexOf("@");
+  while (at !== -1) {
+    if (at > 0 && ADDRESS_CHAR_RE.test(text[at - 1] as string)) {
+      let end = at + 1;
+      while (end < text.length && ADDRESS_CHAR_RE.test(text[end] as string)) end += 1;
+      if (DOMAIN_END_RE.test(text.slice(at + 2, end))) return true;
+      at = text.indexOf("@", end);
+    } else at = text.indexOf("@", at + 1);
+  }
+  return false;
+}
+
 /** Paths of every string value in `value` that contains an email address. */
 export function findEmails(value: unknown, path = ""): string[] {
-  if (typeof value === "string") return EMAIL_RE.test(value) ? [path] : [];
+  if (typeof value === "string") return holdsEmail(value) ? [path] : [];
   if (Array.isArray(value)) return value.flatMap((v, i) => findEmails(v, `${path}[${i}]`));
   if (typeof value !== "object" || value === null) return [];
   return Object.entries(value).flatMap(([k, v]) => findEmails(v, path === "" ? k : `${path}.${k}`));

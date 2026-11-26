@@ -1,8 +1,9 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
-import { checkPrivacy, findEmails, findKeys, looksFreeText, looksPersonal } from "./privacy";
+import { checkPrivacy, EMAIL_RE, findEmails, findKeys, holdsEmail, looksFreeText, looksPersonal } from "./privacy";
 
 const mapping = {
   schemaVersion: 1,
@@ -57,6 +58,24 @@ describe("looksPersonal", () => {
   it("finds blocked keys without regard to case, and email addresses in values", () => {
     expect(findKeys([{ Apartment: "3B", nested: { PHONE: "x" } }], new Set(["apartment", "phone"]))).toEqual(["[0].Apartment", "[0].nested.PHONE"]);
     expect(findEmails([{ note: "write to someone@example.org" }, { note: "www.nyc.gov/hpd" }])).toEqual(["[0].note"]);
+  });
+  it("finds an email address exactly where EMAIL_RE does, for any text (property, 1 000 runs)", () => {
+    const piece = fc.constantFrom("a", "b", "Z", "1", "é", ".", "..", "@", " ", '"', "\n", "\t", "x.y", "ab@cd", ".org", "@x.", "-");
+    fc.assert(
+      fc.property(fc.array(piece, { maxLength: 30 }).map((parts) => parts.join("")), (text) => {
+        expect(holdsEmail(text), JSON.stringify(text)).toBe(EMAIL_RE.test(text));
+      }),
+      { numRuns: 1_000 },
+    );
+    for (const [text, expected] of [["a@b.co", true], ["@b.co", false], ["a@.co", false], ["a@b.c", false], ['a@"b.co', false], ["a@b c.co", false], ["x a@b.cd y", true], ["a@@b.co", false], ["a@@b@c.co", true]] as const) {
+      expect(holdsEmail(text), text).toBe(expected);
+      expect(EMAIL_RE.test(text), text).toBe(expected);
+    }
+  });
+  it("checks a long value without an email address in linear time", () => {
+    const values = Array.from({ length: 100 }, () => "x".repeat(100_000));
+    expect(findEmails(values)).toEqual([]);
+    expect(findEmails([`${"x".repeat(100_000)} owner@example.org`])).toEqual(["[0]"]);
   });
 });
 

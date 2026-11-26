@@ -68,7 +68,7 @@ Each city follows build-spec section 19 and gets a log in `docs/deployments/<cit
 - [ ] Chicago: building violations, food inspections.
 - [ ] Austin: code complaints, food inspection scores.
 - [ ] Boston (CKAN): building violations, food inspections. Resource IDs are verified, the food data is still updated, and kit-core reads Boston's date forms (C27).
-- [ ] Detroit (ArcGIS): blight tickets, restaurant inspections. Services and layers are verified. The restaurant data is split across a layer and two tables, which needs a way to combine them. The blight layer is too slow for live reads by parcel or address (portal-adapters decision 21), so Detroit needs the warehouse for search and reads.
+- [ ] Detroit (ArcGIS): blight tickets, restaurant inspections. Services and layers are verified. The restaurant data is split across a layer and two tables, which needs a way to combine them. The blight layer is too slow for live reads by parcel or address (portal-adapters decision 21), so Detroit needs the warehouse for search and reads. Check its identifier columns for mixed letter case (decision 23).
 - [ ] Further cities to reach eight to ten, chosen from the candidates in build-spec section 7.2.
 
 ## 4. Accounts and cloud

@@ -139,35 +139,36 @@ Property-test tasks are required. Every property test runs at least 200 cases. N
     - Covers requests, rows, search hits, metadata, error messages and normalised output. Built snapshots join the property in task 11.1, which writes `buildSnapshot`.
     - _Requirements: 3.1, 3.2, 4.1–4.4, 11.3_
 
-- [ ] 11. Snapshots
-  - [ ] 11.1 Write `src/snapshot.ts`: `SnapshotSchema`, `snapshotFileName`, `SNAPSHOT_MAX_BYTES`, `buildSnapshot`, `serialiseSnapshot`, `memorySnapshotStore`, `newestSnapshot`, `snapshotRows`, `snapshotCovers` and `searchSnapshot`
+- [x] 11. Snapshots
+  - [x] 11.1 Write `src/snapshot.ts`: `SnapshotSchema`, `snapshotFileName`, `SNAPSHOT_MAX_BYTES`, `buildSnapshot`, `serialiseSnapshot`, `memorySnapshotStore`, `newestSnapshot`, `snapshotRows`, `snapshotCovers` and `searchSnapshot`
     - Extend property test PA4 (task 10.4) to the snapshots `buildSnapshot` builds from the rows it reads: no blocked key and no blocked value.
     - _Requirements: 10.2, 10.3, 10.5, 10.7, 10.8, 11.1, 11.3, 11.6, 11.7_
-  - [ ] 11.2 Write `src/node.ts`: `fileSnapshotStore`, `writeSnapshotFile` (temporary file, then rename) and `loadLiveCity`
+  - [x] 11.2 Write `src/node.ts`: `fileSnapshotStore`, `writeSnapshotFile` (temporary file, then rename) and `loadLiveCity`
     - _Requirements: 1.5, 10.8, 11.1, 11.4_
-  - [ ] 11.3 Write `scripts/save-snapshot.ts` and the root command `snapshot:save`, following the steps in design.md "Making and refreshing a snapshot"
+  - [x] 11.3 Write `scripts/save-snapshot.ts` and the root command `snapshot:save`, following the steps in design.md "Making and refreshing a snapshot"
     - _Requirements: 11.2, 11.3, 11.4, 11.5, 11.7_
-  - [ ] 11.4 Unit tests
+  - [x] 11.4 Unit tests
     - Each schema rule, a badly named file, a file that is not JSON, bytes that do not change between runs, no byte order mark and LF endings, and stores that call no `fetch`.
     - The command on a temporary city folder with the fake portals: `--all`, `--place`, a drifted column list, a failed read, a planted email address, and a place ID with the wrong scheme.
     - Replacing (decision 3 in design.md): the previous snapshot of the same scope removed once the new file is written; a same-day file of the other scope replaced; a snapshot of the other scope from an earlier day and a file that fails validation left in place and listed.
     - The size limit (decision 1 in design.md): `--all` on a table whose rows pass 10 000 000 bytes stops during the read, and `--place` whose final text passes the limit stops at the size check. Both write nothing, leave existing snapshots unchanged and state the size and the limit. A snapshot of exactly 10 000 000 bytes is written.
     - _Requirements: 10.2, 10.5, 10.8, 11.1–11.7_
-  - [ ] 11.5 Property test PA6: a snapshot gives the same report
+  - [x] 11.5 Property test PA6: a snapshot gives the same report
+    - PA6 found that `snapshotRows`, comparing with core's trimming `cell`, returned a row stored as `"P4 "` that the portal does not return for `P4`. `snapshotRows` now compares as a portal does (design.md, "Reading").
     - _Requirements: 10.1, 10.3, 11.1, 11.6_
-  - [ ] 11.6 Property test PA7: the newest valid snapshot wins
+  - [x] 11.6 Property test PA7: the newest valid snapshot wins
     - _Requirements: 10.2, 10.5_
 
-- [ ] 12. Live driver
-  - [ ] 12.1 Write `src/driver.ts`: `DataDriver`, its input schemas and its result types
+- [x] 12. Live driver
+  - [x] 12.1 Write `src/driver.ts`: `DataDriver`, its input schemas and its result types
     - `match` is accepted only with a place ID in the `addr:` form (decision 12 in design.md).
     - _Requirements: 9.2, 9.10, 9.11_
-  - [ ] 12.2 Write `src/live-driver.ts`: `parseLiveCity` and `createLiveDriver`, following the `readPlace` and `search` steps in design.md
+  - [x] 12.2 Write `src/live-driver.ts`: `parseLiveCity` and `createLiveDriver`, following the `readPlace` and `search` steps in design.md
     - _Requirements: 9.1–9.9, 9.11, 10.1–10.7_
-  - [ ] 12.3 Unit tests with the New York fixtures through the fake `fetch`
+  - [x] 12.3 Unit tests with the New York fixtures through the fake `fetch`
     - Violations and complaints joined on `hpd-building`; a portal that is down, served from a snapshot with its `takenAt`; a drifted column list; a place outside the snapshot's scope, reported as not covered and the report incomplete; no snapshot; a stale dataset; a `data-changed` read repeated and then successful; a dataset with another scheme reported as `not-joined` with no request; an `addr:` place read through `match`; `match` given with a place ID in another form, refused before any request; search that merges both datasets, returns each place once and gives `match` only to `addr:` hits; snapshots read through `memorySnapshotStore` with no request for them; and invalid input refused before any request.
     - _Requirements: 9.1–9.11, 10.1–10.8_
-  - [ ] 12.4 Property test PA8: fallback is total and honest
+  - [x] 12.4 Property test PA8: fallback is total and honest
     - _Requirements: 9.5–9.8, 10.1, 10.4, 10.6_
 
 - [ ] 13. Live smoke test
