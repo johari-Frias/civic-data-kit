@@ -1,0 +1,59 @@
+{
+  "recordedAt": "2026-11-24T14:41:38.862Z",
+  "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=action%2Cbbl%2Cbin%2Cboro%2Cbuilding%2Ccamis%2Ccritical_flag%2Cdba%2Cgrade%2Cinspection_date%2Cinspection_type%2Clatitude%2Clongitude%2Cscore%2Cstreet%2Cviolation_code%2Cviolation_description%2Czipcode%2C%3Aid&%24where=camis+%3D+%2741460077%27&%24order=%3Aid&%24limit=2&%24offset=4"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "last-modified": "Mon, 23 Nov 2026 23:09:46 GMT"
+    },
+    "body": [
+      {
+        "action": "Violations were cited in the following area(s).",
+        "bbl": "1012310055",
+        "bin": "1032791",
+        "boro": "Manhattan",
+        "building": "2315",
+        "camis": "41460077",
+        "critical_flag": "Not Critical",
+        "dba": "5 NAPKIN BURGER",
+        "grade": "B",
+        "inspection_date": "2024-11-20T00:00:00.000",
+        "inspection_type": "Cycle Inspection / Re-inspection",
+        "latitude": "40.786894717189",
+        "longitude": "-73.977708161141",
+        "score": "21",
+        "street": "BROADWAY",
+        "violation_code": "08A",
+        "violation_description": "Establishment is not free of harborage or conditions conducive to rodents, insects or other pests.",
+        "zipcode": "10024",
+        ":id": "row-s4ja-gaiz-3q4n"
+      },
+      {
+        "action": "Violations were cited in the following area(s).",
+        "bbl": "1012310055",
+        "bin": "1032791",
+        "boro": "Manhattan",
+        "building": "2315",
+        "camis": "41460077",
+        "critical_flag": "Not Critical",
+        "dba": "5 NAPKIN BURGER",
+        "grade": "A",
+        "inspection_date": "2026-01-22T00:00:00.000",
+        "inspection_type": "Cycle Inspection / Initial Inspection",
+        "latitude": "40.786894717189",
+        "longitude": "-73.977708161141",
+        "score": "6",
+        "street": "BROADWAY",
+        "violation_code": "10E",
+        "violation_description": "Accurate thermometer not provided or properly located in refrigerated, cold storage or hot holding equipment",
+        "zipcode": "10024",
+        ":id": "row-ae8j~gghm-ni64"
+      }
+    ]
+  }
+}

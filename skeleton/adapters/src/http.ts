@@ -44,6 +44,30 @@ export function resolveContext(context: AdapterContext = {}): ResolvedContext {
   return resolved;
 }
 
+/**
+ * Keeps the metadata documents an adapter has read (the Socrata column list, the CKAN field list, the ArcGIS
+ * layer document) for the context's `metadataTtlMs`, by key. Failures are not kept.
+ */
+export class MetadataCache<T> {
+  private readonly kept = new Map<string, { at: number; value: T }>();
+
+  constructor(private readonly context: ResolvedContext) {}
+
+  /** The kept value for `key` while it is younger than the time to live, otherwise the value `load` reads, which is then kept. */
+  async get(key: string, load: () => Promise<T>): Promise<T> {
+    const hit = this.kept.get(key);
+    if (hit !== undefined && this.context.now().getTime() - hit.at < this.context.metadataTtlMs) return hit.value;
+    const value = await load();
+    this.set(key, value);
+    return value;
+  }
+
+  /** Keeps a value read fresh, so later reads within the time to live use it. */
+  set(key: string, value: T): void {
+    this.kept.set(key, { at: this.context.now().getTime(), value });
+  }
+}
+
 /** What a portal's own rules make of a response that is not retried. */
 export interface PortalFailure {
   code: PortalProblem;

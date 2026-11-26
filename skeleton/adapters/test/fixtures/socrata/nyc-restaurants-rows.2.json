@@ -1,0 +1,58 @@
+{
+  "recordedAt": "2026-11-24T14:41:38.862Z",
+  "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=action%2Cbbl%2Cbin%2Cboro%2Cbuilding%2Ccamis%2Ccritical_flag%2Cdba%2Cgrade%2Cinspection_date%2Cinspection_type%2Clatitude%2Clongitude%2Cscore%2Cstreet%2Cviolation_code%2Cviolation_description%2Czipcode%2C%3Aid&%24where=camis+%3D+%2741460077%27&%24order=%3Aid&%24limit=2&%24offset=2"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "last-modified": "Mon, 23 Nov 2026 23:09:46 GMT"
+    },
+    "body": [
+      {
+        "action": "Violations were cited in the following area(s).",
+        "bbl": "1012310055",
+        "bin": "1032791",
+        "boro": "Manhattan",
+        "building": "2315",
+        "camis": "41460077",
+        "critical_flag": "Critical",
+        "dba": "5 NAPKIN BURGER",
+        "grade": "B",
+        "inspection_date": "2024-11-20T00:00:00.000",
+        "inspection_type": "Cycle Inspection / Re-inspection",
+        "latitude": "40.786894717189",
+        "longitude": "-73.977708161141",
+        "score": "21",
+        "street": "BROADWAY",
+        "violation_code": "02G",
+        "violation_description": "Cold TCS food item held above 41 °F; smoked or processed fish held above 38 °F; intact raw eggs held above 45 °F; or reduced oxygen packaged (ROP) TCS foods held above required temperatures except during active necessary preparation.",
+        "zipcode": "10024",
+        ":id": "row-sis3-chmm-sj65"
+      },
+      {
+        "action": "Violations were cited in the following area(s).",
+        "bbl": "1012310055",
+        "bin": "1032791",
+        "boro": "Manhattan",
+        "building": "2315",
+        "camis": "41460077",
+        "critical_flag": "Critical",
+        "dba": "5 NAPKIN BURGER",
+        "inspection_date": "2024-02-01T00:00:00.000",
+        "inspection_type": "Cycle Inspection / Initial Inspection",
+        "latitude": "40.786894717189",
+        "longitude": "-73.977708161141",
+        "score": "22",
+        "street": "BROADWAY",
+        "violation_code": "06D",
+        "violation_description": "Food contact surface not properly washed, rinsed and sanitized after each use and following any activity when contamination may have occurred.",
+        "zipcode": "10024",
+        ":id": "row-e6ta_z7g3~6ytt"
+      }
+    ]
+  }
+}

@@ -1,3 +1,38 @@
 {
-  "entries": []
+  "entries": [
+    { "name": "nyc-restaurants-columns", "mapping": "cities/nyc/restaurant-inspections.mapping.json", "operation": "listColumns" },
+    { "name": "nyc-restaurants-meta", "mapping": "cities/nyc/restaurant-inspections.mapping.json", "operation": "getDatasetMeta" },
+    {
+      "name": "nyc-restaurants-rows",
+      "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+      "operation": "fetchRows",
+      "where": [{ "column": "camis", "value": "41460077" }],
+      "pageSize": 2
+    },
+    { "name": "nyc-restaurants-search-address", "mapping": "cities/nyc/restaurant-inspections.mapping.json", "operation": "searchAddresses", "text": "2315 Broadway", "limit": 5 },
+    { "name": "nyc-restaurants-search-name", "mapping": "cities/nyc/restaurant-inspections.mapping.json", "operation": "searchAddresses", "text": "5 Napkin", "limit": 5 },
+    {
+      "name": "nyc-restaurants-drift",
+      "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+      "operation": "fetchRows",
+      "columns": ["camis", "no_such_column"],
+      "where": [{ "column": "camis", "value": "41460077" }],
+      "pageSize": 2
+    },
+    {
+      "name": "nyc-restaurants-missing",
+      "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+      "source": { "portal": "socrata", "domain": "data.cityofnewyork.us", "id": "zzzz-zzzz", "landingUrl": "https://data.cityofnewyork.us/d/43nn-pn8j" },
+      "operation": "fetchRows",
+      "where": [{ "column": "camis", "value": "41460077" }],
+      "pageSize": 2
+    },
+    {
+      "name": "nyc-violations-rows",
+      "mapping": "cities/nyc/housing-violations.mapping.json",
+      "operation": "fetchRows",
+      "where": [{ "column": "buildingid", "value": "376108" }]
+    },
+    { "name": "nyc-violations-search", "mapping": "cities/nyc/housing-violations.mapping.json", "operation": "searchAddresses", "text": "413 CENTRAL PARK", "limit": 10 }
+  ]
 }

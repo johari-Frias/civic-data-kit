@@ -36,6 +36,24 @@ export interface ErrorPlace {
   endpoint: string;
 }
 
+/**
+ * The source block in one portal's form, checked with core's schema for that form, so that an adapter builds
+ * URLs only from a valid block. A block of another form, or an invalid one, is refused with `invalid-query`
+ * before any request.
+ */
+export function sourceOfForm<T>(schema: z.ZodType<T>, source: unknown, portal: PortalType): T {
+  const parsed = schema.safeParse(source);
+  if (parsed.success) return parsed.data;
+  const landing = typeof source === "object" && source !== null ? (source as { landingUrl?: unknown }).landingUrl : undefined;
+  throw new PortalError({
+    code: "invalid-query",
+    portal,
+    endpoint: typeof landing === "string" ? landing : "",
+    attempts: 0,
+    detail: `the source block is not a valid ${portal} source block (${parsed.error.issues.map((i) => formatPath(i.path) || "source").join(", ")})`,
+  });
+}
+
 interface QueryProblem {
   detail: string;
   column?: string;

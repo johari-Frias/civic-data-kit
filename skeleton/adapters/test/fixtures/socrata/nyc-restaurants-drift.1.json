@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-11-24T14:41:39.849Z",
+  "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=camis%2Cno_such_column%2C%3Aid&%24where=camis+%3D+%2741460077%27&%24order=%3Aid&%24limit=2&%24offset=0"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json;charset=utf-8"
+    },
+    "body": {
+      "message": "Query coordinator error: query.soql.no-such-column; No such column: no_such_column; position: Map(row -> 1, column -> 17, line -> \"SELECT `camis`, `no_such_column`, `:id` WHERE `camis` = \\\"41460077\\\" ORDER BY `:id` ASC NULL LAST LIMIT 2 OFFSET 0\\n                ^\")",
+      "errorCode": "query.soql.no-such-column",
+      "data": {
+        "column": "no_such_column",
+        "dataset": "foxtrot.15649",
+        "position": {
+          "row": 1,
+          "column": 17,
+          "line": "SELECT `camis`, `no_such_column`, `:id` WHERE `camis` = \"41460077\" ORDER BY `:id` ASC NULL LAST LIMIT 2 OFFSET 0\n                ^"
+        }
+      }
+    }
+  }
+}

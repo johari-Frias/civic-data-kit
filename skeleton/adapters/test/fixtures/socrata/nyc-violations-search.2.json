@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-11-24T14:41:40.211Z",
+  "mapping": "cities/nyc/housing-violations.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json?%24select=bbl%2Cbin%2Cboro%2Cbuildingid%2Chousenumber%2Cstreetname%2Czip&%24where=%28upper%28housenumber%29+%3D+%27413%27+AND+starts_with%28upper%28streetname%29%2C+%27CENTRAL+PARK%27%29%29&%24group=bbl%2Cbin%2Cboro%2Cbuildingid%2Chousenumber%2Cstreetname%2Czip&%24order=bbl%2Cbin%2Cboro%2Cbuildingid%2Chousenumber%2Cstreetname%2Czip&%24limit=10"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "last-modified": "Mon, 23 Nov 2026 16:02:51 GMT"
+    },
+    "body": [
+      {
+        "bbl": "1018370029",
+        "bin": "1055309",
+        "boro": "MANHATTAN",
+        "buildingid": "9176",
+        "housenumber": "413",
+        "streetname": "CENTRAL PARK WEST",
+        "zip": "10025"
+      }
+    ]
+  }
+}

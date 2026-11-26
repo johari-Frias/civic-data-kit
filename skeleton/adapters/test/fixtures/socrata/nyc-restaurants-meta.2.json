@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-11-24T14:41:38.078Z",
+  "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=count%28*%29+AS+n"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "last-modified": "Mon, 23 Nov 2026 23:09:46 GMT"
+    },
+    "body": [
+      {
+        "n": "296232"
+      }
+    ]
+  }
+}

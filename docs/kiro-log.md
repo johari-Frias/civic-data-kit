@@ -122,3 +122,13 @@ Bugfix specs and Quick Specs are recorded here too.
   - design.md "Recorded fixtures" now records the details the design left open: the plan entry fields, `--entry`, reduction by URL path, the further refusals, the allowed row identifiers, the token-parameter rule, where `FixtureSchema` lives, and the three parts of the fixture privacy check.
   - Failures on the first runs, all in test code: one scripted adapter let a rejected `fetch` escape as a `TypeError` instead of `unreachable`, which the recorder correctly refused as "not a PortalError"; the test now converts it as `getJson` does. No property test was part of this task.
 - **Evidence:** `pnpm verify` (29 test files, 341 tests: adapters 14 files and 185 tests, core 14 and 140, scripts 1 and 16). `pnpm check:privacy` passed. `pnpm test:conformance` and `pnpm test:glossary` passed.
+
+## portal-adapters: task 6
+
+- **Spec and task:** `portal-adapters`, task 6 (Socrata adapter), sub-tasks 6.1 to 6.3. Also recorded decisions 16 to 19 in design.md for tasks 7 and 8.
+- **Kiro features used:** approved spec; steering (`portals`, `city-mapping`, `domain-model`); sub-agent; the `fixtures:record` command. Surface: IDE.
+- **What happened:**
+  - Wrote `src/socrata.ts`. Adapters now check their source block against core's schema for their own portal form before building any URL, and report every failure by rejecting the promise.
+  - Recorded 18 Socrata fixtures from data.cityofnewyork.us (restaurant column list, metadata, six pages of rows for one restaurant, address and name searches, a schema-drift error and a missing dataset; violation rows and search). Only requested columns were asked for; blocked fields were never requested.
+  - The run stopped before writing this log entry because the session hit a usage limit. The work was checked again before commit.
+- **Evidence:** `pnpm verify` (30 test files, 365 tests), `pnpm check:privacy` (passed, covering `cities/` and `skeleton/adapters/test/fixtures/`).

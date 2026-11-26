@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-11-24T14:41:39.924Z",
+  "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/resource/zzzz-zzzz.json?%24select=action%2Cbbl%2Cbin%2Cboro%2Cbuilding%2Ccamis%2Ccritical_flag%2Cdba%2Cgrade%2Cinspection_date%2Cinspection_type%2Clatitude%2Clongitude%2Cscore%2Cstreet%2Cviolation_code%2Cviolation_description%2Czipcode%2C%3Aid&%24where=camis+%3D+%2741460077%27&%24order=%3Aid&%24limit=2&%24offset=0"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "code": "dataset.missing",
+      "error": true,
+      "message": "Not found",
+      "data": {
+        "id": "zzzz-zzzz"
+      }
+    }
+  }
+}

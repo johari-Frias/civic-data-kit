@@ -40,6 +40,22 @@ export function cleanSearchText(text: string): string {
   return cleaned.slice(0, SEARCH_TEXT_MAX).trim();
 }
 
+/**
+ * A string literal for a portal query: the value in single quotes, with every `'` inside doubled (V7, V35).
+ * Socrata and ArcGIS read a backslash as an ordinary character (V14, V40). CKAN reads a backslash before a quote
+ * as an escape (V31), so only cleaned search text, which holds no backslash, goes into CKAN SQL.
+ */
+export function quoteLiteral(value: string): string {
+  return `'${value.replaceAll("'", "''")}'`;
+}
+
+/** The kit type of each column of a column list, by field name. */
+export function columnTypes(columns: ReadonlyArray<{ fieldName: string; dataTypeName: string }>): Record<string, string> {
+  const types: Record<string, string> = {};
+  for (const c of columns) Object.defineProperty(types, c.fieldName, { value: c.dataTypeName, enumerable: true, writable: true, configurable: true });
+  return types;
+}
+
 /** The reference columns of a search query that are missing from a column-type table. Adapters report them as `schema-drift`. */
 export function missingSearchColumns(query: Pick<SearchQuery, "address" | "tradeName">, types: Readonly<Record<string, string>>): string[] {
   return searchReferenceColumns(query).filter((c) => !Object.hasOwn(types, c));

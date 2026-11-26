@@ -471,11 +471,12 @@ describe("the fixtures:record command", () => {
     expect(await run([])).toBe(1);
   });
 
-  it("uses createAdapters from src/adapters.ts by default, which has no adapter registered yet", async () => {
+  it("uses createAdapters from src/adapters.ts by default: the Socrata adapter records, and a portal type with no adapter yet is refused", async () => {
     const r = makeRoot();
-    const outcomes: Plan["entries"] = [entry({ name: "columns", operation: "listColumns" })];
+    const outcomes: Plan["entries"] = [entry({ name: "columns", operation: "listColumns" }), entry({ name: "ckan-columns", operation: "listColumns", source: FAKE_SOURCES.ckan })];
     const result = await recordPlan({ entries: outcomes }, { root: r, fetch: portals().fetch, print: () => undefined });
-    expect(result[0]?.problems[0]).toMatch(/^made no request: socrata .*: unsupported, no adapter is registered for the portal type socrata$/);
+    expect(result[0]).toMatchObject({ written: true, files: ["socrata/columns.1.json"], problems: [] });
+    expect(result[1]?.problems[0]).toMatch(/^made no request: ckan .*: unsupported, no adapter is registered for the portal type ckan$/);
     expect(() => createAdapters().for(FAKE_SOURCES.ckan)).toThrow(PortalError);
   });
 });
