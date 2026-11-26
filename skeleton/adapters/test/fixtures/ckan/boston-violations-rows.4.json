@@ -1,0 +1,106 @@
+{
+  "recordedAt": "2026-11-26T19:21:48.423Z",
+  "mapping": "skeleton/adapters/test/fixtures/mappings/boston-building-violations.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=800a2663-1d6a-46e7-9356-bedb70f5332c&fields=case_no%2Ccode%2Clatitude%2Clongitude%2Csam_id%2Cstatus%2Cstatus_dttm%2Cviolation_city%2Cviolation_stno%2Cviolation_street%2Cviolation_suffix%2Cviolation_zip%2C_id&filters=%7B%22sam_id%22%3A%221021%22%7D&sort=_id&limit=2&offset=2&include_total=false"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8"
+    },
+    "body": {
+      "success": true,
+      "result": {
+        "limit": 2,
+        "fields": [
+          {
+            "id": "case_no",
+            "type": "text"
+          },
+          {
+            "id": "code",
+            "type": "text"
+          },
+          {
+            "id": "latitude",
+            "type": "text"
+          },
+          {
+            "id": "longitude",
+            "type": "text"
+          },
+          {
+            "id": "sam_id",
+            "type": "text"
+          },
+          {
+            "id": "status",
+            "type": "text"
+          },
+          {
+            "id": "status_dttm",
+            "type": "text"
+          },
+          {
+            "id": "violation_city",
+            "type": "text"
+          },
+          {
+            "id": "violation_stno",
+            "type": "text"
+          },
+          {
+            "id": "violation_street",
+            "type": "text"
+          },
+          {
+            "id": "violation_suffix",
+            "type": "text"
+          },
+          {
+            "id": "violation_zip",
+            "type": "text"
+          },
+          {
+            "id": "_id",
+            "type": "int"
+          }
+        ],
+        "records": [
+          {
+            "case_no": "V158882",
+            "code": "5115.5",
+            "latitude": "42.30543000003871",
+            "longitude": "-71.06176000087802",
+            "sam_id": "1021",
+            "status": "Closed",
+            "status_dttm": "2013-09-16 13:35:37",
+            "violation_city": "Dorchester",
+            "violation_stno": "99",
+            "violation_street": "Adams",
+            "violation_suffix": "ST",
+            "violation_zip": "02122",
+            "_id": 12272
+          },
+          {
+            "case_no": "V158882",
+            "code": "5115.5",
+            "latitude": "42.30543000003871",
+            "longitude": "-71.06176000087802",
+            "sam_id": "1021",
+            "status": "Closed",
+            "status_dttm": "2013-09-16 13:35:37",
+            "violation_city": "Dorchester",
+            "violation_stno": "99",
+            "violation_street": "Adams",
+            "violation_suffix": "ST",
+            "violation_zip": "02122",
+            "_id": 12273
+          }
+        ]
+      }
+    }
+  }
+}

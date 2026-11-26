@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-11-26T19:21:48.563Z",
+  "mapping": "skeleton/adapters/test/fixtures/mappings/boston-building-violations.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=00000000-0000-0000-0000-000000000000&fields=case_no%2Ccode%2Clatitude%2Clongitude%2Csam_id%2Cstatus%2Cstatus_dttm%2Cviolation_city%2Cviolation_stno%2Cviolation_street%2Cviolation_suffix%2Cviolation_zip%2C_id&filters=%7B%22sam_id%22%3A%221021%22%7D&sort=_id&limit=2&offset=0&include_total=false"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json;charset=utf-8"
+    },
+    "body": {
+      "help": "https://data.boston.gov/api/3/action/help_show?name=datastore_search",
+      "error": {
+        "__type": "Not Found Error",
+        "message": "Not found: Resource \"00000000-0000-0000-0000-000000000000\" was not found."
+      },
+      "success": false
+    }
+  }
+}

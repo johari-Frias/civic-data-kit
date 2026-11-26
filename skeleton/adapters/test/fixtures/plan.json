@@ -33,6 +33,47 @@
       "operation": "fetchRows",
       "where": [{ "column": "buildingid", "value": "376108" }]
     },
-    { "name": "nyc-violations-search", "mapping": "cities/nyc/housing-violations.mapping.json", "operation": "searchAddresses", "text": "413 CENTRAL PARK", "limit": 10 }
+    { "name": "nyc-violations-search", "mapping": "cities/nyc/housing-violations.mapping.json", "operation": "searchAddresses", "text": "413 CENTRAL PARK", "limit": 10 },
+    {
+      "name": "boston-violations-columns",
+      "operation": "listColumns",
+      "source": {
+        "portal": "ckan",
+        "baseUrl": "https://data.boston.gov",
+        "resourceId": "800a2663-1d6a-46e7-9356-bedb70f5332c",
+        "landingUrl": "https://data.boston.gov/dataset/building-and-property-violations1"
+      },
+      "blockedFields": ["contact_addr1", "contact_addr2", "contact_city", "contact_state", "contact_zip", "description"]
+    },
+    { "name": "boston-violations-meta", "mapping": "skeleton/adapters/test/fixtures/mappings/boston-building-violations.mapping.json", "operation": "getDatasetMeta" },
+    {
+      "name": "boston-violations-rows",
+      "mapping": "skeleton/adapters/test/fixtures/mappings/boston-building-violations.mapping.json",
+      "operation": "fetchRows",
+      "where": [{ "column": "sam_id", "value": "1021" }],
+      "pageSize": 2
+    },
+    { "name": "boston-violations-search", "mapping": "skeleton/adapters/test/fixtures/mappings/boston-building-violations.mapping.json", "operation": "searchAddresses", "text": "99 Adams", "limit": 5 },
+    {
+      "name": "boston-violations-drift",
+      "mapping": "skeleton/adapters/test/fixtures/mappings/boston-building-violations.mapping.json",
+      "operation": "fetchRows",
+      "columns": ["sam_id", "no_such_field"],
+      "where": [{ "column": "sam_id", "value": "1021" }],
+      "pageSize": 2
+    },
+    {
+      "name": "boston-violations-missing",
+      "mapping": "skeleton/adapters/test/fixtures/mappings/boston-building-violations.mapping.json",
+      "source": {
+        "portal": "ckan",
+        "baseUrl": "https://data.boston.gov",
+        "resourceId": "00000000-0000-0000-0000-000000000000",
+        "landingUrl": "https://data.boston.gov/dataset/building-and-property-violations1"
+      },
+      "operation": "fetchRows",
+      "where": [{ "column": "sam_id", "value": "1021" }],
+      "pageSize": 2
+    }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "city": "boston",
+  "datasetKey": "building-violations",
+  "kind": "violation",
+  "app": "lease-check",
+  "placeKind": "building",
+  "source": {
+    "portal": "ckan",
+    "baseUrl": "https://data.boston.gov",
+    "resourceId": "800a2663-1d6a-46e7-9356-bedb70f5332c",
+    "landingUrl": "https://data.boston.gov/dataset/building-and-property-violations1"
+  },
+  "place": {
+    "idScheme": "sam",
+    "idField": "sam_id"
+  },
+  "fields": {
+    "sourceId": { "join": ["case_no", "code"], "separator": "|" },
+    "eventDate": "status_dttm",
+    "address": { "join": ["violation_stno", "violation_street", "violation_suffix"], "separator": " " },
+    "locality": "violation_city",
+    "postcode": "violation_zip",
+    "lat": "latitude",
+    "lon": "longitude",
+    "status": "status",
+    "category": "code"
+  },
+  "status": { "open": ["Open"], "closed": ["Closed"], "default": "other" },
+  "severity": { "rule": "none" },
+  "blockedFields": ["contact_addr1", "contact_addr2", "contact_city", "contact_state", "contact_zip", "description"],
+  "firstYear": 2009,
+  "freshness": { "expectedUpdate": "daily", "staleAfterDays": 7 }
+}

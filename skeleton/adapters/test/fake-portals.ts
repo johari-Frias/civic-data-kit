@@ -5,8 +5,9 @@
  * - Socrata sends every value as text and leaves empty values out (V18). Its pages are ordered by `:id` (V2).
  *   A page with fewer rows than `$limit` is the last. The version is the `Last-Modified` header (V4, V10) and
  *   `rowsUpdatedAt` (V11). A `$limit` above the page cap (50 000, V1, V3) is refused.
- * - CKAN sends typed JSON with `null` (V20, V30). It sorts by `_id`, cuts `limit` to `rows_max` (32 000 by default)
- *   and reports the limit it applied (V20, V30). The version is `resource_show` `last_modified` (V24).
+ * - CKAN sends typed JSON with `null` (V20, V30), and dates in the forms read live from Boston (V32, decision 19).
+ *   It sorts by `_id`, cuts `limit` to `rows_max` (32 000 by default) and reports the limit it applied (V20, V30).
+ *   The version is `resource_show` `last_modified` (V24).
  * - ArcGIS sends strings, numbers, `YYYY-MM-DD` for date-only fields and milliseconds for dates (V34, V39). It cuts
  *   `resultRecordCount` to `maxRecordCount` and sets `exceededTransferLimit: true` while more rows exist (V33, V39).
  *   Errors come with HTTP 200 and an `error` object (V40). The version is `editingInfo.lastEditDate` (V38). The layer
@@ -40,6 +41,11 @@ export interface LogicalColumn {
   integer?: boolean;
   /** Dates on ArcGIS. Default `esriFieldTypeDate`. */
   arcgisDate?: "esriFieldTypeDate" | "esriFieldTypeDateOnly";
+  /**
+   * Dates on CKAN, in the two forms read live from Boston (V32, decision 19): `wall`, a time without a zone such as
+   * `2026-11-19 14:25:05`, or `utc`, a UTC time with `+00` such as `2018-03-20 14:54:25+00`. Default `wall`.
+   */
+  ckanDate?: "wall" | "utc";
 }
 
 /**
@@ -110,12 +116,23 @@ export function encodeSocrata(column: LogicalColumn, value: LogicalValue | undef
 }
 
 /**
- * CKAN: typed JSON with null (V20). fake: `timestamp` values as `YYYY-MM-DDTHH:mm:ss`. The documentation gives
- * `2012-10-01T02:43Z` as an example of a timestamp (V49); no live CKAN timestamp column was read (Boston's dates are text, V32).
+ * CKAN: typed JSON with null (V20). Dates are written in the forms read live from Boston (V32, decision 19):
+ * `YYYY-MM-DD HH:mm:ss` for `wall`, and the UTC time as `YYYY-MM-DD HH:mm:ss+00` for `utc`. No CKAN portal was seen
+ * to return another form (V49). fake: a `wall` value is the wall-clock time in the table's time zone; which zone
+ * Boston's times without a zone are in was not verified.
  */
-export function encodeCkan(column: LogicalColumn, value: LogicalValue | undefined): Encoded {
+export function encodeCkan(column: LogicalColumn, value: LogicalValue | undefined, timeZone: string): Encoded {
   if (value === null || value === undefined) return null;
-  return column.kind === "number" ? Number(value) : String(value);
+  if (column.kind === "number") return Number(value);
+  if (column.kind === "date") {
+    const wall = String(value);
+    if (column.ckanDate === "utc") {
+      const iso = new Date(wallTimeToUtc(wall, timeZone)).toISOString();
+      return `${iso.slice(0, 10)} ${iso.slice(11, 19)}+00`;
+    }
+    return `${wall.slice(0, 10)} ${wall.slice(11, 19)}`;
+  }
+  return String(value);
 }
 
 /** ArcGIS: strings, numbers, `YYYY-MM-DD` for date-only fields and milliseconds in UTC for dates (V34, V39). */
@@ -556,6 +573,8 @@ export function fakeCkan(options: CkanFakeOptions): FakePortal {
       x.violation(rule);
       return invalid("query", [`fake: ${rule}`]);
     };
+    // fake: date columns are typed `timestamp`, so that the three fakes list the same kit types (C21). Boston publishes
+    // its dates in `text` columns (V27, V32); only the value forms of decision 19 come from Boston.
     const ckanType = (c: LogicalColumn): string => (c.kind === "text" ? "text" : c.kind === "number" ? (c.integer === true ? "int" : "numeric") : "timestamp");
     const fieldDoc = (name: string): Record<string, unknown> => {
       if (name === "_id") return { id: "_id", type: "int" };
@@ -566,7 +585,7 @@ export function fakeCkan(options: CkanFakeOptions): FakePortal {
       return doc;
     };
     const encode = (row: StoredRow, fields: readonly string[]): Record<string, Encoded> =>
-      Object.fromEntries(fields.map((f) => [f, f === "_id" ? row.key : encodeCkan(table.column(f) as LogicalColumn, row.values[f])]));
+      Object.fromEntries(fields.map((f) => [f, f === "_id" ? row.key : encodeCkan(table.column(f) as LogicalColumn, row.values[f], table.timezone)]));
     const known = (f: string): boolean => f === "_id" || table.column(f) !== undefined;
     const kitTypes = Object.fromEntries(table.columns.map((c) => [c.name, kitTypeOf(c)]));
     // V24: `last_modified` is written without a zone, with microseconds.

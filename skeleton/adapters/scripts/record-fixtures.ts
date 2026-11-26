@@ -4,10 +4,13 @@
  *   pnpm fixtures:record                      records every entry of test/fixtures/plan.json
  *   pnpm fixtures:record --entry <name> ...   records only the named entries
  *
- * Each plan entry names a mapping, an operation and its arguments. The recorder runs the operation through
- * `createAdapters` with `BATCH_RETRY` and a recording `fetch`, reduces each response, and writes
- * `test/fixtures/<portal>/<name>.<n>.json`, where `n` counts the requests of the entry from 1. Before writing
- * an entry it removes that entry's earlier files, so the files on disk are exactly the requests just made.
+ * Each plan entry names a mapping, an operation and its arguments. A column-list entry (decision 18) names no
+ * mapping: it gives a source block and the columns to treat as blocked, so that a dataset's column list can be
+ * recorded before its test mapping is written. The recorder runs the operation through `createAdapters` with
+ * `BATCH_RETRY` and a recording `fetch`, reduces each response, and writes `test/fixtures/<portal>/<name>.<n>.json`,
+ * where `n` counts the requests of the entry from 1. Each recording names the entry's mapping, or for a column-list
+ * entry carries its `blockedFields` instead. Before writing an entry it removes that entry's earlier files, so the
+ * files on disk are exactly the requests just made.
  *
  * Reductions: only the `content-type`, `last-modified` and `retry-after` headers are kept; metadata bodies keep
  * only the keys the adapters read; row bodies and error bodies are kept as received.
@@ -44,18 +47,34 @@ const MappingPathSchema = z
   .regex(/^[A-Za-z0-9_.\-/]+\.mapping\.json$/, { message: "must be a path to a .mapping.json file, from the repository root, with forward slashes" })
   .refine((p) => !p.split("/").includes("..") && !p.startsWith("/"), { message: "must not leave the repository" });
 
-/** One recorded request and response. */
-export const FixtureSchema = z.strictObject({
-  recordedAt: z.iso.datetime({ offset: true }),
-  /** Path, from the repository root, of the mapping whose blocked fields apply. */
-  mapping: MappingPathSchema,
-  request: z.strictObject({ method: z.literal("GET"), url: z.url({ protocol: /^https$/ }) }),
-  response: z.strictObject({
-    status: z.int().min(200).max(599),
-    headers: z.partialRecord(z.enum(KEPT_HEADERS), z.string()),
-    body: z.unknown(),
-  }),
+/** The columns a column-list entry and its recordings treat as blocked (decision 18). */
+const BlockedFieldsSchema = z.array(z.string().min(1, { message: "column names must not be empty" }));
+
+const RecordedAtSchema = z.iso.datetime({ offset: true });
+const RequestSchema = z.strictObject({ method: z.literal("GET"), url: z.url({ protocol: /^https$/ }) });
+const ResponseSchema = z.strictObject({
+  status: z.int().min(200).max(599),
+  headers: z.partialRecord(z.enum(KEPT_HEADERS), z.string()),
+  body: z.unknown(),
 });
+
+/** One recorded request and response. */
+export const FixtureSchema = z.union([
+  z.strictObject({
+    recordedAt: RecordedAtSchema,
+    /** Path, from the repository root, of the mapping whose blocked fields apply. */
+    mapping: MappingPathSchema,
+    request: RequestSchema,
+    response: ResponseSchema,
+  }),
+  z.strictObject({
+    recordedAt: RecordedAtSchema,
+    /** The blocked fields of the column-list entry that made the recording, in place of a mapping (decision 18). */
+    blockedFields: BlockedFieldsSchema,
+    request: RequestSchema,
+    response: ResponseSchema,
+  }),
+]);
 
 export type Fixture = z.infer<typeof FixtureSchema>;
 
@@ -64,15 +83,32 @@ export function isTokenParameter(name: string): boolean {
   return /token/i.test(name);
 }
 
+/** Part of the file names: lower-case letters and digits joined by single hyphens. */
+const EntryNameSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { message: "must be lower-case letters and digits joined by single hyphens" });
+
 const EntryBase = {
-  /** Part of the file names: lower-case letters and digits joined by single hyphens. */
-  name: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { message: "must be lower-case letters and digits joined by single hyphens" }),
+  name: EntryNameSchema,
   mapping: MappingPathSchema,
   /** Replaces the mapping's source block, for reads of a dataset or layer that does not exist. */
   source: SourceSchema.optional(),
 };
 
-export const PlanEntrySchema = z.discriminatedUnion("operation", [
+/**
+ * A column list recorded before the dataset's mapping exists (decision 18). It names no mapping. `source` is checked
+ * with core's `SourceSchema`, and `blockedFields` holds the columns that the recorder and the privacy check treat
+ * as blocked for the entry.
+ */
+export const ColumnListEntrySchema = z.strictObject({
+  name: EntryNameSchema,
+  operation: z.literal("listColumns"),
+  source: SourceSchema,
+  blockedFields: BlockedFieldsSchema,
+});
+
+export type ColumnListEntry = z.infer<typeof ColumnListEntrySchema>;
+
+/** An entry that names the mapping whose requested columns and blocked fields apply. */
+export const MappingEntrySchema = z.discriminatedUnion("operation", [
   z.strictObject({ ...EntryBase, operation: z.literal("listColumns") }),
   z.strictObject({ ...EntryBase, operation: z.literal("getDatasetMeta") }),
   z.strictObject({
@@ -86,7 +122,16 @@ export const PlanEntrySchema = z.discriminatedUnion("operation", [
   z.strictObject({ ...EntryBase, operation: z.literal("searchAddresses"), text: z.string().max(1_000), limit: z.int().min(1).max(MAX_SEARCH_LIMIT) }),
 ]);
 
+export type MappingEntry = z.infer<typeof MappingEntrySchema>;
+
+export const PlanEntrySchema = z.union([ColumnListEntrySchema, MappingEntrySchema]);
+
 export type PlanEntry = z.infer<typeof PlanEntrySchema>;
+
+/** True for a column-list entry, which names no mapping (decision 18). */
+export function isColumnListEntry(entry: PlanEntry): entry is ColumnListEntry {
+  return !("mapping" in entry);
+}
 
 export const PlanSchema = z.strictObject({
   entries: z.array(PlanEntrySchema).refine((entries) => new Set(entries.map((e) => e.name)).size === entries.length, { message: "entry names must be unique" }),
@@ -256,7 +301,7 @@ export interface EntryOutcome {
   problems: string[];
 }
 
-async function runOperation(entry: PlanEntry, mapping: Mapping, source: Source, adapters: Adapters): Promise<void> {
+async function runOperation(entry: MappingEntry, mapping: Mapping, source: Source, adapters: Adapters): Promise<void> {
   const adapter = adapters.for(source);
   switch (entry.operation) {
     case "listColumns":
@@ -277,7 +322,7 @@ async function runOperation(entry: PlanEntry, mapping: Mapping, source: Source, 
   }
 }
 
-function queryColumns(entry: PlanEntry, mapping: Mapping): string[] {
+function queryColumns(entry: MappingEntry, mapping: Mapping): string[] {
   if (entry.operation === "fetchRows") return entry.columns ?? rowQueryFor(mapping, []).columns;
   if (entry.operation === "searchAddresses") return searchQueryFor(mapping, entry.text, entry.limit).columns;
   return [];
@@ -296,12 +341,35 @@ export async function recordEntry(entry: PlanEntry, options: RecorderOptions): P
     return outcome;
   };
 
-  const mappingJson = readJson(options.root, join(options.root, ...entry.mapping.split("/")));
-  if (!mappingJson.ok) return refuse(`mapping ${entry.mapping} cannot be read: ${mappingJson.problem.message}`);
-  const parsed = parseMapping(mappingJson.value, entry.mapping);
-  if (!parsed.ok) return refuse(`mapping ${entry.mapping} does not pass the schema: ${parsed.problems.map((p) => `${p.path} ${p.message}`).join("; ")}`);
-  const mapping = parsed.value;
-  const source = entry.source ?? mapping.source;
+  // What applies to the entry: its mapping, or for a column-list entry its own source and blocked fields (decision 18).
+  let source: Source;
+  let blockedFields: string[];
+  let columns: string[];
+  let run: (adapters: Adapters) => Promise<void>;
+  /** What each recording names in place of its blocked fields: the mapping, or the column-list entry's blocked fields. */
+  let names: { mapping: string } | { blockedFields: string[] };
+  if (isColumnListEntry(entry)) {
+    const listed = entry.source;
+    source = listed;
+    blockedFields = [...entry.blockedFields];
+    columns = [];
+    run = async (adapters) => {
+      await adapters.for(listed).listColumns(listed);
+    };
+    names = { blockedFields: [...entry.blockedFields] };
+  } else {
+    const mappingJson = readJson(options.root, join(options.root, ...entry.mapping.split("/")));
+    if (!mappingJson.ok) return refuse(`mapping ${entry.mapping} cannot be read: ${mappingJson.problem.message}`);
+    const parsed = parseMapping(mappingJson.value, entry.mapping);
+    if (!parsed.ok) return refuse(`mapping ${entry.mapping} does not pass the schema: ${parsed.problems.map((p) => `${p.path} ${p.message}`).join("; ")}`);
+    const mapping = parsed.value;
+    const read = entry.source ?? mapping.source;
+    source = read;
+    blockedFields = [...mapping.blockedFields];
+    columns = queryColumns(entry, mapping);
+    run = (adapters) => runOperation(entry, mapping, read, adapters);
+    names = { mapping: entry.mapping };
+  }
   const portal: PortalType = source.portal;
 
   const exchanges: Exchange[] = [];
@@ -315,15 +383,15 @@ export async function recordEntry(entry: PlanEntry, options: RecorderOptions): P
 
   let ended = "ok";
   try {
-    await runOperation(entry, mapping, source, adapters);
+    await run(adapters);
   } catch (error) {
     if (!(error instanceof PortalError)) return refuse(`the operation failed with ${errorName(error)}, which is not a PortalError`);
     ended = error.status === undefined ? error.code : `${error.code} (HTTP ${error.status})`;
     if (exchanges.length === 0) return refuse(`made no request: ${error.message}`);
   }
 
-  const blocked = new Set(mapping.blockedFields);
-  const allowed = new Set([...queryColumns(entry, mapping), ":id", "_id"]);
+  const blocked = new Set(blockedFields);
+  const allowed = new Set([...columns, ":id", "_id"]);
   const reduced: Array<{ n: number; exchange: Exchange; reduced: Reduced }> = [];
   exchanges.forEach((exchange, i) => {
     const n = i + 1;
@@ -371,7 +439,7 @@ export async function recordEntry(entry: PlanEntry, options: RecorderOptions): P
   const recordedAt = (options.now ?? (() => new Date()))().toISOString();
   for (const { n, exchange, reduced: r } of reduced) {
     const response = exchange.response as NonNullable<Exchange["response"]>;
-    const fixture: Fixture = { recordedAt, mapping: entry.mapping, request: { method: "GET", url: exchange.url }, response: { status: response.status, headers: response.headers, body: r.body } };
+    const fixture: Fixture = { recordedAt, ...names, request: { method: "GET", url: exchange.url }, response: { status: response.status, headers: response.headers, body: r.body } };
     const file = `${portal}/${entry.name}.${n}.json`;
     writeFileSync(join(dir, `${entry.name}.${n}.json`), `${JSON.stringify(FixtureSchema.parse(fixture), null, 2)}\n`, "utf8");
     outcome.files.push(file);

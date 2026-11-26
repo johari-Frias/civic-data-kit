@@ -1,0 +1,29 @@
+{
+  "recordedAt": "2026-11-26T19:21:47.959Z",
+  "mapping": "skeleton/adapters/test/fixtures/mappings/boston-building-violations.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=800a2663-1d6a-46e7-9356-bedb70f5332c&limit=0&fields=_id"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8"
+    },
+    "body": {
+      "success": true,
+      "result": {
+        "total": 17528,
+        "limit": 0,
+        "total_was_estimated": false,
+        "fields": [
+          {
+            "id": "_id",
+            "type": "int"
+          }
+        ],
+        "records": []
+      }
+    }
+  }
+}

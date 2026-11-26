@@ -5,7 +5,7 @@
  */
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { basename, join, sep } from "node:path";
-import { columnReferences, parseMapping } from "@civic-data-kit/core";
+import { columnReferences, parseMapping, SourceSchema } from "@civic-data-kit/core";
 import { readJson, repoPath } from "@civic-data-kit/core/cities";
 
 export interface Finding {
@@ -132,6 +132,25 @@ function namedMapping(root: string, mappingPath: unknown): { info: DatasetInfo; 
   return { info: { blocked: new Set(m.blockedFields), reviewed: new Set((m.privacyReview ?? []).map((r) => r.column)) }, dataset: m.datasetKey };
 }
 
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+/**
+ * The blocked columns that apply to a plan entry or a recording: those of the mapping it names, or, for a column-list
+ * entry and its recordings (portal-adapters decision 18), its own `blockedFields`. Naming both is refused, because it
+ * would be unclear which apply.
+ */
+function appliedBlocked(root: string, value: unknown): { info: DatasetInfo; dataset?: string } | { problem: string } {
+  const o = isObject(value) ? value : {};
+  const hasMapping = Object.hasOwn(o, "mapping");
+  if (!Object.hasOwn(o, "blockedFields")) return namedMapping(root, o.mapping);
+  if (hasMapping) return { problem: "names both a mapping and blockedFields, so it is unclear which blocked fields apply" };
+  const list = o.blockedFields;
+  if (!Array.isArray(list) || !list.every((c) => typeof c === "string" && c !== "")) {
+    return { problem: "has blockedFields that is not a list of column names, so its blocked fields are unknown" };
+  }
+  return { info: { blocked: new Set(list as string[]), reviewed: new Set() } };
+}
+
 /** Identifier-like words in a text, for matching blocked field names in URLs and plan arguments. */
 function words(text: string): string[] {
   return text.split(/[^A-Za-z0-9_]+/).filter((w) => w !== "");
@@ -153,10 +172,12 @@ function strings(value: unknown): string[] {
 
 /**
  * The checks over `skeleton/adapters/test/fixtures/`: every recorded fixture must name a mapping that passes
- * the schema; its body must hold no blocked key and no email address; its URL must not name a blocked field
- * or carry a token parameter. The test mappings in `mappings/` must pass the schema, and each column list
- * beside them is checked with the personal-looking and free-text rules. `plan.json` entries must name a
- * mapping that passes the schema, and must not name a blocked field or hold an email address.
+ * the schema, or carry the `blockedFields` of the column-list entry that made it (portal-adapters decision 18);
+ * its body must hold no blocked key and no email address; its URL must not name a blocked field or carry a token
+ * parameter. The test mappings in `mappings/` must pass the schema, and each column list beside them is checked
+ * with the personal-looking and free-text rules. `plan.json` entries must name a mapping that passes the schema,
+ * or be a `listColumns` entry with a valid source block and its own `blockedFields`, and must not name a blocked
+ * field or hold an email address.
  */
 export function checkAdapterFixtures(root: string): Finding[] {
   const dir = join(root, ...ADAPTER_FIXTURES_DIR.split("/"));
@@ -202,13 +223,17 @@ export function checkAdapterFixtures(root: string): Finding[] {
     else if (!Array.isArray(entries)) findings.push({ file, message: "must hold an entries list" });
     else {
       entries.forEach((entry: unknown, i) => {
-        const named = namedMapping(root, typeof entry === "object" && entry !== null ? (entry as { mapping?: unknown }).mapping : undefined);
-        if ("problem" in named) {
-          findings.push({ file, message: `entries[${i}] ${named.problem}` });
+        const applied = appliedBlocked(root, entry);
+        if ("problem" in applied) {
+          findings.push({ file, message: `entries[${i}] ${applied.problem}` });
           return;
         }
-        const { mapping: _mapping, ...args } = entry as Record<string, unknown>;
-        for (const field of namedBlockedFields(strings(args), named.info.blocked)) findings.push({ file, dataset: named.dataset, message: `entries[${i}] names blocked field "${field}"` });
+        const { mapping: _mapping, blockedFields: _blocked, ...args } = entry as Record<string, unknown>;
+        if (Object.hasOwn(entry as object, "blockedFields") && (args.operation !== "listColumns" || !SourceSchema.safeParse(args.source).success)) {
+          findings.push({ file, message: `entries[${i}] gives blockedFields in place of a mapping, which only a listColumns entry with a valid source block may do` });
+        }
+        const at = (message: string): Finding => (applied.dataset === undefined ? { file, message } : { file, dataset: applied.dataset, message });
+        for (const field of namedBlockedFields(strings(args), applied.info.blocked)) findings.push(at(`entries[${i}] names blocked field "${field}"`));
       });
       for (const at of findEmails(entries, "entries")) findings.push({ file, message: `contains an email address at ${at}` });
     }
@@ -222,15 +247,15 @@ export function checkAdapterFixtures(root: string): Finding[] {
       findings.push({ file, message: json.problem.message });
       continue;
     }
-    const fixture = json.value as { mapping?: unknown; request?: { url?: unknown } } | null;
-    const named = namedMapping(root, typeof fixture === "object" && fixture !== null ? fixture.mapping : undefined);
-    if ("problem" in named) {
-      findings.push({ file, message: named.problem });
+    const fixture = json.value as { request?: { url?: unknown } } | null;
+    const applied = appliedBlocked(root, json.value);
+    if ("problem" in applied) {
+      findings.push({ file, message: applied.problem });
       continue;
     }
-    const dataset = named.dataset;
-    for (const at of findKeys(json.value, named.info.blocked)) findings.push({ file, dataset, message: `contains blocked field at ${at}` });
-    for (const at of findEmails(json.value)) findings.push({ file, dataset, message: `contains an email address at ${at}` });
+    const finding = (message: string): Finding => (applied.dataset === undefined ? { file, message } : { file, dataset: applied.dataset, message });
+    for (const at of findKeys(json.value, applied.info.blocked)) findings.push(finding(`contains blocked field at ${at}`));
+    for (const at of findEmails(json.value)) findings.push(finding(`contains an email address at ${at}`));
     let url: URL | undefined;
     try {
       url = typeof fixture?.request?.url === "string" ? new URL(fixture.request.url) : undefined;
@@ -238,12 +263,12 @@ export function checkAdapterFixtures(root: string): Finding[] {
       url = undefined;
     }
     if (url === undefined) {
-      findings.push({ file, dataset, message: "has no valid request URL" });
+      findings.push(finding("has no valid request URL"));
       continue;
     }
     const params = [...url.searchParams.entries()];
-    for (const [name] of params) if (/token/i.test(name)) findings.push({ file, dataset, message: `its URL carries the token parameter ${name}` });
-    for (const field of namedBlockedFields(params.flatMap(([n, v]) => [n, v]), named.info.blocked)) findings.push({ file, dataset, message: `its URL names blocked field "${field}"` });
+    for (const [name] of params) if (/token/i.test(name)) findings.push(finding(`its URL carries the token parameter ${name}`));
+    for (const field of namedBlockedFields(params.flatMap(([n, v]) => [n, v]), applied.info.blocked)) findings.push(finding(`its URL names blocked field "${field}"`));
   }
   return findings;
 }

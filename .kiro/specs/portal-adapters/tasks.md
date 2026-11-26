@@ -92,16 +92,17 @@ Property-test tasks are required. Every property test runs at least 200 cases. N
     - Paging over three pages, `:id` removed from rows, the quoted literal on `buildingid`, `rowsUpdatedAt` and the count, `cachedContents`, `owner` and `tableAuthor` discarded, HTTP 400 `query.soql.no-such-column` as `schema-drift` naming the column, HTTP 404 as `not-found`, the token sent only as `X-App-Token`, no `$q` in any request, and records that pass `CivicRecordSchema` and `PlaceSchema`.
     - _Requirements: 3.1, 3.4, 3.6, 4.3, 5.1, 7.1–7.3, 8.4, 8.6_
 
-- [ ] 7. CKAN adapter
-  - [ ] 7.1 Write `src/ckan.ts` as in design.md
+- [x] 7. CKAN adapter
+  - [x] 7.1 Write `src/ckan.ts` as in design.md
+    - Add the column-list plan entries of decision 18 to the recorder and the privacy check, and write the CKAN fake's dates in Boston's forms (decision 19).
     - _Requirements: 1.1, 3.1, 3.2, 3.4, 5.1, 5.2, 5.5, 6.3, 6.4, 7.1–7.4, 8.6_
-  - [ ] 7.2 Write `test/fixtures/mappings/boston-building-violations.mapping.json` and record the CKAN entries
-    - Record the column list first and save it beside the mapping. Take every column name from it.
+  - [x] 7.2 Write `test/fixtures/mappings/boston-building-violations.mapping.json` and record the CKAN entries
+    - Record the column list first, with a column-list entry (decision 18), and save it beside the mapping. Take every column name from it.
     - Block the columns listed in V27 and in design.md "Test mappings". Have the `privacy-reviewer` agent check the blocked list against the column list before recording any rows, and apply its findings.
     - Choose a `sam_id` with at least five rows with a query that returns only identifiers and counts.
     - Run `pnpm check:privacy`.
     - _Requirements: 3.2, 12.2_
-  - [ ] 7.3 Unit tests with the recorded fixtures
+  - [x] 7.3 Unit tests with the recorded fixtures
     - `_id` left out of the column list and removed from rows, `last_modified` read as UTC from the recorded `resource_show` response (decision 8 in design.md), `total_was_estimated`, a response `limit` lower than asked, the SQL search, HTTP 409 as `schema-drift` naming the field, HTTP 404 as `not-found`, HTTP 403 as `rejected-query`, and no `q` or `full_text` in any request.
     - The Boston rows are rejected as `invalid-date` with every place built, because `kit-core` does not read Boston's date formats until a later spec changes them (decision 4 in design.md). Assert exactly that.
     - _Requirements: 3.1, 3.4, 4.3, 5.1, 5.2, 7.1–7.4, 8.4, 8.6_

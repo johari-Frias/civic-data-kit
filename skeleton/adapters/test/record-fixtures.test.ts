@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { main, recordPlan, reduceBody, requestKind, type Plan, type PlanEntry } from "../scripts/record-fixtures";
+import { isColumnListEntry, main, PlanEntrySchema, recordPlan, reduceBody, requestKind, type ColumnListEntry, type Plan, type PlanEntry } from "../scripts/record-fixtures";
 import { createAdapters, type Adapters } from "../src/adapters";
 import { PortalError } from "../src/errors";
 import type { AdapterContext, PortalAdapter, RowQuery, SearchQuery, Source } from "../src/types";
@@ -279,7 +279,7 @@ describe("the recorder's reductions", () => {
       result: {
         limit: 2,
         fields: ["descr", "event_date", "house", "place_id", "rec_id", "street", "_id"].map((id) => ({ id, type: id === "_id" ? "int" : id === "event_date" ? "timestamp" : "text", ...(id === "street" ? { info: { label: "Street name" } } : {}) })),
-        records: [{ descr: "Leak at ceiling", event_date: "2025-01-02T10:00:00", house: "12", place_id: "P2", rec_id: "R3", street: "MAIN ST", _id: 3 }],
+        records: [{ descr: "Leak at ceiling", event_date: "2025-01-02 10:00:00", house: "12", place_id: "P2", rec_id: "R3", street: "MAIN ST", _id: 3 }],
       },
     });
     expect((readFixture(r, "ckan/search.1.json").response.body as { result: { records: unknown } }).result.records).toEqual([{ house: "413", place_id: "P1", street: "CENTRAL PARK WEST" }]);
@@ -471,12 +471,95 @@ describe("the fixtures:record command", () => {
     expect(await run([])).toBe(1);
   });
 
-  it("uses createAdapters from src/adapters.ts by default: the Socrata adapter records, and a portal type with no adapter yet is refused", async () => {
+  it("uses createAdapters from src/adapters.ts by default: the Socrata and CKAN adapters record, and a portal type with no adapter yet is refused", async () => {
     const r = makeRoot();
-    const outcomes: Plan["entries"] = [entry({ name: "columns", operation: "listColumns" }), entry({ name: "ckan-columns", operation: "listColumns", source: FAKE_SOURCES.ckan })];
+    const outcomes: Plan["entries"] = [
+      entry({ name: "columns", operation: "listColumns" }),
+      entry({ name: "ckan-columns", operation: "listColumns", source: FAKE_SOURCES.ckan }),
+      entry({ name: "arcgis-columns", operation: "listColumns", source: FAKE_SOURCES.arcgis }),
+    ];
     const result = await recordPlan({ entries: outcomes }, { root: r, fetch: portals().fetch, print: () => undefined });
     expect(result[0]).toMatchObject({ written: true, files: ["socrata/columns.1.json"], problems: [] });
-    expect(result[1]?.problems[0]).toMatch(/^made no request: ckan .*: unsupported, no adapter is registered for the portal type ckan$/);
-    expect(() => createAdapters().for(FAKE_SOURCES.ckan)).toThrow(PortalError);
+    expect(result[1]).toMatchObject({ written: true, files: ["ckan/ckan-columns.1.json"], problems: [] });
+    expect(result[2]?.problems[0]).toMatch(/^made no request: arcgis .*: unsupported, no adapter is registered for the portal type arcgis$/);
+    expect(() => createAdapters().for(FAKE_SOURCES.arcgis)).toThrow(PortalError);
+  });
+});
+
+describe("column-list entries (decision 18)", () => {
+  const BLOCKED = ["owner_name"];
+  const columnList = (over: Partial<ColumnListEntry> = {}): ColumnListEntry => ({ name: "columns", operation: "listColumns", source: FAKE_SOURCES.ckan, blockedFields: BLOCKED, ...over });
+
+  it("parses an entry that names no mapping, only listColumns with a source block and blockedFields", () => {
+    expect(PlanEntrySchema.safeParse(columnList()).success).toBe(true);
+    expect(isColumnListEntry(columnList())).toBe(true);
+    expect(isColumnListEntry(entry({ name: "rows", operation: "fetchRows" }))).toBe(false);
+    for (const bad of [
+      { ...columnList(), operation: "fetchRows" },
+      { ...columnList(), mapping: MAPPING_PATH },
+      { name: "columns", operation: "listColumns", blockedFields: BLOCKED },
+      { ...columnList(), source: { ...FAKE_SOURCES.ckan, resourceId: "NOT-A-UUID" } },
+      { ...columnList(), blockedFields: [""] },
+      { name: "columns", operation: "listColumns", source: FAKE_SOURCES.ckan },
+    ]) {
+      expect(PlanEntrySchema.safeParse(bad).success, JSON.stringify(bad)).toBe(false);
+    }
+  });
+
+  it("records the column list with no mapping on disk, and each recording carries blockedFields in place of a mapping", async () => {
+    root = mkdtempSync(join(tmpdir(), "cdk-record-"));
+    mkdirSync(fixturesDir(root), { recursive: true });
+    const { fetch } = portals();
+    const lines: string[] = [];
+    const outcomes = await recordPlan({ entries: [columnList(), columnList({ name: "s-columns", source: FAKE_SOURCES.socrata })] }, { root, fetch, now: () => NOW, print: (l) => lines.push(l) });
+    expect(outcomes.map((o) => [o.written, o.files, o.problems])).toEqual([
+      [true, ["ckan/columns.1.json"], []],
+      [true, ["socrata/s-columns.1.json"], []],
+    ]);
+    const f = readFixture(root, "ckan/columns.1.json");
+    expect(Object.keys(f)).toEqual(["recordedAt", "blockedFields", "request", "response"]);
+    expect(f).toMatchObject({ blockedFields: BLOCKED, request: { method: "GET" } });
+    expect(new URL(f.request.url).searchParams.get("limit")).toBe("0");
+    expect((f.response.body as { result: { records: unknown[] } }).result.records).toEqual([]);
+    expect(JSON.stringify(f)).not.toContain("Robin");
+    expect(lines).toEqual([
+      "ckan/columns.1.json HTTP 200",
+      "columns: 1 request recorded, the operation ended without error",
+      "socrata/s-columns.1.json HTTP 200",
+      "s-columns: 1 request recorded, the operation ended without error",
+    ]);
+  });
+
+  it("treats the entry's blockedFields as blocked, compared without regard to case, and refuses any row", async () => {
+    // A scripted adapter whose column-list request reads a row, as no real column-list request does.
+    const leaky = (context: AdapterContext): Adapters => ({
+      for: () =>
+        ({
+          async listColumns() {
+            const params = new URLSearchParams({ resource_id: FAKE_SOURCES.ckan.resourceId, fields: "place_id,owner_name,_id", sort: "_id", limit: "1" });
+            const response = await (context.fetch as typeof globalThis.fetch)(`${FAKE_SOURCES.ckan.baseUrl}/api/3/action/datastore_search?${params}`);
+            await response.text();
+            return [];
+          },
+        }) as unknown as PortalAdapter,
+    });
+    root = mkdtempSync(join(tmpdir(), "cdk-record-"));
+    mkdirSync(fixturesDir(root), { recursive: true });
+    const outcomes = await recordPlan({ entries: [columnList({ blockedFields: ["OWNER_NAME"] })] }, { root, fetch: portals().fetch, createAdapters: leaky, now: () => NOW, print: () => undefined });
+    expect(outcomes[0]?.written).toBe(false);
+    expect(outcomes[0]?.problems).toEqual([
+      'request 1 returned the row key "place_id", which is outside the requested columns and the row identifier',
+      'request 1 returned the row key "owner_name", which is outside the requested columns and the row identifier',
+      "request 1 holds the blocked field at result.records[0].owner_name",
+    ]);
+    expect(readdirSync(fixturesDir(root))).toEqual([]);
+  });
+
+  it("refuses a recording that names both a mapping and blockedFields", () => {
+    const base = { recordedAt: NOW.toISOString(), request: { method: "GET", url: "https://ckan.example.org/api/3/action/datastore_search?limit=0" }, response: { status: 200, headers: {}, body: {} } };
+    expect(FixtureSchema.safeParse({ ...base, mapping: MAPPING_PATH }).success).toBe(true);
+    expect(FixtureSchema.safeParse({ ...base, blockedFields: BLOCKED }).success).toBe(true);
+    expect(FixtureSchema.safeParse({ ...base, mapping: MAPPING_PATH, blockedFields: BLOCKED }).success).toBe(false);
+    expect(FixtureSchema.safeParse(base).success).toBe(false);
   });
 });

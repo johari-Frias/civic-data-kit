@@ -1,0 +1,122 @@
+[
+  {
+    "fieldName": "case_no",
+    "name": "case_no",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "ap_case_defn_key",
+    "name": "ap_case_defn_key",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "status_dttm",
+    "name": "status_dttm",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "status",
+    "name": "status",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "code",
+    "name": "code",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "value",
+    "name": "value",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "description",
+    "name": "description",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "violation_stno",
+    "name": "violation_stno",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "violation_sthigh",
+    "name": "violation_sthigh",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "violation_street",
+    "name": "violation_street",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "violation_suffix",
+    "name": "violation_suffix",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "violation_city",
+    "name": "violation_city",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "violation_state",
+    "name": "violation_state",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "violation_zip",
+    "name": "violation_zip",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "ward",
+    "name": "ward",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "contact_addr1",
+    "name": "contact_addr1",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "contact_addr2",
+    "name": "contact_addr2",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "contact_city",
+    "name": "contact_city",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "contact_state",
+    "name": "contact_state",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "contact_zip",
+    "name": "contact_zip",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "sam_id",
+    "name": "sam_id",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "latitude",
+    "name": "latitude",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "longitude",
+    "name": "longitude",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "location",
+    "name": "location",
+    "dataTypeName": "text"
+  }
+]

@@ -58,16 +58,32 @@ describe("encodings", () => {
     expect(wallTimeToUtc("2026-11-19T09:00:00", "Pacific/Kiritimati")).toBe(Date.UTC(2026, 10, 18, 19, 0, 0));
   });
 
-  it("gives one date for each portal's encoding of a date, read by kit-core in the city time zone", () => {
+  it("gives one date for the Socrata and ArcGIS encodings of a date, read by kit-core in the city time zone", () => {
     const date: LogicalColumn = { name: "d", kind: "date" };
     const dateOnly: LogicalColumn = { name: "d", kind: "date", arcgisDate: "esriFieldTypeDateOnly" };
     for (const tz of ["America/New_York", "Pacific/Kiritimati", "Pacific/Pago_Pago", "UTC"]) {
       for (const wall of ["2026-11-19T09:00:00", "2026-03-08T17:59:59", "2024-02-29T12:30:00"]) {
         const day = wall.slice(0, 10);
-        const encodings = [encodeSocrata(date, wall), encodeCkan(date, wall), encodeArcgis(date, wall, tz), encodeArcgis(dateOnly, wall, tz)];
+        const encodings = [encodeSocrata(date, wall), encodeArcgis(date, wall, tz), encodeArcgis(dateOnly, wall, tz)];
         for (const e of encodings) expect(parseSourceDate(String(e), tz), `${tz} ${String(e)}`).toEqual({ ok: true, date: day });
       }
     }
+  });
+
+  it("writes CKAN dates in the two forms read live from Boston (V32, decision 19), which kit-core does not read yet (decision 4)", () => {
+    const wallForm: LogicalColumn = { name: "d", kind: "date" };
+    const utcForm: LogicalColumn = { name: "d", kind: "date", ckanDate: "utc" };
+    expect(encodeCkan(wallForm, "2026-11-19T14:25:05", "America/New_York")).toBe("2026-11-19 14:25:05");
+    expect(encodeCkan(utcForm, "2026-11-19T14:25:05", "America/New_York")).toBe("2026-11-19 19:25:05+00");
+    expect(encodeCkan(utcForm, "2026-11-19T09:00:00", "Pacific/Kiritimati")).toBe("2026-11-18 19:00:00+00");
+    for (const tz of ["America/New_York", "Pacific/Kiritimati", "Pacific/Pago_Pago", "UTC"]) {
+      for (const wall of ["2026-11-19T09:00:00", "2026-03-08T17:59:59", "2024-02-29T12:30:00"]) {
+        const utc = String(encodeCkan(utcForm, wall, tz));
+        expect(Date.parse(`${utc.slice(0, 10)}T${utc.slice(11, 19)}Z`)).toBe(wallTimeToUtc(wall, tz));
+        for (const e of [encodeCkan(wallForm, wall, tz), utc]) expect(parseSourceDate(String(e), tz), `${tz} ${String(e)}`).toEqual({ ok: false });
+      }
+    }
+    expect(encodeCkan(wallForm, null, "UTC")).toBeNull();
   });
 });
 
@@ -218,7 +234,7 @@ describe("the fake CKAN portal", () => {
       ckanUrl("datastore_search", { resource_id: RID, fields: "place_id,units,score,event_date,_id", filters: JSON.stringify({ place_id: "P1" }), sort: "_id", limit: "2", offset: "0", include_total: "false" }),
     );
     expect(body.result.records).toEqual([
-      { place_id: "P1", units: 12, score: 1.5, event_date: "2026-11-19T14:25:05", _id: 1 },
+      { place_id: "P1", units: 12, score: 1.5, event_date: "2026-11-19 14:25:05", _id: 1 },
       { place_id: "P1", units: null, score: null, event_date: null, _id: 2 },
     ]);
     expect(body.result.limit).toBe(2);

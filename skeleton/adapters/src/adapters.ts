@@ -1,3 +1,4 @@
+import { ckanAdapter } from "./ckan";
 import { PortalError } from "./errors";
 import { resolveContext, type ResolvedContext } from "./http";
 import { socrataAdapter } from "./socrata";
@@ -7,7 +8,7 @@ import type { AdapterContext, PortalAdapter, PortalType, Source } from "./types"
 export type AdapterFactory = (context: ResolvedContext) => PortalAdapter;
 
 /** The registered adapter of each portal type. */
-const FACTORIES: Partial<Record<PortalType, AdapterFactory>> = { socrata: socrataAdapter };
+const FACTORIES: Partial<Record<PortalType, AdapterFactory>> = { socrata: socrataAdapter, ckan: ckanAdapter };
 
 export interface Adapters {
   /** The adapter for a source block, chosen by `source.portal`. */

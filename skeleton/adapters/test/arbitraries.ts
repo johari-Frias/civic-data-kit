@@ -128,8 +128,9 @@ export const tableArb: fc.Arbitrary<TableSpec> = fc
     timezone: fc.constantFrom(...TIMEZONES),
     houseKind: fc.constantFrom("text" as const, "number" as const),
     arcgisDate: fc.constantFrom("esriFieldTypeDate" as const, "esriFieldTypeDateOnly" as const),
+    ckanDate: fc.constantFrom("wall" as const, "utc" as const),
   })
-  .chain(({ timezone, houseKind, arcgisDate }) => {
+  .chain(({ timezone, houseKind, arcgisDate, ckanDate }) => {
     const columns: LogicalColumn[] = [
       { name: "rec_id", kind: "text" },
       { name: "place_id", kind: "text" },
@@ -137,7 +138,7 @@ export const tableArb: fc.Arbitrary<TableSpec> = fc
       { name: "street", kind: "text", label: "Street name" },
       { name: "boro", kind: "text" },
       { name: "zip", kind: "text" },
-      { name: "event_date", kind: "date", arcgisDate },
+      { name: "event_date", kind: "date", arcgisDate, ckanDate },
       { name: "closed_date", kind: "date" },
       { name: "status", kind: "text" },
       { name: "sev", kind: "text" },

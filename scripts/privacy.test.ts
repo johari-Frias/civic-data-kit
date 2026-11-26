@@ -145,6 +145,66 @@ describe("checkPrivacy on the adapter fixtures", () => {
     ]);
   });
 
+  describe("column-list entries and their recordings (portal-adapters decision 18)", () => {
+    const SOURCE = { portal: "ckan", baseUrl: "https://data.example.org", resourceId: "0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0", landingUrl: "https://data.example.org/dataset/things" };
+    const COLUMNS_URL = "https://data.example.org/api/3/action/datastore_search?resource_id=0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0&limit=0";
+    const listEntry = { name: "columns", operation: "listColumns", source: SOURCE, blockedFields: ["contact_addr1", "description"] };
+    const listRecording = (over: Record<string, unknown> = {}, body: unknown = { success: true, result: { fields: [{ id: "contact_addr1", type: "text" }, { id: "description", type: "text" }], records: [], limit: 0 } }) => {
+      const { mapping: _m, ...rest } = recording({ request: { method: "GET", url: COLUMNS_URL } }, body);
+      return { ...rest, blockedFields: ["contact_addr1", "description"], ...over };
+    };
+
+    it("passes a column-list entry and its recording, which name blocked columns only as values", () => {
+      const dir = makeFixtures({ "plan.json": { entries: [listEntry] }, "ckan/columns.1.json": listRecording() });
+      expect(messages(dir)).toEqual([]);
+    });
+
+    it("treats the recording's blockedFields as blocked: a key, compared without regard to case, and a URL naming one", () => {
+      const url = "https://data.example.org/api/3/action/datastore_search?resource_id=0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0&fields=Description";
+      const dir = makeFixtures({
+        "ckan/a.1.json": listRecording({}, { success: true, result: { records: [{ CONTACT_ADDR1: "x" }] } }),
+        "ckan/b.1.json": listRecording({ request: { method: "GET", url } }),
+      });
+      expect(messages(dir)).toEqual([
+        "skeleton/adapters/test/fixtures/ckan/a.1.json: contains blocked field at response.body.result.records[0].CONTACT_ADDR1",
+        'skeleton/adapters/test/fixtures/ckan/b.1.json: its URL names blocked field "description"',
+      ]);
+    });
+
+    it("reports a recording or entry that names both a mapping and blockedFields, or whose blockedFields is not a list of column names", () => {
+      const dir = makeFixtures({
+        "plan.json": { entries: [{ ...listEntry, mapping: MAPPING }, { ...listEntry, blockedFields: "description" }] },
+        "ckan/a.1.json": listRecording({ mapping: MAPPING }),
+        "ckan/b.1.json": listRecording({ blockedFields: [1] }),
+      });
+      expect(messages(dir)).toEqual([
+        "skeleton/adapters/test/fixtures/plan.json: entries[0] names both a mapping and blockedFields, so it is unclear which blocked fields apply",
+        "skeleton/adapters/test/fixtures/plan.json: entries[1] has blockedFields that is not a list of column names, so its blocked fields are unknown",
+        "skeleton/adapters/test/fixtures/ckan/a.1.json: names both a mapping and blockedFields, so it is unclear which blocked fields apply",
+        "skeleton/adapters/test/fixtures/ckan/b.1.json: has blockedFields that is not a list of column names, so its blocked fields are unknown",
+      ]);
+    });
+
+    it("reports a column-list entry that is not listColumns, has no valid source, or names a blocked field or an email address", () => {
+      const dir = makeFixtures({
+        "plan.json": {
+          entries: [
+            { ...listEntry, operation: "fetchRows" },
+            { ...listEntry, source: { ...SOURCE, resourceId: "NOT-A-UUID" } },
+            { ...listEntry, name: "description-columns" },
+            { ...listEntry, source: { ...SOURCE, landingUrl: "https://data.example.org/contact/someone@example.org" } },
+          ],
+        },
+      });
+      expect(messages(dir)).toEqual([
+        "skeleton/adapters/test/fixtures/plan.json: entries[0] gives blockedFields in place of a mapping, which only a listColumns entry with a valid source block may do",
+        "skeleton/adapters/test/fixtures/plan.json: entries[1] gives blockedFields in place of a mapping, which only a listColumns entry with a valid source block may do",
+        'skeleton/adapters/test/fixtures/plan.json: entries[2] names blocked field "description"',
+        "skeleton/adapters/test/fixtures/plan.json: contains an email address at entries[3].source.landingUrl",
+      ]);
+    });
+  });
+
   it("reports a plan entry with no valid mapping, one that names a blocked field, and an email address", () => {
     const dir = makeFixtures({
       "plan.json": {

@@ -1,0 +1,55 @@
+{
+  "recordedAt": "2026-11-26T19:22:25.053Z",
+  "mapping": "skeleton/adapters/test/fixtures/mappings/boston-building-violations.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.boston.gov/api/3/action/datastore_search_sql?sql=SELECT+DISTINCT+%22sam_id%22%2C+%22violation_city%22%2C+%22violation_stno%22%2C+%22violation_street%22%2C+%22violation_suffix%22%2C+%22violation_zip%22+FROM+%22800a2663-1d6a-46e7-9356-bedb70f5332c%22+WHERE+%28upper%28%22violation_stno%22%29+%3D+%2799%27+AND+upper%28%22violation_street%22%29+LIKE+%27ADAMS%25%27%29+ORDER+BY+%22sam_id%22%2C+%22violation_city%22%2C+%22violation_stno%22%2C+%22violation_street%22%2C+%22violation_suffix%22%2C+%22violation_zip%22+LIMIT+5"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8"
+    },
+    "body": {
+      "success": true,
+      "result": {
+        "fields": [
+          {
+            "id": "sam_id",
+            "type": "text"
+          },
+          {
+            "id": "violation_city",
+            "type": "text"
+          },
+          {
+            "id": "violation_stno",
+            "type": "text"
+          },
+          {
+            "id": "violation_street",
+            "type": "text"
+          },
+          {
+            "id": "violation_suffix",
+            "type": "text"
+          },
+          {
+            "id": "violation_zip",
+            "type": "text"
+          }
+        ],
+        "records": [
+          {
+            "sam_id": "1021",
+            "violation_city": "Dorchester",
+            "violation_stno": "99",
+            "violation_street": "Adams",
+            "violation_suffix": "ST",
+            "violation_zip": "02122"
+          }
+        ]
+      }
+    }
+  }
+}
