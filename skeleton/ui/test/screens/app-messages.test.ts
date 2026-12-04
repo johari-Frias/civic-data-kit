@@ -45,6 +45,13 @@ describe("checkAppWording", () => {
   it("names each text the open-records part needs and the wording lacks", () => {
     expect(() => checkAppWording(config(["open-records"]), wording)).toThrow(/report\.sentenceNoneOpen \(for the "open-records" part\)[\s\S]*report\.seeAll/);
   });
+  it("names each text of parts the serious part needs, and accepts the wording once they are plain texts", () => {
+    expect(() => checkAppWording(config(["serious"]), wording)).toThrow(/parts\.serious\.heading \(for the "serious" part\)[\s\S]*parts\.serious\.none/);
+    const plural = { ...wording, parts: { serious: { heading: "Serious violations", none: { one: "{count}", other: "{count}" } } } };
+    expect(() => checkAppWording(config(["serious"]), plural)).toThrow(/parts\.serious\.none/);
+    const full = { ...wording, parts: { serious: { heading: "Serious violations", none: "None of these records are marked as serious by the city." } } };
+    expect(checkAppWording(config(["serious"]), full)).toBe(full);
+  });
 });
 
 describe("wordingProblems", () => {

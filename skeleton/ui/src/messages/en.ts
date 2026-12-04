@@ -77,6 +77,8 @@ export const en = {
   "notice.stale.bodyLoaded": "The city does not say when it last updated it. We loaded it {loadedTime}.",
   "notice.addressSpelling.title": "We did not read records where the city spelled this address another way.",
   "notice.addressSpelling.body": "We searched the city's records for this address, spelled exactly as in the search that found this place.",
+  "notice.savingUnavailable": "Saving is not available in this browser.",
+  "notice.linkCopied": "Link copied.",
 
   // Search
   "search.loading.building": "Looking up addresses.",
@@ -184,6 +186,7 @@ export const en = {
   "screen.results.seeReport": "See the report",
   "screen.report.shown": "The report is shown.",
   "screen.report.seeSources": "See the sources",
+  "screen.report.byYear": "Reports by year",
   "screen.notFound.title": "This link does not point to a place we can show.",
   "screen.notFound.body": "It may be incomplete or out of date. You can search for the place again.",
   "screen.notFound.action": "Go to the start",
@@ -226,4 +229,16 @@ export const en = {
   "screen.method.update.quarterly": "Every three months",
   "screen.method.update.yearly": "Every year",
   "screen.method.update.irregular": "At no fixed time",
+  // Saved places (kit-ui task 12, S2 and S5)
+  "screen.save.save": "Save",
+  "screen.save.saved": "Saved",
+  "screen.saved.title": "Saved places",
+  "screen.saved.link": "Saved places",
+  "screen.saved.savedAt": "Saved {date}",
+  "screen.saved.remove": "Remove",
+  "screen.saved.empty": "No places are saved in this browser. Open a report and choose Save.",
+  // Sharing (kit-ui task 13, S12)
+  "screen.share.copyLabel": "Copy this link",
+  // Print (kit-ui task 14, S2)
+  "screen.print": "Print",
 } satisfies Record<string, Message>;

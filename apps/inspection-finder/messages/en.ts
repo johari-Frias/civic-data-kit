@@ -26,6 +26,15 @@ const en: AppMessages = {
   datasets: {
     "restaurant-inspections": "Restaurant inspections",
   },
+  parts: {
+    serious: {
+      heading: "Serious violations",
+      none: "None of these records are marked as serious by the city.",
+    },
+    history: {
+      heading: "Inspection history",
+    },
+  },
 };
 
 export default en;

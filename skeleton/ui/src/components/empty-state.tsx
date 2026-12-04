@@ -57,7 +57,7 @@ export function EmptyState({ coverage, onRetry }: EmptyStateProps): ReactNode {
         {!coverage.complete && onRetry !== undefined && (
           <AriaButton
             onPress={onRetry}
-            className="inline-flex min-h-chip cursor-pointer items-center self-start rounded-pill font-body type-link text-link underline data-hovered:text-link-hover"
+            className="inline-flex min-h-chip cursor-pointer items-center self-start rounded-pill font-body type-link text-link underline data-hovered:text-link-hover print:hidden"
           >
             {ui.t("empty.retry")}
           </AriaButton>

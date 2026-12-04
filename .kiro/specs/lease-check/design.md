@@ -187,7 +187,7 @@ The live run checks what holds on any data: counts equal the rows shown, every r
 
 ### Known differences from the reference images
 
-The comparison of task 5.1 will show these, which are not defects: the language pill is absent while `lang.es` is off; the AI panel is absent while `ai.explain` is off; the "Sample data" pill is a mock-up element that never ships; the address, counts, records and chart hold real recorded data instead of the invented sample; the chart and questions cards are absent until tasks 11 and 12. Every other visible difference is fixed.
+The comparison of task 5.1 will show these, which are not defects: the language pill is absent while `lang.es` is off; the AI panel is absent while `ai.explain` is off; the "Sample data" pill is a mock-up element that never ships; the address, counts, records and chart hold real recorded data instead of the invented sample; the questions card is absent until task 12 (the chart joined in task 11). Every other visible difference is fixed.
 
 ## Correctness properties
 

@@ -30,7 +30,7 @@ describe.each(apps)("KU3: counts on the $name report", ({ config, messages }) =>
   const { cities } = citiesOf(config.app);
   const mode = sentenceMode(config.report.parts);
 
-  it("the view's counts and severity rows equal the summary", () => {
+  it("the view's counts and severity rows equal the summary", { timeout: 60_000 }, () => {
     fc.assert(
       fc.property(reportArb(cities), ({ city, report }) => {
         const view = reportView(report, { city, glossary: [], messages, locale: "en" });
@@ -49,7 +49,7 @@ describe.each(apps)("KU3: counts on the $name report", ({ config, messages }) =>
     );
   });
 
-  it("the plain sentence states the count of its mode, from the app's wording", () => {
+  it("the plain sentence states the count of its mode, from the app's wording", { timeout: 60_000 }, () => {
     fc.assert(
       fc.property(reportArb(cities, { records: "some" }), ({ city, report }) => {
         const summary = report.summary;

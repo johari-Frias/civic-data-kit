@@ -19,6 +19,8 @@ import { useOnline } from "./data";
 
 /** The Method and sources page of the static export. */
 export const METHOD_PATH = "/method/";
+/** The Saved page of the static export (kit-ui requirement 12.3). */
+export const SAVED_PATH = "/saved/";
 
 /** The chosen city's own disclaimer and terms, shown unchanged in the footer (requirement 28.2). */
 export interface ShellCity {
@@ -49,6 +51,8 @@ export interface AppShellProps {
   onShare?: () => void;
   /** Notices of the screen, above its first card. The offline notice is added here on every screen. */
   notices?: ReactNode;
+  /** False on a printed report, whose print layout prints the disclaimer and the city's terms itself (N19). True by default. */
+  printFooter?: boolean;
   children: ReactNode;
 }
 
@@ -68,7 +72,7 @@ function useLanguageHref(locale: Locale, path: string): { href: string; target: 
 const SKIP_LINK =
   "sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:inline-flex focus:min-h-chip focus:items-center focus:rounded-pill focus:bg-card focus:px-4 focus:type-link focus:text-text";
 
-export function AppShell({ variant, config, messages, path, title, titleIsHeading = true, city, showCityTerms = false, onShare, notices, children }: AppShellProps): ReactNode {
+export function AppShell({ variant, config, messages, path, title, titleIsHeading = true, city, showCityTerms = false, onShare, notices, printFooter = true, children }: AppShellProps): ReactNode {
   const ui = useUi();
   const online = useOnline();
   const language = useLanguageHref(ui.locale, path);
@@ -82,7 +86,8 @@ export function AppShell({ variant, config, messages, path, title, titleIsHeadin
       <a href="#main" className={SKIP_LINK}>
         {ui.t("screen.skip")}
       </a>
-      <header className="flex min-h-chip items-center justify-between gap-3">
+      {/* The top bar holds controls only (back, share, language), so it never prints (N19). */}
+      <header className="flex min-h-chip items-center justify-between gap-3 print:hidden">
         {variant === "home" ? (
           <>
             <AppMark appName={messages.appName} />
@@ -111,7 +116,9 @@ export function AppShell({ variant, config, messages, path, title, titleIsHeadin
       <main id="main" tabIndex={-1} className="flex flex-col gap-[inherit]">
         {children}
       </main>
-      <Footer link={link} {...(cityTerms === undefined ? {} : { cityTerms })} {...(variant !== "home" && languageOn ? { languageSwitch: language } : {})} />
+      <div className={printFooter ? "contents" : "contents print:hidden"}>
+        <Footer link={link} {...(cityTerms === undefined ? {} : { cityTerms })} {...(variant !== "home" && languageOn ? { languageSwitch: language } : {})} />
+      </div>
     </Page>
   );
 }

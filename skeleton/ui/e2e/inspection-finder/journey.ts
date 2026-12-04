@@ -7,6 +7,7 @@
  * - `PIZZA`: New York, a business the snapshot does not hold.
  * - `NO_ROWS`: a New York `camis` with no rows.
  * - `AMERICANO`: Chicago, several inspections, held by the snapshot.
+ * - `BUFFET`: Austin, held by the snapshot (below).
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,6 +18,13 @@ export const NAPKIN = { city: "nyc", placeId: "nyc:camis:41460077", tradeName: "
 export const PIZZA = { city: "nyc", placeId: "nyc:camis:50178552", tradeName: "PIZZA EXPRESS" } as const;
 export const NO_ROWS = { city: "nyc", placeId: "nyc:camis:99999999" } as const;
 export const AMERICANO = { city: "chicago", placeId: "chicago:license:2939260", tradeName: "AMERICANO 1816", address: "1800 N LINCOLN AVE" } as const;
+/**
+ * Austin, 13 inspections in `cities/austin/snapshots/food-inspections.2026-12-04.json` (inspection-finder tasks 10
+ * and 11). Its journeys read that snapshot with the portal failing, so they need no recording.
+ */
+export const BUFFET = { city: "austin", placeId: "austin:facility:11798933", tradeName: "Buffet Palace" } as const;
+/** The clock of the Austin snapshot journeys: a day after Austin's snapshot was taken. */
+export const AFTER_AUSTIN_SNAPSHOT = "2026-12-05T12:00:00.000Z";
 
 /** The report address of a place, as `reportHref` writes it for a place that is not in the `addr:` form. */
 export function reportPath(place: { city: string; placeId: string }): string {

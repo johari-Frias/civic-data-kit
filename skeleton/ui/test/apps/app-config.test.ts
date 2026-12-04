@@ -13,8 +13,8 @@ import { checkAppWording } from "../../src/screens/app-messages";
 import { AppConfigSchema, FEATURE_SWITCHES } from "../../src/screens/config";
 
 const apps = [
-  { name: "lease-check", config: leaseConfig, en: leaseEn, parts: ["address", "summary", "open-records", "records", "sources"], placeKind: "building", site: "https://main.d1fslx9m5womam.amplifyapp.com", other: "https://main.d2hc4syzeeboag.amplifyapp.com" },
-  { name: "inspection-finder", config: inspectionConfig, en: inspectionEn, parts: ["address", "latest-inspection", "summary", "records", "sources"], placeKind: "business", site: "https://main.d2hc4syzeeboag.amplifyapp.com", other: "https://main.d1fslx9m5womam.amplifyapp.com" },
+  { name: "lease-check", config: leaseConfig, en: leaseEn, parts: ["address", "summary", "timeline-years", "open-records", "records", "sources"], placeKind: "building", site: "https://main.d1fslx9m5womam.amplifyapp.com", other: "https://main.d2hc4syzeeboag.amplifyapp.com" },
+  { name: "inspection-finder", config: inspectionConfig, en: inspectionEn, parts: ["address", "latest-inspection", "summary", "serious", "timeline-history", "records", "sources"], placeKind: "business", site: "https://main.d2hc4syzeeboag.amplifyapp.com", other: "https://main.d1fslx9m5womam.amplifyapp.com" },
 ] as const;
 
 describe.each(apps)("$name app.config.ts", ({ name, config, en, parts, placeKind, site, other }) => {

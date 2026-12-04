@@ -67,20 +67,20 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
   - [x] 9.4 Write the `latest-inspection` part, add it to the report, and write `latest.spec.ts`
     - _Requirements: 6.1, 7.1 to 7.4_
 
-- [ ] 10. Serious violations
-  - [ ] 10.1 Write the `serious` part and add it to the report
+- [x] 10. Serious violations
+  - [x] 10.1 Write the `serious` part and add it to the report
     - _Requirements: 6.1, 8.1 to 8.4_
-  - [ ] 10.2 Property test IF2: serious violations
+  - [x] 10.2 Property test IF2: serious violations
     - _Requirements: 8.1, 8.2, 8.3_
-  - [ ] 10.3 Write `serious.spec.ts`
+  - [x] 10.3 Write `serious.spec.ts`
     - _Requirements: 8.1 to 8.4_
 
-- [ ] 11. Inspection history timeline
-  - [ ] 11.1 Add the `timeline-history` part over `inspectionsOf` (after kit-ui task 15)
+- [x] 11. Inspection history timeline
+  - [x] 11.1 Add the `timeline-history` part over `inspectionsOf` (after kit-ui task 15)
     - _Requirements: 6.1, 9.1, 9.2_
-  - [ ] 11.2 Property test IF3: inspection history
+  - [x] 11.2 Property test IF3: inspection history
     - _Requirements: 9.1_
-  - [ ] 11.3 Write `history.spec.ts`
+  - [x] 11.3 Write `history.spec.ts`
     - _Requirements: 9.1, 9.2_
 
 - [ ] 12. Glossary links
@@ -95,12 +95,12 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
   - [ ] 13.3 Turn on `lang.es` once kit-ui task 19.6 is done, and test the Spanish pages in every journey
     - _Requirements: 14.2, 14.3_
 
-- [ ] 14. Saved, share and print
-  - [ ] 14.1 Write `app/saved/page.tsx` with `SavedScreen` (after kit-ui task 12), and `saved.spec.ts`
+- [x] 14. Saved, share and print
+  - [x] 14.1 Write `app/saved/page.tsx` with `SavedScreen` (after kit-ui task 12), and `saved.spec.ts`
     - _Requirements: 13.1_
-  - [ ] 14.2 Write `share.spec.ts` (after kit-ui task 13)
+  - [x] 14.2 Write `share.spec.ts` (after kit-ui task 13)
     - _Requirements: 12.1_
-  - [ ] 14.3 Write `print.spec.ts` (after kit-ui task 14)
+  - [x] 14.3 Write `print.spec.ts` (after kit-ui task 14)
     - _Requirements: 12.2_
 
 - [ ] 15. Near me (after spec 11 adds the driver's search by location, design.md open question 1)

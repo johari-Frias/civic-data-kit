@@ -18,7 +18,11 @@ export type NoticeProps =
   | { kind: "incomplete"; /** The app's names of the datasets that could not be read. */ datasets: string[] }
   | { kind: "map-unavailable" }
   /** A report read by the address spelling of one search hit (kit-ui requirement 14.4). */
-  | { kind: "address-spelling" };
+  | { kind: "address-spelling" }
+  /** Saved places cannot be read or written in this browser (kit-ui requirement 12.5, S12). */
+  | { kind: "saving-unavailable" }
+  /** The report's address was copied by the share button (kit-ui requirement 26.2, S12). */
+  | { kind: "link-copied" };
 
 const ICON: Record<NoticeProps["kind"], IconName> = {
   stale: "clock",
@@ -27,6 +31,8 @@ const ICON: Record<NoticeProps["kind"], IconName> = {
   incomplete: "alert",
   "map-unavailable": "map-pin",
   "address-spelling": "info",
+  "saving-unavailable": "alert",
+  "link-copied": "check",
 };
 
 /**
@@ -66,6 +72,12 @@ export function Notice(props: NoticeProps): ReactNode {
     case "address-spelling":
       title = ui.t("notice.addressSpelling.title");
       body = ui.t("notice.addressSpelling.body");
+      break;
+    case "saving-unavailable":
+      title = ui.t("notice.savingUnavailable");
+      break;
+    case "link-copied":
+      title = ui.t("notice.linkCopied");
       break;
   }
   return (

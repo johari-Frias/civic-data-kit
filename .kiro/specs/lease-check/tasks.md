@@ -67,16 +67,16 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
   - [ ] 9.1 Write `app/glossary/page.tsx` with `GlossaryScreen` (after kit-ui tasks 11 and 16), and `glossary.spec.ts`
     - _Requirements: 6.1, 6.2, 6.3_
 
-- [ ] 10. Save, share and print
-  - [ ] 10.1 Write `app/saved/page.tsx` with `SavedScreen` (after kit-ui task 12), and `saved.spec.ts`
+- [x] 10. Save, share and print
+  - [x] 10.1 Write `app/saved/page.tsx` with `SavedScreen` (after kit-ui task 12), and `saved.spec.ts`
     - _Requirements: 11.1_
-  - [ ] 10.2 Write `share.spec.ts` (after kit-ui task 13)
+  - [x] 10.2 Write `share.spec.ts` (after kit-ui task 13)
     - _Requirements: 11.2_
-  - [ ] 10.3 Write `print.spec.ts` (after kit-ui task 14)
+  - [x] 10.3 Write `print.spec.ts` (after kit-ui task 14)
     - _Requirements: 11.3_
 
-- [ ] 11. Timeline
-  - [ ] 11.1 Add the `timeline-years` part to the report (after kit-ui task 15), and `timeline.spec.ts`
+- [x] 11. Timeline
+  - [x] 11.1 Add the `timeline-years` part to the report (after kit-ui task 15), and `timeline.spec.ts`
     - _Requirements: 5.1, 5.4_
 
 - [ ] 12. Questions to ask the landlord

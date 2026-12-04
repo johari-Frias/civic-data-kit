@@ -54,6 +54,8 @@ export { HistoryTimeline, historyOrder, type HistoryItem, type HistoryTimelinePr
 export { yearColumns, BAR_MAX_HEIGHT, MIN_COLUMN_WIDTH, type YearColumn } from "./logic/year-chart";
 // Records (tasks 14.1 to 14.4)
 export { RecordRow, type RecordRowProps } from "./components/record-row";
+// Print layout (design-system task 18.1, with kit-ui task 14.1)
+export { PrintLayout, type PrintLayoutProps } from "./components/print-layout";
 export { RecordList, type RecordListProps } from "./components/record-list";
 export { RecordFilters, type RecordFiltersProps } from "./components/record-filters";
 export { officialWording, recordTitle, reviewedEntryOf, type OfficialWording } from "./logic/official-wording";

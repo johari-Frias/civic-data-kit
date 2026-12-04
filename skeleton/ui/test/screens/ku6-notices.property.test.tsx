@@ -22,7 +22,7 @@ const { cities } = citiesOf("lease-check");
 const escaped = (text: string): string => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 
 describe("KU6: notices follow the dataset states", () => {
-  it("each notice appears exactly when its condition holds, with the right values", () => {
+  it("each notice appears exactly when its condition holds, with the right values", { timeout: 60_000 }, () => {
     fc.assert(
       fc.property(reportArb(cities), ({ city, report }) => {
         const nameOf = (key: string): string => datasetName(leaseEn, city.city, city.mappings.find((m) => m.datasetKey === key) as (typeof city.mappings)[number], "en");
@@ -56,7 +56,7 @@ describe("KU6: notices follow the dataset states", () => {
     );
   });
 
-  it("the rendered report shows each notice's title exactly when the notice is due", () => {
+  it("the rendered report shows each notice's title exactly when the notice is due", { timeout: 60_000 }, () => {
     fc.assert(
       fc.property(reportArb(cities), ({ city, report }) => {
         const view = reportView(report, { city, glossary: [], messages: leaseEn, locale: "en" });

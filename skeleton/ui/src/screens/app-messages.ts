@@ -42,12 +42,21 @@ const PART_NEEDS: Partial<Record<AppConfig["report"]["parts"][number], ReadonlyA
   "open-records": ["sentenceNoneOpen", "supportingNoneClosed", "openHeading", "noneOpen", "seeAll"],
 };
 
+/** The texts of `parts` each part needs, as group and key: plain texts, not plural messages. */
+const PART_TEXTS: Partial<Record<AppConfig["report"]["parts"][number], ReadonlyArray<readonly [string, string]>>> = {
+  serious: [["serious", "heading"], ["serious", "none"]],
+  "timeline-history": [["history", "heading"]],
+};
+
 /**
  * Throws when the wording lacks a text that the configured parts show, naming each one, so the build fails
  * (kit-ui "Error handling").
  */
 export function checkAppWording(config: AppConfig, messages: AppMessages): AppMessages {
-  const missing = config.report.parts.flatMap((part) => (PART_NEEDS[part] ?? []).filter((key) => messages.report[key] === undefined).map((key) => `report.${key} (for the "${part}" part)`));
+  const missing = config.report.parts.flatMap((part) => [
+    ...(PART_NEEDS[part] ?? []).filter((key) => messages.report[key] === undefined).map((key) => `report.${key} (for the "${part}" part)`),
+    ...(PART_TEXTS[part] ?? []).filter(([group, key]) => typeof messages.parts?.[group]?.[key] !== "string").map(([group, key]) => `parts.${group}.${key} (for the "${part}" part)`),
+  ]);
   if (missing.length > 0) throw new Error(`The app wording lacks:\n${missing.map((m) => `  ${m}`).join("\n")}`);
   return messages;
 }

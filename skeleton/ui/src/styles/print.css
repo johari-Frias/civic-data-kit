@@ -1,4 +1,4 @@
-/* Print layout — no colour values. Colour-related print rules go in components. */
+/* Print layout (N19) — no colour values: the light theme comes from the print block of tokens.css. */
 @media print {
   .no-print {
     display: none !important;
@@ -8,20 +8,41 @@
     break-before: page;
   }
 
+  /* No dot grid on paper. */
+  .page-ground {
+    background-image: none !important;
+  }
+
   /* Expand all details sections */
   details {
     display: block;
   }
 
-  /* Write out link URLs after the link text */
+  /* Write out link URLs after the link text, at 12 px (N19) */
   a[href]::after {
     content: " (" attr(href) ")";
-    font-size: 0.75em;
+    font-size: 12px;
+    overflow-wrap: anywhere;
   }
 
-  /* Don't print link URLs for in-page and javascript links */
+  /* Don't print link URLs for in-page and javascript links, or where the address is already written out */
   a[href^="#"]::after,
-  a[href^="javascript:"]::after {
+  a[href^="javascript:"]::after,
+  [data-urls-written] a[href]::after {
     content: "";
+  }
+
+  /* An address written out by the print layout */
+  .print-url {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* Keep each record and each source on one page where it fits */
+  [data-record],
+  [data-print-record],
+  [data-print-source],
+  [data-source] {
+    break-inside: avoid;
   }
 }

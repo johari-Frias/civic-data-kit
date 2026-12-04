@@ -77,6 +77,8 @@ export const es: Catalogue = {
   "notice.stale.bodyLoaded": "La ciudad no dice cuándo los actualizó por última vez. Nosotros los cargamos {loadedTime}.",
   "notice.addressSpelling.title": "No leímos los registros en los que la ciudad escribió esta dirección de otra forma.",
   "notice.addressSpelling.body": "Buscamos los registros de la ciudad con la dirección escrita igual que en la búsqueda que encontró este lugar.",
+  "notice.savingUnavailable": "No se pueden guardar lugares en este navegador.",
+  "notice.linkCopied": "Enlace copiado.",
 
   // Search
   "search.loading.building": "Buscando direcciones.",
@@ -184,6 +186,7 @@ export const es: Catalogue = {
   "screen.results.seeReport": "Ver el informe",
   "screen.report.shown": "Se muestra el informe.",
   "screen.report.seeSources": "Ver las fuentes",
+  "screen.report.byYear": "Informes por año",
   "screen.notFound.title": "Este enlace no lleva a un lugar que podamos mostrar.",
   "screen.notFound.body": "Puede estar incompleto o desactualizado. Puede buscar el lugar otra vez.",
   "screen.notFound.action": "Ir al inicio",
@@ -230,4 +233,16 @@ export const es: Catalogue = {
   "screen.method.update.quarterly": "Cada tres meses",
   "screen.method.update.yearly": "Cada año",
   "screen.method.update.irregular": "Sin fecha fija",
+  // Lugares guardados (kit-ui tarea 12, S2 y S5). Borradores para revisión.
+  "screen.save.save": "Guardar",
+  "screen.save.saved": "Guardado",
+  "screen.saved.title": "Lugares guardados",
+  "screen.saved.link": "Lugares guardados",
+  "screen.saved.savedAt": "Guardado el {date}",
+  "screen.saved.remove": "Quitar",
+  "screen.saved.empty": "No hay lugares guardados en este navegador. Abra un informe y elija Guardar.",
+  // Compartir (kit-ui tarea 13, S12). Borrador para revisión.
+  "screen.share.copyLabel": "Copie este enlace",
+  // Imprimir (kit-ui tarea 14, S2). Borrador para revisión.
+  "screen.print": "Imprimir",
 };

@@ -25,7 +25,7 @@ import { checkAppConfig, type AppConfig } from "./config";
 import { useCities, useDriver, type CityBundleJson } from "./data";
 import { datasetName } from "./logic/datasets";
 import { createHomeSearch, type SearchView } from "./logic/search";
-import { AppShell, METHOD_PATH, type ShellCity } from "./shell";
+import { AppShell, METHOD_PATH, SAVED_PATH, type ShellCity } from "./shell";
 
 export interface HomeScreenProps {
   config: AppConfig;
@@ -113,9 +113,15 @@ export function HomeScreen({ config: rawConfig, messages: rawMessages, bundles }
         datasetName={nameOf}
         onRetry={() => search.submit(submitted.current)}
       />
-      <TextLink kind="action" href={METHOD_PATH}>
-        {ui.t("screen.methodLink")}
-      </TextLink>
+      <div className="flex flex-col">
+        <TextLink kind="action" href={METHOD_PATH}>
+          {ui.t("screen.methodLink")}
+        </TextLink>
+        {/* The places saved in this browser (kit-ui requirement 12.3). */}
+        <TextLink kind="action" href={SAVED_PATH}>
+          {ui.t("screen.saved.link")}
+        </TextLink>
+      </div>
     </AppShell>
   );
 }

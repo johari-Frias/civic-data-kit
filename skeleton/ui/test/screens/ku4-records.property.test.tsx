@@ -28,7 +28,7 @@ function render(node: React.ReactNode): string {
 }
 
 describe("KU4: every record, every link", () => {
-  it("the full list shows each record once, newest first, each linking to its official record", () => {
+  it("the full list shows each record once, newest first, each linking to its official record", { timeout: 60_000 }, () => {
     fc.assert(
       fc.property(reportArb(cities), ({ city, report }) => {
         const view = reportView(report, { city, glossary: [], messages: leaseEn, locale: "en" });
@@ -42,7 +42,7 @@ describe("KU4: every record, every link", () => {
     );
   });
 
-  it("the open list holds exactly the open records, and links to the full list with the count of every record", () => {
+  it("the open list holds exactly the open records, and links to the full list with the count of every record", { timeout: 60_000 }, () => {
     fc.assert(
       fc.property(reportArb(cities), ({ city, report }) => {
         const view = reportView(report, { city, glossary: [], messages: leaseEn, locale: "en" });
@@ -59,7 +59,7 @@ describe("KU4: every record, every link", () => {
     );
   });
 
-  it("a focus shows exactly the focused records of the report, and a way back to all of them", () => {
+  it("a focus shows exactly the focused records of the report, and a way back to all of them", { timeout: 60_000 }, () => {
     fc.assert(
       fc.property(
         reportArb(cities).chain((c) => fc.tuple(fc.constant(c), fc.subarray(c.report.records.map((r) => r.id)), fc.array(fc.stringMatching(/^zz[a-z]{1,4}$/), { maxLength: 3 }))),

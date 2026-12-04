@@ -113,28 +113,28 @@ Screens and states marked S in design.md are built in the approved look and list
   - [ ] 11.2 Property test KU12: only reviewed entries, source text unchanged
     - _Requirements: 10.1, 10.2_
 
-- [ ] 12. Saved places
-  - [ ] 12.1 Write `logic/saved-store.ts`: `readSaved`, `toggleSaved`, the schema
+- [x] 12. Saved places
+  - [x] 12.1 Write `logic/saved-store.ts`: `readSaved`, `toggleSaved`, the schema
     - _Requirements: 12.2, 12.5, 12.6, 29.3_
-  - [ ] 12.2 Property test KU8: saved places
+  - [x] 12.2 Property test KU8: saved places
     - _Requirements: 12.1 to 12.5_
-  - [ ] 12.3 Write the save action of S2 in the `address` part, and `src/screens/saved.tsx` (S5)
+  - [x] 12.3 Write the save action of S2 in the `address` part, and `src/screens/saved.tsx` (S5)
     - _Requirements: 12.1, 12.3, 12.4, 12.5_
 
-- [ ] 13. Sharing
-  - [ ] 13.1 Write `logic/share.ts` and the share button's behaviour: share sheet, copied link, the copy field
+- [x] 13. Sharing
+  - [x] 13.1 Write `logic/share.ts` and the share button's behaviour: share sheet, copied link, the copy field
     - _Requirements: 26.1, 26.2, 26.3, 26.6_
-  - [ ] 13.2 Write the preview image and the description metadata for every page, read from the Next.js 15 documentation for static exports
+  - [x] 13.2 Write the preview image and the description metadata for every page, read from the Next.js 15 documentation for static exports
     - _Requirements: 26.4_
 
-- [ ] 14. Print
-  - [ ] 14.1 Write `logic/print-view.ts`, the print action of S2 and the report's `PrintLayout`
+- [x] 14. Print
+  - [x] 14.1 Write `logic/print-view.ts`, the print action of S2 and the report's `PrintLayout`
     - _Requirements: 27.1, 27.2, 27.3, 27.4_
-  - [ ] 14.2 Property test KU11: print view
+  - [x] 14.2 Property test KU11: print view
     - _Requirements: 27.2, 27.3, 27.4_
 
-- [ ] 15. Timeline parts
-  - [ ] 15.1 Write the parts `timeline-years` (`YearChart` from `summary.byYear`) and `timeline-history` (`HistoryTimeline`)
+- [x] 15. Timeline parts
+  - [x] 15.1 Write the parts `timeline-years` (`YearChart` from `summary.byYear`) and `timeline-history` (`HistoryTimeline`)
     - _Requirements: 7.8, 23.5_
 
 - [ ] 16. Glossary popover in record rows

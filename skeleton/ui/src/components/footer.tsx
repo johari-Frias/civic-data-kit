@@ -68,7 +68,8 @@ export function Footer({ link, cityTerms, languageSwitch }: FooterProps): ReactN
           </AriaLink>
         </p>
       )}
-      <div className="mt-2.5 flex flex-wrap items-end justify-between gap-4">
+      {/* Controls never print (N19). */}
+      <div className="mt-2.5 flex flex-wrap items-end justify-between gap-4 print:hidden">
         <ThemeSwitch />
         {languageSwitch !== undefined && <LanguageSwitch {...languageSwitch} />}
       </div>

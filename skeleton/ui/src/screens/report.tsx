@@ -28,7 +28,15 @@ import { AddressPart, showsAddressCard } from "./report/address";
 import { LatestInspectionPart } from "./report/latest-inspection";
 import { OpenRecordsPart } from "./report/open-records";
 import { RecordsPart } from "./report/records";
+import { SeriousPart } from "./report/serious";
+import { TimelineHistoryPart, TimelineYearsPart } from "./report/timeline";
 import { SourcesPart } from "./report/sources";
+import { ShareStatusView, useShare, type ShareStatus } from "./report/share";
+import { shareUrl } from "./logic/share";
+import { PrintLayout } from "../components/print-layout";
+import { printView } from "./logic/print-view";
+import { PrintAction } from "./report/actions";
+import { usePrintMedia } from "./report/print";
 import { NotFoundState, ReportEmpty } from "./report/states";
 import { SummaryPart } from "./report/summary";
 import { AppShell, type ShellCity } from "./shell";
@@ -51,10 +59,10 @@ export const PART_SWITCHES: Partial<Record<ReportPart, readonly FeatureSwitch[]>
 };
 
 /** The parts this version of the screen draws. The others join with the tasks that build them (kit-ui tasks 15, 19 and the app specs). */
-export const BUILT_PARTS: readonly ReportPart[] = ["address", "latest-inspection", "summary", "open-records", "records", "sources"];
+export const BUILT_PARTS: readonly ReportPart[] = ["address", "latest-inspection", "summary", "serious", "timeline-years", "timeline-history", "open-records", "records", "sources"];
 
 /** The parts that show records, which the empty and incomplete states replace when there are none (requirement 14). */
-const RECORD_PARTS: readonly ReportPart[] = ["latest-inspection", "summary", "open-records", "records"];
+const RECORD_PARTS: readonly ReportPart[] = ["latest-inspection", "summary", "serious", "timeline-years", "timeline-history", "open-records", "records"];
 
 /** The parts of the configuration that are rendered: those whose switches are on. A listed part that is not built fails the build. */
 export function renderedParts(config: AppConfig): ReportPart[] {
@@ -151,10 +159,14 @@ export interface ReportFrameProps {
   /** The address's hash, which may show the full list or focus some records. */
   hash: string;
   onRetry: () => void;
+  /** The share button and what it left on screen (requirement 26). Given once the report is shown. */
+  share?: { onShare: () => void; status: ShareStatus };
+  /** True while the page is printed: the report's print layout adds its printed parts (requirement 27). */
+  printing?: boolean;
 }
 
 /** The screen for one phase: the shell, the notices, the phase's content and the live region. */
-export function ReportFrame({ config, messages, cities, phase, hash, onRetry }: ReportFrameProps): ReactNode {
+export function ReportFrame({ config, messages, cities, phase, hash, onRetry, share, printing = false }: ReportFrameProps): ReactNode {
   const ui = useUi();
   const parts = renderedParts(config);
   const view = phase.kind === "ready" ? phase.view : undefined;
@@ -167,11 +179,36 @@ export function ReportFrame({ config, messages, cities, phase, hash, onRetry }: 
   if (phase.kind === "loading") body = <LoadingState />;
   else if (phase.kind === "not-found") body = <NotFoundState homeHref={homeHref} />;
   else if (phase.kind === "error") body = <ErrorState onRetry={onRetry} />;
-  else body = <ReportBody view={phase.view} parts={parts} messages={messages} recordsShown={recordsShownFor(parts, hash)} focusIds={focus.ids} hash={hash} onRetry={onRetry} />;
+  else {
+    // The report on screen, wrapped in its print layout: every record and source printed whatever the filters or the
+    // focus, the city's terms, and no control (requirement 27, property KU11).
+    const print = printView(phase.view, { appName: messages.appName, ...(city === undefined ? {} : { city }) });
+    body = (
+      <PrintLayout
+        appName={print.appName}
+        {...(print.place === undefined ? {} : { place: print.place })}
+        {...(print.freshness === undefined ? {} : { freshness: print.freshness })}
+        {...(print.cityTerms === undefined ? {} : { cityTerms: print.cityTerms })}
+        records={print.records}
+        recordsHeading={messages.report.allHeading}
+        sources={print.sources}
+        printing={printing}
+      >
+        <ReportBody view={phase.view} parts={parts} messages={messages} app={config.app} target={phase.target} recordsShown={recordsShownFor(parts, hash)} focusIds={focus.ids} hash={hash} onRetry={onRetry} />
+      </PrintLayout>
+    );
+  }
 
+  const shareShown = share !== undefined && share.status.kind !== "none";
   const notices =
-    view !== undefined && view.notices.length > 0 ? (
+    view !== undefined && (view.notices.length > 0 || shareShown) ? (
       <>
+        {/* What the share button left: "Link copied." or the field with the address (S12, requirement 26). Never printed. */}
+        {shareShown && (
+          <div className="contents print:hidden">
+            <ShareStatusView status={share.status} />
+          </div>
+        )}
         {view.notices.map((notice) => (
           <Notice key={notice.kind} {...notice} />
         ))}
@@ -189,6 +226,8 @@ export function ReportFrame({ config, messages, cities, phase, hash, onRetry }: 
       {...(city === undefined ? {} : { city })}
       showCityTerms
       {...(notices === undefined ? {} : { notices })}
+      {...(share === undefined || view === undefined ? {} : { onShare: share.onShare })}
+      printFooter={view === undefined}
     >
       {body}
       {/* A polite live region that says the report is shown once it replaces the loading state (requirement 7.9). */}
@@ -273,13 +312,24 @@ export function ReportScreen({ config: rawConfig, messages: rawMessages, bundles
     if (target !== undefined) void read(target);
   }, [read, target]);
 
-  return <ReportFrame config={config} messages={messages} cities={cities} phase={phase} hash={hash} onRetry={retry} />;
+  // The share button, once the report is shown: its title and the report address on this origin (requirement 26).
+  const shareData = useMemo(
+    () => (phase.kind === "ready" && typeof window !== "undefined" ? { title: reportTitle(phase.view, messages), url: shareUrl(window.location.origin, phase.target) } : undefined),
+    [phase, messages],
+  );
+  const { status: shareStatus, share } = useShare(shareData);
+  const printing = usePrintMedia();
+
+  return <ReportFrame config={config} messages={messages} cities={cities} phase={phase} hash={hash} onRetry={retry} printing={printing} {...(share === undefined ? {} : { share: { onShare: share, status: shareStatus } })} />;
 }
 
 interface ReportBodyProps {
   view: ReportView;
   parts: readonly ReportPart[];
   messages: AppMessages;
+  /** The app and the report's address, for the actions under the address card (S2). */
+  app: AppConfig["app"];
+  target: ReportTarget;
   recordsShown: boolean;
   focusIds: string[] | undefined;
   hash: string;
@@ -287,7 +337,7 @@ interface ReportBodyProps {
 }
 
 /** The app's parts in its order. With no records, the empty or incomplete state takes the place of the record parts. */
-function ReportBody({ view, parts, messages, recordsShown, focusIds, hash, onRetry }: ReportBodyProps): ReactNode {
+function ReportBody({ view, parts, messages, app, target, recordsShown, focusIds, hash, onRetry }: ReportBodyProps): ReactNode {
   const empty = view.rows.length === 0;
   const emptyAt = parts.findIndex((p) => RECORD_PARTS.includes(p));
   const out: ReactNode[] = [];
@@ -302,7 +352,7 @@ function ReportBody({ view, parts, messages, recordsShown, focusIds, hash, onRet
     }
     switch (part) {
       case "address":
-        out.push(<AddressPart key={part} view={view} />);
+        out.push(<AddressPart key={part} view={view} actions={{ app, target, extra: <PrintAction /> }} />);
         if (empty && emptyAt < 0) pushEmpty();
         break;
       case "latest-inspection":
@@ -311,15 +361,39 @@ function ReportBody({ view, parts, messages, recordsShown, focusIds, hash, onRet
       case "summary":
         out.push(<SummaryPart key={part} view={view} messages={messages} mode={sentenceMode(parts)} {...(parts.includes("sources") ? { sourcesHref: `#${SOURCES_ID}` } : {})} />);
         break;
+      case "serious":
+        out.push(<SeriousPart key={part} view={view} messages={messages} />);
+        break;
+      case "timeline-years":
+        out.push(<TimelineYearsPart key={part} view={view} />);
+        break;
+      case "timeline-history":
+        out.push(<TimelineHistoryPart key={part} view={view} messages={messages} />);
+        break;
+      // The lists of records and the sources do not print: the print layout prints every record and every source in
+      // full instead, whatever the filters or the focus (requirement 27.2).
       case "open-records":
-        out.push(<OpenRecordsPart key={part} view={view} messages={messages} {...(parts.includes("records") ? { allHref: `#${ALL_RECORDS_ID}` } : {})} />);
+        out.push(
+          <div key={part} className="contents print:hidden">
+            <OpenRecordsPart view={view} messages={messages} {...(parts.includes("records") ? { allHref: `#${ALL_RECORDS_ID}` } : {})} />
+          </div>,
+        );
         break;
       case "records":
         // The key resets the filters when the focus changes.
-        if (recordsShown) out.push(<RecordsPart key={`${part}:${hash}`} view={view} messages={messages} {...(focusIds === undefined ? {} : { focusIds })} />);
+        if (recordsShown)
+          out.push(
+            <div key={`${part}:${hash}`} className="contents print:hidden">
+              <RecordsPart view={view} messages={messages} {...(focusIds === undefined ? {} : { focusIds })} />
+            </div>,
+          );
         break;
       case "sources":
-        out.push(<SourcesPart key={part} view={view} />);
+        out.push(
+          <div key={part} className="contents print:hidden">
+            <SourcesPart view={view} />
+          </div>,
+        );
         break;
       default:
         // `renderedParts` lets only built parts through.

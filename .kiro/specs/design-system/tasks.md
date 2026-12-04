@@ -194,9 +194,10 @@ Property-test tasks and accessibility-check tasks are required. Every property t
     - Record in the Kiro log which browsers create a map context headless, and fix the per-browser assertions of design.md "Playwright suite".
     - _Requirements: 17.3, 17.4, 17.5, 17.7, 25.1_
 
-- [ ] 18. Print layout
-  - [ ] 18.1 Write `PrintLayout` and `src/styles/print.css`, with a story and a Playwright print test
+- [x] 18. Print layout
+  - [x] 18.1 Write `PrintLayout` and `src/styles/print.css`, with a story and a Playwright print test
     - _Requirements: 22.1 to 22.4_
+    - Done with kit-ui task 14.1: stories `Report/PrintLayout` (on screen, printing, a business, 320 px). The Playwright print tests run on the apps' reports in print media in the end-to-end harness (`skeleton/ui/e2e/<app>/print.spec.ts`), because the Storybook Playwright suite of task 5.3 does not exist yet.
 
 - [ ] 19. Accessibility checks
   - [ ] 19.1 Make every story pass the four story projects: axe with no violation, DS2, the Spanish-text check
