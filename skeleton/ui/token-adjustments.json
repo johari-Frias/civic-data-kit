@@ -1,0 +1,44 @@
+{
+  "adjustments": [
+    {
+      "token": "input-border",
+      "theme": "dark",
+      "original": "#2F6B55",
+      "adjusted": "#34775E",
+      "steps": 33,
+      "against": [
+        "card",
+        "input-bg"
+      ],
+      "originalRatios": {
+        "card": 2.56,
+        "input-bg": 2.95
+      },
+      "adjustedRatios": {
+        "card": 3.01,
+        "input-bg": 3.47
+      },
+      "reason": "C29: the smallest HSL lightness step (0.1 percentage point) that reaches 3:1 against card and input-bg"
+    },
+    {
+      "token": "input-border",
+      "theme": "light",
+      "original": "#7FB399",
+      "adjusted": "#61A181",
+      "steps": 93,
+      "against": [
+        "card",
+        "input-bg"
+      ],
+      "originalRatios": {
+        "card": 2.38,
+        "input-bg": 2.38
+      },
+      "adjustedRatios": {
+        "card": 3.03,
+        "input-bg": 3.03
+      },
+      "reason": "C29: the smallest HSL lightness step (0.1 percentage point) that reaches 3:1 against card and input-bg"
+    }
+  ]
+}

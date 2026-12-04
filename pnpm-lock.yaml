@@ -105,9 +105,6 @@ importers:
       fast-check:
         specifier: ^4.11.0
         version: 4.11.0
-      playwright:
-        specifier: 1.65.2
-        version: 1.65.2
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -120,15 +117,9 @@ importers:
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
-      typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
-      vitest:
-        specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.6)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
+      vite:
+        specifier: 8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
 packages:
 

@@ -1,0 +1,41 @@
+/* Base styles — no colour values, only structural rules. */
+
+/* Dot-grid background */
+.page-ground {
+  background-color: var(--ground);
+  background-image: radial-gradient(var(--ground-dot) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Focus ring — 2 px solid 2 px outside the control, using the focus token */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Text wrapping */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+/* MapLibre GL — ensure the canvas fills its container */
+.maplibregl-map {
+  width: 100%;
+  height: 100%;
+}

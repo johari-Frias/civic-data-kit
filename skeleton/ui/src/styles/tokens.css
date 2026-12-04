@@ -1,0 +1,166 @@
+/* Colour tokens. Values from docs/design.md section 3.2 and changes C28 and C29. No other file holds a colour value.
+   The device-setting block repeats the dark block and the print block repeats the light block (design.md "tokens.css").
+   Test DS3 keeps the copies equal and every value equal to docs/design.md section 3.1. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #F1F7F3;
+  --ground-dot: #D3E3D9;
+  --card: #FFFFFF;
+  --inset: #F1F7F3;
+  --input-bg: #FFFFFF;
+  --input-border: #61A181; /* C29: adjusted for 3:1, see token-adjustments.json */
+  --line: #DDE7E0;
+  --text: #0F2118;
+  --text-muted: #3F5548;
+  --action: #0B6B48;
+  --on-action: #FFFFFF;
+  --link: #0B6B48;
+  --link-hover: #074A32;
+  --accent: #6EE7B7;
+  --on-accent: #06281C;
+  --open: #FFD45C;
+  --on-open: #3D2A00;
+  --closed: #DDE7E0;
+  --on-closed: #2F4638;
+  --marker: #F2A900;
+  --marker-ring: #9A6200;
+  --ai-panel: #FFF4D6;
+  --on-ai-panel: #2B2100;
+  --ai-icon: #6B3A00;
+  --ai-chip: #FFFFFF;
+  --on-ai-chip: #0F2118;
+  --outline: #0B6B48;
+  --outline-inner: #9CC7B0;
+  --outline-fill: #FFFFFF; /* design.md 3.1: on the page */
+  --outline-fill-card: #F1F7F3; /* design.md 3.1: on a card (C28) */
+  --outline-ground: #7FB399; /* reference HTML, home ground line (C28) */
+  --outline-far: #B5CFC0;
+  --chart-bar: #0B6B48;
+  --focus: #0B6B48; /* the value of --link (C28) */
+  --search-shadow: 0 1px 2px rgba(15, 33, 24, 0.06), 0 8px 24px rgba(15, 33, 24, 0.06); /* design.md 3.4, light theme only (C28) */
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0B1611;
+  --ground-dot: #1B3024;
+  --card: #13251C;
+  --inset: #0B1611;
+  --input-bg: #0B1611;
+  --input-border: #34775E; /* C29: adjusted for 3:1, see token-adjustments.json */
+  --line: #1E3A2C;
+  --text: #EEF6F0;
+  --text-muted: #A8C0B2;
+  --action: #6EE7B7;
+  --on-action: #06281C;
+  --link: #6EE7B7;
+  --link-hover: #A7F3D0;
+  --accent: #6EE7B7;
+  --on-accent: #06281C;
+  --open: #FFD45C;
+  --on-open: #3D2A00;
+  --closed: #1E3A2C;
+  --on-closed: #CFE3D6;
+  --marker: #FFD45C;
+  --marker-ring: #FFD45C;
+  --ai-panel: #2A2410;
+  --on-ai-panel: #FFF4D6;
+  --ai-icon: #FFD45C;
+  --ai-chip: #0B1611;
+  --on-ai-chip: #FFF4D6;
+  --outline: #6EE7B7;
+  --outline-inner: #2F6B55;
+  --outline-fill: #0F1F17; /* design.md 3.1: on the page */
+  --outline-fill-card: #0F1F17; /* design.md 3.1: on a card (C28) */
+  --outline-ground: #2F6B55; /* reference HTML, home ground line (C28) */
+  --outline-far: #1E3A2C;
+  --chart-bar: #6EE7B7;
+  --focus: #6EE7B7; /* the value of --link (C28) */
+  --search-shadow: none; /* design.md 3.4, light theme only (C28) */
+}
+
+/* No choice saved: follow the device setting. The block equals the dark block. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #0B1611;
+    --ground-dot: #1B3024;
+    --card: #13251C;
+    --inset: #0B1611;
+    --input-bg: #0B1611;
+    --input-border: #34775E;
+    --line: #1E3A2C;
+    --text: #EEF6F0;
+    --text-muted: #A8C0B2;
+    --action: #6EE7B7;
+    --on-action: #06281C;
+    --link: #6EE7B7;
+    --link-hover: #A7F3D0;
+    --accent: #6EE7B7;
+    --on-accent: #06281C;
+    --open: #FFD45C;
+    --on-open: #3D2A00;
+    --closed: #1E3A2C;
+    --on-closed: #CFE3D6;
+    --marker: #FFD45C;
+    --marker-ring: #FFD45C;
+    --ai-panel: #2A2410;
+    --on-ai-panel: #FFF4D6;
+    --ai-icon: #FFD45C;
+    --ai-chip: #0B1611;
+    --on-ai-chip: #FFF4D6;
+    --outline: #6EE7B7;
+    --outline-inner: #2F6B55;
+    --outline-fill: #0F1F17;
+    --outline-fill-card: #0F1F17;
+    --outline-ground: #2F6B55;
+    --outline-far: #1E3A2C;
+    --chart-bar: #6EE7B7;
+    --focus: #6EE7B7;
+    --search-shadow: none;
+  }
+}
+
+/* Paper is always light. The block equals the light block. */
+@media print {
+  :root,
+  [data-theme] {
+    color-scheme: light;
+    --ground: #F1F7F3;
+    --ground-dot: #D3E3D9;
+    --card: #FFFFFF;
+    --inset: #F1F7F3;
+    --input-bg: #FFFFFF;
+    --input-border: #61A181;
+    --line: #DDE7E0;
+    --text: #0F2118;
+    --text-muted: #3F5548;
+    --action: #0B6B48;
+    --on-action: #FFFFFF;
+    --link: #0B6B48;
+    --link-hover: #074A32;
+    --accent: #6EE7B7;
+    --on-accent: #06281C;
+    --open: #FFD45C;
+    --on-open: #3D2A00;
+    --closed: #DDE7E0;
+    --on-closed: #2F4638;
+    --marker: #F2A900;
+    --marker-ring: #9A6200;
+    --ai-panel: #FFF4D6;
+    --on-ai-panel: #2B2100;
+    --ai-icon: #6B3A00;
+    --ai-chip: #FFFFFF;
+    --on-ai-chip: #0F2118;
+    --outline: #0B6B48;
+    --outline-inner: #9CC7B0;
+    --outline-fill: #FFFFFF;
+    --outline-fill-card: #F1F7F3;
+    --outline-ground: #7FB399;
+    --outline-far: #B5CFC0;
+    --chart-bar: #0B6B48;
+    --focus: #0B6B48;
+    --search-shadow: 0 1px 2px rgba(15, 33, 24, 0.06), 0 8px 24px rgba(15, 33, 24, 0.06);
+  }
+}

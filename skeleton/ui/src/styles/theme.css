@@ -1,0 +1,134 @@
+/* Maps the tokens of tokens.css into Tailwind's theme namespaces (design.md "Tailwind mapping" and
+   "Type, shape and spacing"). Colour values are never written here. */
+
+@theme {
+  --color-*: initial; /* removes Tailwind's default palette */
+  --shadow-*: initial; /* removes Tailwind's default shadows */
+}
+
+@theme inline {
+  /* "inline", because each value refers to a variable that changes with the theme */
+  --color-ground: var(--ground);
+  --color-ground-dot: var(--ground-dot);
+  --color-card: var(--card);
+  --color-inset: var(--inset);
+  --color-input-bg: var(--input-bg);
+  --color-input-border: var(--input-border);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-open: var(--open);
+  --color-on-open: var(--on-open);
+  --color-closed: var(--closed);
+  --color-on-closed: var(--on-closed);
+  --color-marker: var(--marker);
+  --color-marker-ring: var(--marker-ring);
+  --color-ai-panel: var(--ai-panel);
+  --color-on-ai-panel: var(--on-ai-panel);
+  --color-ai-icon: var(--ai-icon);
+  --color-ai-chip: var(--ai-chip);
+  --color-on-ai-chip: var(--on-ai-chip);
+  --color-outline: var(--outline);
+  --color-outline-inner: var(--outline-inner);
+  --color-outline-fill: var(--outline-fill);
+  --color-outline-fill-card: var(--outline-fill-card);
+  --color-outline-ground: var(--outline-ground);
+  --color-outline-far: var(--outline-far);
+  --color-chart-bar: var(--chart-bar);
+  --color-focus: var(--focus);
+  --shadow-search: var(--search-shadow);
+}
+
+@theme {
+  --font-heading: "Nunito", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type styles: docs/design.md section 4, sizes in rem on a 16 px root, with the values of change C34 */
+  --text-headline: 2rem;
+  --text-headline--line-height: 1.1;
+  --text-headline--letter-spacing: -0.01em;
+  --text-headline--font-weight: 800;
+  --text-address: 1.625rem;
+  --text-address--line-height: 1.1;
+  --text-address--font-weight: 800;
+  --text-sentence: 1.625rem;
+  --text-sentence--line-height: 1.15;
+  --text-sentence--font-weight: 800;
+  --text-section: 1.25rem;
+  --text-section--line-height: 1.3;
+  --text-section--font-weight: 800;
+  --text-card-lg: 1.125rem;
+  --text-card-lg--line-height: 1.3;
+  --text-card-lg--font-weight: 800;
+  --text-card: 1rem;
+  --text-card--line-height: 1.35;
+  --text-card--font-weight: 800;
+  --text-record: 1.0625rem;
+  --text-record--line-height: 1.3;
+  --text-record--font-weight: 800;
+  --text-app-name: 1.25rem;
+  --text-app-name--font-weight: 800;
+  --text-screen-title: 1.0625rem;
+  --text-screen-title--font-weight: 800;
+  --text-intro: 1rem;
+  --text-intro--line-height: 1.5;
+  --text-intro--font-weight: 400;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-body-tight: 0.9375rem;
+  --text-body-tight--line-height: 1.45;
+  --text-body-tight--font-weight: 400;
+  --text-meta: 0.9375rem;
+  --text-meta--line-height: 1.4;
+  --text-meta--font-weight: 400;
+  --text-button: 1.0625rem;
+  --text-button--font-weight: 700;
+  --text-link: 0.875rem;
+  --text-link--font-weight: 700;
+  --text-link-lg: 0.9375rem;
+  --text-link-lg--font-weight: 700;
+  --text-chip: 0.8125rem;
+  --text-chip--font-weight: 700;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.5;
+  --text-small--font-weight: 400;
+  --text-official: 0.8125rem;
+  --text-official--line-height: 1.45;
+  --text-official--font-weight: 400;
+  --text-fresh: 0.8125rem;
+  --text-fresh--line-height: 1.4;
+  --text-fresh--font-weight: 500;
+  --text-pill-sm: 0.75rem;
+  --text-pill-sm--line-height: 1.5;
+  --text-pill-sm--font-weight: 700;
+  --text-mono: 0.75rem;
+  --text-mono--line-height: 1.4;
+  --text-mono--font-weight: 400;
+
+  /* Radii: docs/design.md section 5 */
+  --radius-card: 1.5rem;
+  --radius-input: 1rem;
+  --radius-logo: 0.875rem;
+  --radius-bar: 0.5rem;
+  --radius-pill: 9999px;
+
+  /* Sizes and spacing that Tailwind's 4 px scale does not give */
+  --spacing-button: 3.5rem;
+  --spacing-input: 3.25rem;
+  --spacing-row: 3rem;
+  --spacing-chip: 2.75rem;
+  --spacing-pill-lg: 2.25rem;
+  --spacing-bubble: 1.75rem;
+  --spacing-logo: 2.5rem;
+  --spacing-outline: 6.5rem;
+  --spacing-screen: 1.25rem;
+  --spacing-column: 24.375rem; /* 390 px: the page column */
+}

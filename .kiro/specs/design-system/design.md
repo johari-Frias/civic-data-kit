@@ -94,11 +94,11 @@ Every version was read from the npm registry on 2026-11-26 (V1 to V30). Each was
 | `tailwindcss`, `@tailwindcss/vite` | 4.3.5 | Styling. The Vite plugin for Storybook; apps use `@tailwindcss/postcss` (kit-ui) | V3 to V7 |
 | `maplibre-gl` | 6.19.0 | The map, loaded on demand | V24 |
 | `@fontsource/nunito`, `@fontsource/dm-sans`, `@fontsource/jetbrains-mono` | 5.3.0 | Self-hosted typefaces | V25, V26 |
-| `storybook`, `@storybook/react-vite`, `@storybook/addon-a11y`, `@storybook/addon-vitest` | 10.6.9 | Catalogue, axe in stories, stories as Vitest tests | V8 to V14 |
+| `storybook`, `@storybook/react-vite`, `@storybook/addon-a11y`, `@storybook/addon-vitest` | 11.0.2 | Catalogue, axe in stories, stories as Vitest tests | V8 to V14, decision 009 |
 | `vite` | the workspace's 8.3.8 | Storybook's builder | V15, V16 |
 | `@vitejs/plugin-react` | 6.3.0 | Only if the installed `@storybook/react-vite` preset needs it. Task 5.1 reads the preset and records the answer | V16 |
-| `vitest`, `@vitest/browser`, `@vitest/browser-playwright` | the workspace's Vitest version, 5.1.1 in the lockfile | Story projects in Chromium. `@vitest/browser-playwright` requires exactly the installed Vitest version | V15 |
-| `@playwright/test` | 1.65.1 | `pnpm test:ui` | V17, V18 |
+| `vitest`, `@vitest/browser`, `@vitest/browser-playwright` | 5.1.2 (workspace upgrade from 5.1.1) | Story projects in Chromium. `@vitest/browser-playwright` requires exactly the installed Vitest version | V15 |
+| `@playwright/test` | 1.65.2 | `pnpm test:ui` | V17, V18 |
 | `@axe-core/playwright` | 4.14.1 | axe in Playwright | V19, V20 |
 | `fast-check`, `zod` | the workspace's | Properties; prop validation where props come from data | |
 

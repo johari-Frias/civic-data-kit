@@ -1,0 +1,27 @@
+/* Print layout — no colour values. Colour-related print rules go in components. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break-before {
+    break-before: page;
+  }
+
+  /* Expand all details sections */
+  details {
+    display: block;
+  }
+
+  /* Write out link URLs after the link text */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+  }
+
+  /* Don't print link URLs for in-page and javascript links */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+}
