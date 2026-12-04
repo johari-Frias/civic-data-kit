@@ -111,7 +111,11 @@ export function HomeScreen({ config: rawConfig, messages: rawMessages, bundles }
         heading={messages.home.resultsHeading}
         placeKind={config.search.placeKind}
         datasetName={nameOf}
-        onRetry={() => search.submit(submitted.current)}
+        onRetry={() => {
+          // "Try again" leaves the page with the error card: focus moves to the main content so it is not lost (WCAG 2.4.3).
+          document.getElementById("main")?.focus();
+          search.submit(submitted.current);
+        }}
       />
       <div className="flex flex-col">
         <TextLink kind="action" href={METHOD_PATH}>
@@ -151,7 +155,22 @@ function resultLines(place: Place): { name: string; detail?: string } {
  * that could not be searched in full and never says that nothing was found (requirements 6.6, 6.7, 6.8). The heading
  * takes focus when the results arrive, so a screen reader hears them.
  */
-export function HomeResults({ view, cityKey, heading, placeKind, datasetName: nameOf, onRetry }: HomeResultsProps): ReactNode {
+export function HomeResults(props: HomeResultsProps): ReactNode {
+  const ui = useUi();
+  const loading = ui.t(props.placeKind === "business" ? "search.loading.business" : "search.loading.building");
+  // A live region that is always on the page, so a screen reader hears the loading message when a search starts
+  // (WCAG 4.1.3, kit-ui requirement 21.1). A region added with its text already inside is often not read.
+  return (
+    <>
+      <p role="status" className="sr-only">
+        {props.view.status === "loading" ? loading : ""}
+      </p>
+      <HomeResultsBody {...props} />
+    </>
+  );
+}
+
+function HomeResultsBody({ view, cityKey, heading, placeKind, datasetName: nameOf, onRetry }: HomeResultsProps): ReactNode {
   const ui = useUi();
   const headingId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -162,11 +181,7 @@ export function HomeResults({ view, cityKey, heading, placeKind, datasetName: na
     case "idle":
       return null;
     case "loading":
-      return (
-        <p role="status" className="pl-1 font-body text-body text-text-muted">
-          {ui.t(placeKind === "business" ? "search.loading.business" : "search.loading.building")}
-        </p>
-      );
+      return <p className="pl-1 font-body text-body text-text-muted">{ui.t(placeKind === "business" ? "search.loading.business" : "search.loading.building")}</p>;
     case "unavailable":
       return <ErrorState onRetry={onRetry} />;
     case "ready":
@@ -203,6 +218,8 @@ export function HomeResults({ view, cityKey, heading, placeKind, datasetName: na
                   {lines.detail !== undefined && <p className="font-body text-meta text-text-muted [overflow-wrap:anywhere]">{lines.detail}</p>}
                   <TextLink kind="action" href={href}>
                     {ui.t("screen.results.seeReport")}
+                    {/* The place's name, so each link can be told apart in a screen reader's list of links (WCAG 2.4.4). */}
+                    <span className="sr-only"> {lines.name}</span>
                   </TextLink>
                 </li>
               );

@@ -48,7 +48,7 @@ test("Method and sources marks its own footer link as the current page, and its 
 test("every page has the app's description and preview image for link previews", async ({ page, app, request }) => {
   const { config, messages } = app === "lease-check" ? { config: leaseConfig, messages: leaseEn } : { config: inspectionConfig, messages: inspectionEn };
   const meta = (attribute: "name" | "property", key: string) => page.locator(`head meta[${attribute}="${key}"]`);
-  for (const path of ["/", "/method/", "/report/", "/saved/"]) {
+  for (const path of ["/", "/method/", "/report/", "/saved/", "/glossary/"]) {
     await page.goto(path);
     await expect(meta("name", "description"), path).toHaveAttribute("content", messages.description);
     await expect(meta("property", "og:title"), path).toHaveAttribute("content", messages.appName);

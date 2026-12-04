@@ -58,7 +58,7 @@ test("save a building from its report, see it on the Saved screen, open it and r
   await expect(row).toContainText("Chicago");
   await expect(row.locator("time")).toHaveAttribute("datetime", value.places[0]?.savedAt as string);
   await expect(row.locator("a")).toHaveAttribute("href", reportPath(PLACE));
-  await expect(row.locator("a")).toHaveText(en["screen.results.seeReport"]);
+  await expect(row.locator("a")).toHaveAccessibleName(`${en["screen.results.seeReport"]} ${PLACE.address}`);
   await expect(row.locator('button[data-action="remove"]')).toContainText(en["screen.saved.remove"]);
   for (const theme of ["light", "dark"] as Theme[]) {
     await page.emulateMedia({ colorScheme: theme });

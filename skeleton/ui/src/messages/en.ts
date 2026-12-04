@@ -75,7 +75,7 @@ export const en = {
   "notice.incomplete.title": "Some sources could not be read.",
   "notice.incomplete.body": "Not read: {datasets}. The counts on this page do not include them.",
   "notice.stale.bodyLoaded": "The city does not say when it last updated it. We loaded it {loadedTime}.",
-  "notice.addressSpelling.title": "We did not read records where the city spelled this address another way.",
+  "notice.addressSpelling.title": "This page leaves out records where the city spelled this address another way.",
   "notice.addressSpelling.body": "We searched the city's records for this address, spelled exactly as in the search that found this place.",
   "notice.savingUnavailable": "Saving is not available in this browser.",
   "notice.linkCopied": "Link copied.",
@@ -237,6 +237,9 @@ export const en = {
   "screen.saved.savedAt": "Saved {date}",
   "screen.saved.remove": "Remove",
   "screen.saved.empty": "No places are saved in this browser. Open a report and choose Save.",
+  // Glossary screen (kit-ui task 11, S3)
+  "screen.glossary.title": "What the records mean",
+  "screen.glossary.none": "No plain explanations have been reviewed for {city} yet. Records still show the city's own wording.",
   // Sharing (kit-ui task 13, S12)
   "screen.share.copyLabel": "Copy this link",
   // Print (kit-ui task 14, S2)

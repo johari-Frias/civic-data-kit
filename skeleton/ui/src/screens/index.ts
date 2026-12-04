@@ -19,3 +19,5 @@ export { ReportScreen, renderedParts, reportTitle, type ReportScreenProps } from
 export { focusedRecordsHash, reportView, type ReportView, type SourceView } from "./logic/report-view";
 export { MethodScreen, type MethodScreenProps } from "./method";
 export { methodTitle, methodView, type MethodCity, type MethodDataset, type MethodSeverity, type MethodView } from "./logic/method-view";
+export { GLOSSARY_PATH, GlossaryScreen, type GlossaryScreenProps } from "./glossary";
+export { glossaryTitle, glossaryView, type GlossaryCity, type GlossaryDataset, type GlossaryRow } from "./logic/glossary-view";

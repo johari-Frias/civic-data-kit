@@ -241,6 +241,9 @@ export const es: Catalogue = {
   "screen.saved.savedAt": "Guardado el {date}",
   "screen.saved.remove": "Quitar",
   "screen.saved.empty": "No hay lugares guardados en este navegador. Abra un informe y elija Guardar.",
+  // Pantalla del glosario (kit-ui tarea 11, S3). Borrador para revisión.
+  "screen.glossary.title": "Qué significan los registros",
+  "screen.glossary.none": "Todavía no se ha revisado ninguna explicación sencilla para {city}. Los registros siguen mostrando el texto propio de la ciudad.",
   // Compartir (kit-ui tarea 13, S12). Borrador para revisión.
   "screen.share.copyLabel": "Copie este enlace",
   // Imprimir (kit-ui tarea 14, S2). Borrador para revisión.

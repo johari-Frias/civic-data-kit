@@ -231,9 +231,10 @@ export function ReportFrame({ config, messages, cities, phase, hash, onRetry, sh
       printFooter={view === undefined}
     >
       {body}
-      {/* A polite live region that says the report is shown once it replaces the loading state (requirement 7.9). */}
+      {/* A polite live region, always on the page, that says what replaced the loading state: the report (requirement
+          7.9), the error state or the link-not-found state (requirement 21.4, WCAG 4.1.3). */}
       <p role="status" className="sr-only">
-        {phase.kind === "ready" ? ui.t("screen.report.shown") : ""}
+        {phase.kind === "ready" ? ui.t("screen.report.shown") : phase.kind === "error" ? ui.t("error.title") : phase.kind === "not-found" ? ui.t("screen.notFound.title") : ""}
       </p>
     </AppShell>
   );
@@ -310,7 +311,10 @@ export function ReportScreen({ config: rawConfig, messages: rawMessages, bundles
 
   const target = phase.kind === "ready" || phase.kind === "error" ? phase.target : undefined;
   const retry = useCallback((): void => {
-    if (target !== undefined) void read(target);
+    if (target === undefined) return;
+    // "Try again" leaves the page with the state that held it: focus moves to the main content so it is not lost (WCAG 2.4.3).
+    document.getElementById("main")?.focus();
+    void read(target);
   }, [read, target]);
 
   // The share button, once the report is shown: its title and the report address on this origin (requirement 26).

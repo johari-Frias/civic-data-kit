@@ -106,12 +106,13 @@ export function AppShell({ variant, config, messages, path, title, titleIsHeadin
           </>
         )}
       </header>
-      {(!online || notices !== undefined) && (
-        <div className="flex flex-col gap-3">
-          {!online && <Notice kind="offline" />}
-          {notices}
-        </div>
-      )}
+      {/* The notices sit in a polite live region that is always on the page, so a notice that appears later (offline,
+          saved copy, out of date, "Link copied.") is announced (design-system requirement 10.5, WCAG 4.1.3). A region
+          added with its text already inside is often not read. While empty it takes no space. */}
+      <div aria-live="polite" className={!online || notices !== undefined ? "flex flex-col gap-3" : "sr-only"}>
+        {!online && <Notice kind="offline" />}
+        {notices}
+      </div>
       {/* tabIndex -1 lets the skip link move focus here in every browser; main is never in the Tab order. */}
       <main id="main" tabIndex={-1} className="flex flex-col gap-[inherit]">
         {children}

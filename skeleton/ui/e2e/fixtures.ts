@@ -61,7 +61,7 @@ export interface PortalControl {
   readonly fixedAt: string | undefined;
   /** Lets every held portal answer go (with `fault: "hold"`). */
   release(): void;
-  /** Sets the browser context offline or back online. */
+  /** Sets the browser context offline or back online. While offline, every portal request fails as disconnected. */
   setOffline(offline: boolean): Promise<void>;
   /** Every request URL the pages made, in order. */
   readonly requests: readonly string[];
@@ -94,6 +94,9 @@ export const test = base.extend<E2eOptions & E2eFixtures>({
 
       const failures: string[] = [];
       const requests: string[] = [];
+      // While the context is offline, a portal request that still reaches this handler fails as the network would,
+      // in every browser and mode, so the driver reads the bundled snapshots (kit-ui requirement 18.3).
+      let offline = false;
       let release: () => void = () => undefined;
       const held = fault === "hold" ? new Promise<void>((done) => (release = done)) : Promise.resolve();
       context.on("request", (request) => requests.push(request.url()));
@@ -112,6 +115,7 @@ export const test = base.extend<E2eOptions & E2eFixtures>({
             failures.push(`a request was refused: ${token}`);
             return route.abort();
           }
+          if (offline) return route.abort("internetdisconnected");
           if (fault === "abort") return route.abort();
           await held;
           if (MODE === "live") return route.fallback();
@@ -137,7 +141,12 @@ export const test = base.extend<E2eOptions & E2eFixtures>({
         },
       );
 
-      await use({ journey: name, fixedAt, release: () => release(), setOffline: (offline) => context.setOffline(offline), requests });
+      await use({ journey: name, fixedAt, release: () => release(), setOffline: async (value) => {
+          offline = value;
+          await context.setOffline(value);
+        },
+        requests,
+      });
 
       release();
       await context.unrouteAll({ behavior: "ignoreErrors" });

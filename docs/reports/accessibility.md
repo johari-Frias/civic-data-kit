@@ -73,3 +73,41 @@ One token failed a required pair as designed: `input-border`, the edge of the te
 ## Other checks
 
 Each check below is added to this report by the task that builds it (task 19.7 completes it): Storybook axe runs, the Playwright axe suite, keyboard and focus tests, target size, reflow, text spacing and reduced motion.
+
+## Agent reviews: Lease Check (task 16.2) and Inspection Finder (task 18.2)
+
+Run on 4 December 2026 by the `accessibility-auditor`, `plain-language-reviewer` and `privacy-reviewer` agents. They reviewed `apps/lease-check/`, `apps/inspection-finder/`, `skeleton/ui/src/screens/*.tsx`, `skeleton/ui/src/screens/report/`, `skeleton/ui/src/messages/en.ts` and each app's `messages/en.ts`. Spanish is switched off and was not reviewed.
+
+### Checks the auditor ran
+
+| Check | Result |
+|---|---|
+| `pnpm vitest --run skeleton/ui/test/contrast.test.ts skeleton/ui/test/contrast.property.test.ts` | Passed, 49 of 49 |
+| Its own measurement of the 58 colour pairs these screens use, both themes | Every text pair passes. The Save and Print chips have no visible edge (A4) |
+| Playwright with axe (WCAG 2.0 to 2.2 A and AA, best practice) at 390 px against https://main.d1fslx9m5womam.amplifyapp.com and https://main.d2hc4syzeeboag.amplifyapp.com, 15 pages in dark and light: home, New York, Chicago and Austin reports, a place with no records, a broken link, Method, Saved | 0 violations in 30 runs |
+| Second live script: suggestions, results, offline, portals blocked (saved copy), "See all", Save, 320 px reflow, text spacing, target size | 0 axe violations; target size gave A5 |
+
+Not checked in this run: Storybook axe (excluded while the shared browser test lock was in use), the map and AI states (both switched off in both apps), and the report's error state live (blocked portals made the report use the saved copy).
+
+### Findings
+
+Severity is the agent's. Both apps are affected unless noted.
+
+| # | Agent | Severity | Finding | Outcome |
+|---|---|---|---|---|
+| A1 | Accessibility | Medium | State changes were added to the page with their text already inside, so screen readers may not announce them (WCAG 4.1.3, kit-ui requirement 21.4). The report's fixed live region was empty for the broken-link and error states. | Fixed for the report (the fixed region now also says the error and link-not-found titles, `skeleton/ui/src/screens/report.tsx`), Home's search loading (a fixed region in `HomeResults`, `home.tsx`) and the empty Saved list (`saved.tsx`). The notices (offline, saved copy, out of date, "Link copied.") now sit in a polite live region that `AppShell` always draws, and that takes no space while empty (`shell.tsx`). |
+| A2 | Accessibility | Medium | "Try again" removed the button that had focus, so focus fell to the page body (WCAG 2.4.3). | Fixed: on the report and on Home, "Try again" moves focus to the main content first (`report.tsx`, `home.tsx`). |
+| A3 | Accessibility | Low | Removing a saved place is not announced; the empty list is not announced. | The empty list is announced (A1). A "{name} removed." message needs new wording in both catalogues: PLAN.md "Needs you". |
+| A4 | Accessibility | Low | The Save and Print chips are `inset` on the page ground, which is the same colour (1:1), so they look like plain words. | Not changed: kit-ui design S2 draws them "on `inset`". Using `card`, as the theme switch does, is a design change: PLAN.md "Needs you". |
+| A5 | Accessibility | Low | The footer link to the other app on Home is two lines of 18 px. | Kept: design-system change C36 exempts a link inside a sentence, such as this one, from the 44 px minimum. |
+| A6 | Accessibility | Low | Every "See the report" link has the same name in a screen reader's list of links (WCAG 2.4.4, advice). | Fixed: each link adds the place's name as screen-reader text (`home.tsx`, `saved.tsx`); the journeys check the full name. |
+| L1 | Plain language | Low | Inspection Finder `report.supporting`: "The most recent inspection was on {date}." should say what the city reported. | Not changed: the text is in inspection-finder design.md. PLAN.md "Needs you". |
+| L2 | Plain language | Low | Lease Check `report.noneOpen`: "None of this building's records are open." | Not changed: the text is in lease-check design.md. PLAN.md "Needs you". |
+| L3 | Plain language | Low | Lease Check uses "reports" for records ("See all {count} reports", "Reports by year") and "report" for the page. | Not changed: the designs' copy (docs/design.md 7.2, lease-check requirement 5.5). PLAN.md "Needs you". |
+| L4 | Plain language | Low | "{count} other status" reads oddly. | Not changed: design-system N2 gives the text. PLAN.md "Needs you". |
+| L5 | Plain language | Low | "We did not read records where the city spelled this address another way." | Fixed: "This page leaves out records where the city spelled this address another way." (`skeleton/ui/src/messages/en.ts`). No spec or design gives the old text. |
+| L6 | Plain language | Medium | The comparison text puts numbers before a plain sentence. Not shown now: the comparison is switched off and not built. | Not changed: the text follows design-system N18. PLAN.md "Needs you", for lease-check task 15. |
+| L7 | Plain language | Question | Should "Result as the city published it:" be "The city wrote:"? Do the Saved, filter and "none open" texts need the fixed empty-state sentence? | Kept: design-system N4 gives the label, and the fixed sentence is for a place with no records. PLAN.md "Needs you" for confirmation. |
+| P1 | Privacy | Low | `loadAppBundles` put each snapshot file into every page as it was; blocked fields were only removed later, in the browser. No blocked value is in the builds today. | Fixed: blocked fields are removed from each snapshot's rows, `columns` and `types` before bundling (`withoutBlockedFields`, `skeleton/ui/server/index.ts`), with property test `skeleton/ui/test/screens/bundle-blocked.property.test.ts` (200 runs per property). |
+
+The privacy reviewer found no person's name, tracking, third-party font, secret or owner profile. The plain-language reviewer found no breach of rule 5 or of the fixed texts.

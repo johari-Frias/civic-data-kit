@@ -116,8 +116,10 @@ test("New York: submitting lists the places that match", async ({ page, axe }) =
   const results = page.locator("section").filter({ has: page.getByRole("heading", { level: 2, name: messages.home.resultsHeading }) });
   await expect(results.getByRole("heading", { level: 2 })).toBeFocused(DATA_WAIT);
   const row = results.locator(`[data-place="${NAPKIN.placeId}"]`);
-  await expect(row.getByText(NAPKIN.tradeName, { exact: true })).toBeVisible();
-  await expect(row.getByText(NAPKIN.address, { exact: true })).toBeVisible();
+  // The row's own lines; the link also holds the trade name, as screen-reader text, so each link has its own name.
+  await expect(row.locator("p").getByText(NAPKIN.tradeName, { exact: true })).toBeVisible();
+  await expect(row.locator("p").getByText(NAPKIN.address, { exact: true })).toBeVisible();
+  await expect(row.getByRole("link")).toHaveAccessibleName(`${en["screen.results.seeReport"]} ${NAPKIN.tradeName}`);
   await expect(row.getByRole("link", { name: en["screen.results.seeReport"] })).toHaveAttribute("href", reportPath(NAPKIN));
   await axeBothThemes(page, axe);
   await row.getByRole("link", { name: en["screen.results.seeReport"] }).click();

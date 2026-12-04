@@ -17,12 +17,30 @@ export interface CityBundle {
   mappings: unknown[];
   /** Reviewed entries for those datasets only. */
   glossary: GlossaryEntry[];
-  /** Snapshot files of those datasets. */
+  /** Snapshot files of those datasets, each without any of its mapping's blocked fields. */
   snapshots: Array<{ name: string; json: unknown }>;
 }
 
 function describe(problems: readonly Problem[]): string {
   return problems.map((p) => `  ${p.file ?? "(no file)"}${p.path === "" ? "" : ` at ${p.path}`}: ${p.message}`).join("\n");
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+
+/**
+ * A snapshot file's JSON without any blocked field: blocked columns are removed from each row, from `columns` and
+ * from `types`, compared without regard to case as the adapters compare them. Everything else is kept as it is, so a
+ * file that is not a snapshot is still refused by the driver.
+ */
+export function withoutBlockedFields(json: unknown, blockedFields: readonly string[]): unknown {
+  if (!isRecord(json)) return json;
+  const blocked = new Set(blockedFields.map((b) => b.toLowerCase()));
+  const allowed = (key: string): boolean => !blocked.has(key.toLowerCase());
+  const out: Record<string, unknown> = { ...json };
+  if (Array.isArray(json.columns)) out.columns = json.columns.filter((c) => typeof c !== "string" || allowed(c));
+  if (isRecord(json.types)) out.types = Object.fromEntries(Object.entries(json.types).filter(([k]) => allowed(k)));
+  if (Array.isArray(json.rows)) out.rows = json.rows.map((row) => (isRecord(row) ? Object.fromEntries(Object.entries(row).filter(([k]) => allowed(k))) : row));
+  return out;
 }
 
 /** Whether a city's city.json lists the app. Undefined when city.json cannot be read or is invalid. */
@@ -64,14 +82,14 @@ export function loadAppBundles(app: App, root: string = findRepoRoot(process.cwd
         return at === null ? { ...p, file: p.file === "city" ? `cities/${key}/city.json` : p.file } : { ...p, file: datasets[Number(at[1])]?.mappingFile ?? p.file };
       }));
     }
-    const kept: Array<{ datasetKey: string; json: unknown }> = [];
+    const kept: Array<{ datasetKey: string; json: unknown; blockedFields: readonly string[] }> = [];
     for (const dataset of datasets) {
       const parsed = parseMapping(dataset.mappingJson, dataset.mappingFile);
       if (!parsed.ok) continue; // already reported by parseLiveCity
       if (parsed.value.datasetKey !== dataset.datasetKey) {
         problems.push({ file: dataset.mappingFile, path: "datasetKey", message: `is "${parsed.value.datasetKey}" but the file name gives "${dataset.datasetKey}"` });
       }
-      if (parsed.value.app === app) kept.push({ datasetKey: dataset.datasetKey, json: dataset.mappingJson });
+      if (parsed.value.app === app) kept.push({ datasetKey: dataset.datasetKey, json: dataset.mappingJson, blockedFields: parsed.value.blockedFields });
     }
     if (problems.length === 0 && kept.length === 0) {
       problems.push({ file: `cities/${key}/city.json`, path: "apps", message: `lists "${app}", but the city has no mapping whose app is "${app}"` });
@@ -85,10 +103,12 @@ export function loadAppBundles(app: App, root: string = findRepoRoot(process.cwd
     const snapshots: CityBundle["snapshots"] = [];
     for (const file of snapshotFiles) {
       const name = basename(file);
-      if (!kept.some((k) => name.startsWith(`${k.datasetKey}.`))) continue;
+      const owner = kept.find((k) => name.startsWith(`${k.datasetKey}.`));
+      if (owner === undefined) continue;
       const json = readJson(root, join(root, file));
       // A snapshot that is not valid JSON is passed as such; the driver refuses it and reports it, as the file store does.
-      snapshots.push({ name, json: json.ok ? json.value : undefined });
+      // Any blocked field is removed before the file goes into the bundle, so it never reaches a page (portals.md).
+      snapshots.push({ name, json: json.ok ? withoutBlockedFields(json.value, owner.blockedFields) : undefined });
     }
     bundles.push({
       key,

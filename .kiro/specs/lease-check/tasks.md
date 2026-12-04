@@ -113,7 +113,7 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
 - [ ] 16. Quality
   - [ ] 16.1 Visual baselines of every Lease Check report state, with kit-ui task 20.2
     - _Requirements: 14.1, 16.5_
-  - [ ] 16.2 Run the `accessibility-auditor`, `plain-language-reviewer` and `privacy-reviewer` agents on `apps/lease-check` and the Lease Check parts, apply their findings, and record them in `docs/reports/accessibility.md`
+  - [x] 16.2 Run the `accessibility-auditor`, `plain-language-reviewer` and `privacy-reviewer` agents on `apps/lease-check` and the Lease Check parts, apply their findings, and record them in `docs/reports/accessibility.md`
     - _Requirements: 13.1, 13.4, 16.5_
 
 - [ ] 17. Documentation

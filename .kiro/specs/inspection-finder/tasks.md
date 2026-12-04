@@ -124,7 +124,7 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
 - [ ] 18. Quality
   - [ ] 18.1 Visual baselines of every Inspection Finder report state, with kit-ui task 20.2
     - _Requirements: 16.1, 18.5_
-  - [ ] 18.2 Run the `accessibility-auditor`, `plain-language-reviewer` and `privacy-reviewer` agents on `apps/inspection-finder` and the Inspection Finder parts, apply their findings, and record them in `docs/reports/accessibility.md`
+  - [x] 18.2 Run the `accessibility-auditor`, `plain-language-reviewer` and `privacy-reviewer` agents on `apps/inspection-finder` and the Inspection Finder parts, apply their findings, and record them in `docs/reports/accessibility.md`
     - _Requirements: 15.1, 15.3, 15.4, 18.5_
   - [ ] 18.3 Add F3 to F6 to PLAN.md "Needs you" with their screenshots, as each is built
     - _Requirements: 16.3_

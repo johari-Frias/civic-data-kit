@@ -107,10 +107,10 @@ Screens and states marked S in design.md are built in the approved look and list
   - [x] 10.1 Add to PLAN.md "Needs you" every S design of design.md that a deadline task built, with a screenshot path from task 9.3 for each
     - _Requirements: 30.4_
 
-- [ ] 11. Glossary screen
-  - [ ] 11.1 Write `src/screens/glossary.tsx` (S3), with its `screen.*` keys
+- [x] 11. Glossary screen
+  - [x] 11.1 Write `src/screens/glossary.tsx` (S3), with its `screen.*` keys
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 28.2_
-  - [ ] 11.2 Property test KU12: only reviewed entries, source text unchanged
+  - [x] 11.2 Property test KU12: only reviewed entries, source text unchanged
     - _Requirements: 10.1, 10.2_
 
 - [x] 12. Saved places
@@ -141,12 +141,12 @@ Screens and states marked S in design.md are built in the approved look and list
   - [ ] 16.1 Write C44 into the design-system spec, add the popover trigger to `RecordRow` with its stories, and use it in the `records` part
     - _Requirements: 8.6_
 
-- [ ] 17. Offline
-  - [ ] 17.1 Show the offline notice on every screen from `useOnline`, and test it in a journey with the context set offline
+- [x] 17. Offline
+  - [x] 17.1 Show the offline notice on every screen from `useOnline`, and test it in a journey with the context set offline
     - _Requirements: 18.1, 18.2, 18.3_
 
-- [ ] 18. Switches
-  - [ ] 18.1 Property test KU2, static part: every switch combination, every screen, and dynamic `import()` as the only way into `src/screens/optional/`
+- [x] 18. Switches
+  - [x] 18.1 Property test KU2, static part: every switch combination, every screen, and dynamic `import()` as the only way into `src/screens/optional/`
     - _Requirements: 2.4, 2.5, 19.1, 20.1, 21.1, 22.1, 24.3_
 
 - [ ] 19. Switched-off features, each built when its service exists

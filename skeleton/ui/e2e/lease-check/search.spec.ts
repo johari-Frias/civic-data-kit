@@ -71,7 +71,7 @@ test("New York: submit an address and open a building that matches", async ({ pa
   await expect(page.locator("main section h2")).toHaveText(lc.home.resultsHeading);
   await expect(row).toContainText(place.locality);
   const link = row.locator("a");
-  await expect(link).toHaveText(en["screen.results.seeReport"]);
+  await expect(link).toHaveAccessibleName(`${en["screen.results.seeReport"]} ${place.address}`);
   await expect(link).toHaveAttribute("href", reportPath(place));
   await axe();
 
@@ -108,7 +108,7 @@ test("Chicago: submit an address and open a building that matches", async ({ pag
   await expect(row).toContainText(place.address, PORTAL);
   await expect(page.locator("main section h2")).toHaveText(lc.home.resultsHeading);
   const link = row.locator("a");
-  await expect(link).toHaveText(en["screen.results.seeReport"]);
+  await expect(link).toHaveAccessibleName(`${en["screen.results.seeReport"]} ${place.address}`);
   await expect(link).toHaveAttribute("href", reportPath(place));
   await axe();
 

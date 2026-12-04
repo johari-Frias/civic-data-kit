@@ -72,6 +72,8 @@ export function SavedList({ phase, cityNames, onRemove }: { phase: SavedPhase; c
               <div className="flex flex-wrap gap-x-4">
                 <TextLink kind="action" href={reportHref(target)}>
                   {ui.t("screen.results.seeReport")}
+                  {/* The place's name, so each link can be told apart in a screen reader's list of links (WCAG 2.4.4). */}
+                  <span className="sr-only"> {name}</span>
                 </TextLink>
                 <AriaButton onPress={() => onRemove(place)} className={REMOVE} data-action="remove">
                   {ui.t("screen.saved.remove")}
@@ -136,6 +138,11 @@ export function SavedScreen({ config: rawConfig, messages: rawMessages, bundles 
       <div ref={list} className="contents">
         <SavedList phase={phase} cityNames={cityNames} onRemove={remove} />
       </div>
+      {/* A live region always on the page: when the list is empty, after the last place is removed or on arrival, a
+          screen reader hears it (requirement 21.4, WCAG 4.1.3). */}
+      <p role="status" className="sr-only">
+        {phase.kind === "ready" && phase.places.length === 0 ? ui.t("screen.saved.empty") : ""}
+      </p>
     </AppShell>
   );
 }
