@@ -11,7 +11,7 @@ const config: AppConfig = {
   otherAppUrl: "https://main.d2hc4syzeeboag.amplifyapp.com",
   switches: { warehouse: false, "ai.explain": false, "ai.ask": false, map: false, comparison: false, "lang.es": false },
   services: {},
-  report: { parts: ["address", "summary", "timeline-years", "open-records", "records", "sources"] },
+  report: { parts: ["address", "summary", "timeline-years", "open-records", "records", "questions", "sources"] },
   search: { placeKind: "building" },
 };
 

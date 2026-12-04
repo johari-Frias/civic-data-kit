@@ -177,6 +177,7 @@ Property-test tasks and accessibility-check tasks are required. Every property t
   - [ ] 15.2 Property test DS15: AI display
     - _Requirements: 18.1, 18.2_
   - [ ] 15.3 Write `QuestionsList` and `ComparisonCard`, with stories
+    - `QuestionsList` and its stories (`Report/QuestionsList`) were written with lease-check task 12.1 (4 December 2026); `ComparisonCard` is still to do.
     - _Requirements: 19.1, 19.2, 20.1, 20.2, 20.3_
 
 - [x] 16. Empty, error and loading states

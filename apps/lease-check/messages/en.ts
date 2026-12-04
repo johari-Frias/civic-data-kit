@@ -35,6 +35,31 @@ const en: AppMessages = {
     "housing-violations": "Housing violations",
     "housing-complaints": "Housing complaints",
   },
+  parts: {
+    // Questions to ask the landlord (lease-check design.md "Wording" and decision 11, requirement 9): one text per rule
+    // of docs/decisions/002, worded from the rule's numbers. They ask and never judge or describe an owner. The category
+    // is the city's own text, as published. `repeated-category` has one form: its count is 3 or more (decision 002).
+    questions: {
+      heading: "Ask the landlord",
+      "open-serious": {
+        one: "The city lists {count} serious record that is still open. What is being done about it?",
+        other: "The city lists {count} serious records that are still open. What is being done about them?",
+      },
+      "open-other": {
+        one: "The city lists {count} open record that is not marked serious. Has it been fixed?",
+        other: "The city lists {count} open records that are not marked serious. Which of them have been fixed?",
+      },
+      "open-over-a-year": {
+        one: "The city lists {count} open record that is more than a year old, from {oldestYear}. What is the plan for it?",
+        other: "The city lists {count} open records that are more than a year old, the oldest from {oldestYear}. What is the plan for them?",
+      },
+      "repeated-category": "The city lists {count} records in its category “{category}” from the last three years. What has been done about them?",
+      "recent-complaints": {
+        one: "The city received {count} complaint about this building in the last year. What was it about, and was it resolved?",
+        other: "The city received {count} complaints about this building in the last year. What were they about, and were they resolved?",
+      },
+    },
+  },
 };
 
 export default en;

@@ -4,7 +4,7 @@
  * (property KU4), and freshness, coverage and notices come from the dataset states (properties KU5, KU6, KU9).
  */
 import type { LiveCity, PlaceReport } from "@civic-data-kit/adapters";
-import { findEntry, GlossaryEntrySchema, type CivicRecord, type GlossaryEntry, type Mapping, type Place, type Summary } from "@civic-data-kit/core";
+import { findEntry, GlossaryEntrySchema, type CivicRecord, type GlossaryEntry, type Mapping, type Place, type Question, type Summary } from "@civic-data-kit/core";
 import { formatCalendarDate, formatMonthYear } from "../../format/dates";
 import { severityRows, type SeverityRow } from "../../logic/severity-rows";
 import type { Locale } from "../../messages/keys";
@@ -62,6 +62,8 @@ export interface ReportView {
   openRows: RecordView[];
   /** One per dataset of the app, in the driver's order. */
   sources: SourceView[];
+  /** The driver's questions (core `questionsFor`, decision 002), in its order. Empty for a business or no records. */
+  questions: Question[];
 }
 
 export interface ReportContext {
@@ -130,6 +132,7 @@ export function reportView(report: PlaceReport, ctx: ReportContext): ReportView 
     rows,
     openRows: rows.filter((r) => r.record.status === "open"),
     sources,
+    questions: [...report.questions],
   };
   if (report.place !== undefined) view.place = report.place;
   const summary = report.summary;

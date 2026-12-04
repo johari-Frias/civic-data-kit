@@ -27,6 +27,7 @@ import { ALL_RECORDS_ID, glossaryOf, recordsFocus, reportView, sentenceMode, SOU
 import { AddressPart, showsAddressCard } from "./report/address";
 import { LatestInspectionPart } from "./report/latest-inspection";
 import { OpenRecordsPart } from "./report/open-records";
+import { QuestionsPart } from "./report/questions";
 import { RecordsPart } from "./report/records";
 import { SeriousPart } from "./report/serious";
 import { TimelineHistoryPart, TimelineYearsPart } from "./report/timeline";
@@ -59,7 +60,7 @@ export const PART_SWITCHES: Partial<Record<ReportPart, readonly FeatureSwitch[]>
 };
 
 /** The parts this version of the screen draws. The others join with the tasks that build them (kit-ui tasks 15, 19 and the app specs). */
-export const BUILT_PARTS: readonly ReportPart[] = ["address", "latest-inspection", "summary", "serious", "timeline-years", "timeline-history", "open-records", "records", "sources"];
+export const BUILT_PARTS: readonly ReportPart[] = ["address", "latest-inspection", "summary", "serious", "timeline-years", "timeline-history", "open-records", "records", "questions", "sources"];
 
 /** The parts that show records, which the empty and incomplete states replace when there are none (requirement 14). */
 const RECORD_PARTS: readonly ReportPart[] = ["latest-inspection", "summary", "serious", "timeline-years", "timeline-history", "open-records", "records"];
@@ -387,6 +388,9 @@ function ReportBody({ view, parts, messages, app, target, recordsShown, focusIds
               <RecordsPart view={view} messages={messages} {...(focusIds === undefined ? {} : { focusIds })} />
             </div>,
           );
+        break;
+      case "questions":
+        out.push(<QuestionsPart key={part} view={view} messages={messages} />);
         break;
       case "sources":
         out.push(

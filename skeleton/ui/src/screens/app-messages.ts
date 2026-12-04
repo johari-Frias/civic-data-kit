@@ -4,6 +4,7 @@
  * apply, and `wordingProblems` checks two languages of an app's wording against each other (design-system DS11
  * applied to app wording).
  */
+import { QUESTION_RULES } from "@civic-data-kit/core";
 import { FORMAT_LOCALE, placeholdersOf, type Locale, type Plural } from "../messages/keys";
 import { pluralCategories, type Params } from "../messages/format";
 import type { AppConfig } from "./config";
@@ -46,6 +47,15 @@ const PART_NEEDS: Partial<Record<AppConfig["report"]["parts"][number], ReadonlyA
 const PART_TEXTS: Partial<Record<AppConfig["report"]["parts"][number], ReadonlyArray<readonly [string, string]>>> = {
   serious: [["serious", "heading"], ["serious", "none"]],
   "timeline-history": [["history", "heading"]],
+  questions: [["questions", "heading"]],
+};
+
+/**
+ * The texts of `parts` each part needs that may be plural messages: the wording of each question rule of decision 002
+ * (lease-check requirement 13.3). `heading` of the questions part is a plain text, in `PART_TEXTS`.
+ */
+const PART_PLURAL_TEXTS: Partial<Record<AppConfig["report"]["parts"][number], ReadonlyArray<readonly [string, string]>>> = {
+  questions: QUESTION_RULES.map((rule) => ["questions", rule] as const),
 };
 
 /**
@@ -56,6 +66,7 @@ export function checkAppWording(config: AppConfig, messages: AppMessages): AppMe
   const missing = config.report.parts.flatMap((part) => [
     ...(PART_NEEDS[part] ?? []).filter((key) => messages.report[key] === undefined).map((key) => `report.${key} (for the "${part}" part)`),
     ...(PART_TEXTS[part] ?? []).filter(([group, key]) => typeof messages.parts?.[group]?.[key] !== "string").map(([group, key]) => `parts.${group}.${key} (for the "${part}" part)`),
+    ...(PART_PLURAL_TEXTS[part] ?? []).filter(([group, key]) => { const text = messages.parts?.[group]?.[key]; return typeof text !== "string" && !isPlural(text); }).map(([group, key]) => `parts.${group}.${key} (for the "${part}" part)`),
   ]);
   if (missing.length > 0) throw new Error(`The app wording lacks:\n${missing.map((m) => `  ${m}`).join("\n")}`);
   return messages;

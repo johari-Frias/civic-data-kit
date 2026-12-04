@@ -79,13 +79,13 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
   - [x] 11.1 Add the `timeline-years` part to the report (after kit-ui task 15), and `timeline.spec.ts`
     - _Requirements: 5.1, 5.4_
 
-- [ ] 12. Questions to ask the landlord
-  - [ ] 12.1 Write `skeleton/ui/src/screens/report/questions.tsx` and the question wording of design.md in `messages/en.ts`
+- [x] 12. Questions to ask the landlord
+  - [x] 12.1 Write `skeleton/ui/src/screens/report/questions.tsx` and the question wording of design.md in `messages/en.ts`
     - Run the `plain-language-reviewer` agent on the questions and apply its findings.
     - _Requirements: 9.1, 9.2, 9.4, 9.5, 13.3, 13.4_
-  - [ ] 12.2 Property test LC1: questions
+  - [x] 12.2 Property test LC1: questions
     - _Requirements: 9.1, 9.2, 9.3, 9.5_
-  - [ ] 12.3 Add the `questions` part to the report, and `questions.spec.ts`
+  - [x] 12.3 Add the `questions` part to the report, and `questions.spec.ts`
     - _Requirements: 5.1, 9.1, 9.3_
 
 - [ ] 13. English and Spanish

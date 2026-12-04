@@ -52,6 +52,19 @@ describe("checkAppWording", () => {
     const full = { ...wording, parts: { serious: { heading: "Serious violations", none: "None of these records are marked as serious by the city." } } };
     expect(checkAppWording(config(["serious"]), full)).toBe(full);
   });
+  it("names the heading and each question rule of decision 002 the questions part needs, and accepts plural rule texts", () => {
+    expect(() => checkAppWording(config(["questions"]), wording)).toThrow(
+      /parts\.questions\.heading \(for the "questions" part\)[\s\S]*parts\.questions\.open-serious[\s\S]*parts\.questions\.open-other[\s\S]*parts\.questions\.open-over-a-year[\s\S]*parts\.questions\.repeated-category[\s\S]*parts\.questions\.recent-complaints/,
+    );
+    const rule = { one: "{count} record.", other: "{count} records." };
+    const questions = { heading: "Ask the landlord", "open-serious": rule, "open-other": rule, "open-over-a-year": rule, "repeated-category": "{count} in {category}.", "recent-complaints": rule };
+    const full = { ...wording, parts: { questions } };
+    expect(checkAppWording(config(["questions"]), full)).toBe(full);
+    const noRule = { ...wording, parts: { questions: { ...questions, "recent-complaints": undefined as unknown as string } } };
+    expect(() => checkAppWording(config(["questions"]), noRule)).toThrow(/parts\.questions\.recent-complaints/);
+    const pluralHeading = { ...wording, parts: { questions: { ...questions, heading: rule } } };
+    expect(() => checkAppWording(config(["questions"]), pluralHeading)).toThrow(/parts\.questions\.heading/);
+  });
 });
 
 describe("wordingProblems", () => {

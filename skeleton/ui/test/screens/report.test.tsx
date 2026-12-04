@@ -94,11 +94,11 @@ describe("ReportScreen", () => {
 
 describe("renderedParts", () => {
   it("keeps the configured parts in order, and leaves out parts whose switch is off", () => {
-    expect(renderedParts(leaseConfig)).toEqual(["address", "summary", "timeline-years", "open-records", "records", "sources"]);
+    expect(renderedParts(leaseConfig)).toEqual(["address", "summary", "timeline-years", "open-records", "records", "questions", "sources"]);
     expect(renderedParts({ ...leaseConfig, report: { parts: ["ai", "address", "map", "comparison", "ask", "sources"] } })).toEqual(["address", "sources"]);
   });
   it("fails the build for a part this version cannot draw", () => {
-    expect(() => renderedParts({ ...leaseConfig, report: { parts: ["address", "questions"] } })).toThrow('"questions"');
+    expect(() => renderedParts({ ...leaseConfig, switches: { ...leaseConfig.switches, map: true }, report: { parts: ["address", "map"] } })).toThrow('"map"');
   });
 });
 
