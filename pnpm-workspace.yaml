@@ -5,10 +5,6 @@ packages:
   - "infra"
 allowBuilds:
   esbuild: true
-minimumReleaseAgeExclude:
-  - '@storybook/addon-a11y@11.0.2'
-  - '@storybook/addon-vitest@11.0.2'
-  - '@storybook/builder-vite@11.0.2'
-  - '@storybook/react-vite@11.0.2'
-  - '@storybook/react@11.0.2'
-  - storybook@11.0.2
+overrides:
+  # Next.js 15.5.29 pins postcss below the versions that fix GHSA-r28c-9q8g-f849 and three more advisories.
+  "next>postcss": "8.5.34"

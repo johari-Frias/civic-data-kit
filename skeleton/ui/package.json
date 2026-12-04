@@ -17,6 +17,7 @@
     "build-storybook": "tsx scripts/storybook.ts build --output-dir storybook-static"
   },
   "dependencies": {
+    "@civic-data-kit/adapters": "workspace:*",
     "@civic-data-kit/core": "workspace:*",
     "@fontsource/dm-sans": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
