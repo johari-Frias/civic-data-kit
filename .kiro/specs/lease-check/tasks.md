@@ -20,7 +20,7 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
     - _Requirements: 1.3, 1.4_
 
 - [ ] 2. Home (**Deadline**)
-  - [ ] 2.1 Write `app/page.tsx` with `HomeScreen`
+  - [x] 2.1 Write `app/page.tsx` with `HomeScreen`
     - _Requirements: 1.3, 3.1, 3.2, 4.1, 4.2, 4.3, 4.4_
   - [ ] 2.2 Choose the journey places from the places in `cities/nyc/snapshots/housing-*.json`, check each live with the Socrata MCP tools (a building with open and closed records in both datasets; a building ID with no rows in either; a building the snapshots do not hold), record them with their evidence in the Kiro log, and record the search responses with `pnpm test:e2e:record`
     - Run `pnpm test:live` first. Run `pnpm check:privacy` on the recordings.
@@ -29,7 +29,7 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
     - _Requirements: 3.1, 4.1 to 4.4, 16.1_
 
 - [ ] 3. Building report (**Deadline**)
-  - [ ] 3.1 Write `app/report/page.tsx` with `ReportScreen` and the deadline parts: `address`, `summary`, `open-records`, `records`, `sources`
+  - [x] 3.1 Write `app/report/page.tsx` with `ReportScreen` and the deadline parts: `address`, `summary`, `open-records`, `records`, `sources`
     - _Requirements: 1.3, 5.1, 5.2, 5.3, 5.5, 5.6, 5.7_
   - [ ] 3.2 Record the report responses and write `report.spec.ts`, including property LC4 (every portal request reads a Lease Check dataset)
     - _Requirements: 3.2, 5.2, 5.3, 5.5, 5.6, 16.2_
@@ -47,13 +47,13 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
   - [ ] 6.1 Write `app/method/page.tsx` with `MethodScreen`, and `footer.spec.ts`
     - _Requirements: 1.3, 14.4, 16.4_
 
-- [ ] 7. Deployment (**Deadline**)
+- [x] 7. Deployment (**Deadline**)
   - [x] 7.1 Write `scripts/deploy-app.ts` and the root command `pnpm deploy:app`, as in design.md "Deployment"
     - Choose the zip library (open question 3): read its version and licence from the npm registry and record them. Read the AWS CLI command that reads a job's status, and its status values, from the AWS CLI reference and record them.
     - Unit tests, with no AWS call: the argument check, the app ID table, the zip's entry names (relative, forward slashes, `index.html` at the root), and that no output line holds the upload URL.
     - Write C45 into `.kiro/steering/tech.md`.
     - _Requirements: 15.1, 15.3, 15.5_
-  - [ ] 7.2 After `pnpm verify` passes, run `pnpm deploy:app lease-check` and record the job ID, the result and the public-address checks in the Kiro log
+  - [x] 7.2 After `pnpm verify` passes, run `pnpm deploy:app lease-check` and record the job ID, the result and the public-address checks in the Kiro log
     - Before it, confirm that Chicago's files are in `cities/chicago` (design.md open question 2); if not, deploy with New York and record that Chicago follows.
     - _Requirements: 3.4, 15.1, 15.2, 15.4, 15.6_
 

@@ -19,7 +19,7 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
     - _Requirements: 1.3, 1.4_
 
 - [ ] 2. Home (**Deadline**)
-  - [ ] 2.1 Write `app/page.tsx` with `HomeScreen`
+  - [x] 2.1 Write `app/page.tsx` with `HomeScreen`
     - _Requirements: 1.3, 3.1, 3.2, 4.1 to 4.4_
   - [ ] 2.2 Choose the journey places from the places in `cities/nyc/snapshots/restaurant-inspections.*.json`, check each live with the Socrata MCP tools (a business with several inspections and at least one critical violation; a `camis` value with no rows; a business the snapshot does not hold), record them with their evidence in the Kiro log, and record the search responses with `pnpm test:e2e:record`
     - Run `pnpm test:live` first. Run `pnpm check:privacy` on the recordings.
@@ -28,7 +28,7 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
     - _Requirements: 3.1, 4.1 to 4.4, 18.1_
 
 - [ ] 3. Business report (**Deadline**)
-  - [ ] 3.1 Write `app/report/page.tsx` with `ReportScreen` and the deadline parts: `address`, `summary`, `records`, `sources`
+  - [x] 3.1 Write `app/report/page.tsx` with `ReportScreen` and the deadline parts: `address`, `summary`, `records`, `sources`
     - _Requirements: 1.3, 6.1 to 6.5_
   - [ ] 3.2 Record the report responses and write `report.spec.ts`, including property IF4
     - _Requirements: 3.2, 6.2 to 6.5, 18.2, 18.7_
@@ -46,8 +46,8 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
   - [ ] 6.1 Write `app/method/page.tsx` with `MethodScreen`, and `footer.spec.ts`
     - _Requirements: 1.3, 18.4_
 
-- [ ] 7. Deployment (**Deadline**)
-  - [ ] 7.1 After `pnpm verify` passes, run `pnpm deploy:app inspection-finder` and record the job ID, the result and the public-address checks in the Kiro log
+- [x] 7. Deployment (**Deadline**)
+  - [x] 7.1 After `pnpm verify` passes, run `pnpm deploy:app inspection-finder` and record the job ID, the result and the public-address checks in the Kiro log
     - Before it, confirm that Chicago's files are in `cities/chicago` (design.md open question 2); if not, deploy with New York and record that Chicago follows.
     - _Requirements: 3.4, 17.1, 17.2, 17.3_
 
