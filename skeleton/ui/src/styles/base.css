@@ -8,10 +8,16 @@
 }
 
 /* Focus ring — 2 px solid 2 px outside the control, using the focus token */
-:focus-visible {
+:focus-visible,
+[data-focus-visible] {
+  /* The outline follows the control's own corner radius (N23), so the radius is never changed here. */
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: inherit;
+}
+/* Placeholder text in text-muted, as in the reference HTML (Tailwind's default mixes a colour that is not a token). */
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
 }
 
 /* Reduced motion */

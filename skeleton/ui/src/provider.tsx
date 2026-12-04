@@ -39,7 +39,7 @@ export function UiProvider({ locale, now = () => new Date(), timeZone = "UTC", c
   const ui = useMemo<Ui>(
     () => ({
       locale,
-      t: (key, params) => translate(locale, key, params),
+      t: (key, params) => translate(locale, key, params, (value) => formatNumber(value, locale)),
       now,
       date: (d, style) => formatCalendarDate(d, locale, style),
       dateTime: (iso) => formatDateTime(iso, locale, timeZone),

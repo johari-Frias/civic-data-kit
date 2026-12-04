@@ -22,14 +22,18 @@ function formOf(locale: Locale, key: MessageKey, message: Plural, count: unknown
 /**
  * The text of a message for a locale, with its `{placeholders}` filled. A plural message is chosen with
  * `Intl.PluralRules` from the `count` parameter. A missing parameter is an error that names the key and the
- * placeholder, so no `{placeholder}` ever reaches a screen.
+ * placeholder, so no `{placeholder}` ever reaches a screen. `formatNumber`, when given, writes numeric parameters
+ * (UiProvider passes the locale's `Intl.NumberFormat`, so "1,234 open" is grouped as the language groups it).
  */
-export function t(locale: Locale, key: MessageKey, params: Params = {}): string {
+export function t(locale: Locale, key: MessageKey, params: Params = {}, formatNumber?: (value: number) => string): string {
   const message: Message = CATALOGUES[locale][key];
   const text = typeof message === "string" ? message : formOf(locale, key, message, params.count);
   const missing = placeholdersOf(text).filter((name) => !Object.hasOwn(params, name));
   if (missing.length > 0) throw new Error(`t("${key}"): missing parameter ${missing.map((m) => `"${m}"`).join(", ")}`);
-  return text.replace(/\{([a-zA-Z][a-zA-Z0-9]*)\}/g, (_, name: string) => String(params[name]));
+  return text.replace(/\{([a-zA-Z][a-zA-Z0-9]*)\}/g, (_, name: string) => {
+    const value = params[name];
+    return typeof value === "number" && formatNumber !== undefined ? formatNumber(value) : String(value);
+  });
 }
 
 export function catalogueOf(locale: Locale): Catalogue {

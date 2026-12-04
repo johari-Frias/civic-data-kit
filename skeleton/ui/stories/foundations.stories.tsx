@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { measure, measureNotRequired, readTokens, type Theme } from "../scripts/contrast-core";
+import { DESIGNED_ICONS, ICONS, Icon, NEW_ICONS } from "../src/icons";
 import tokensCss from "../src/styles/tokens.css?raw";
 
 /**
- * The foundations: every colour token with its measured contrast, and every type style. The ratios are measured from
- * tokens.css when the story renders, so they always show what ships. Icons join this story in task 8.1.
+ * The foundations: every colour token with its measured contrast, every type style and every icon. The ratios are
+ * measured from tokens.css when the story renders, so they always show what ships.
  */
 
 const TYPE_STYLES: Array<{ name: string; className: string; font: string; spec: string }> = [
@@ -13,12 +14,12 @@ const TYPE_STYLES: Array<{ name: string; className: string; font: string; spec: 
   { name: "sentence", className: "font-heading text-sentence", font: "Nunito 800", spec: "26 px / 1.15" },
   { name: "section", className: "font-heading text-section", font: "Nunito 800", spec: "20 px / 1.3" },
   { name: "card-lg", className: "font-heading text-card-lg", font: "Nunito 800", spec: "18 px / 1.3" },
-  { name: "card", className: "font-heading text-card", font: "Nunito 800", spec: "16 px / 1.35" },
+  { name: "card", className: "font-heading type-card", font: "Nunito 800", spec: "16 px / 1.35" },
   { name: "record", className: "font-heading text-record", font: "Nunito 800", spec: "17 px / 1.3" },
   { name: "intro", className: "font-body text-intro", font: "DM Sans 400", spec: "16 px / 1.5" },
   { name: "body", className: "font-body text-body", font: "DM Sans 400", spec: "15 px / 1.5" },
   { name: "button", className: "font-body text-button", font: "DM Sans 700", spec: "17 px" },
-  { name: "link", className: "font-body text-link", font: "DM Sans 700", spec: "14 px" },
+  { name: "link", className: "font-body type-link", font: "DM Sans 700", spec: "14 px" },
   { name: "chip", className: "font-body text-chip", font: "DM Sans 700", spec: "13 px" },
   { name: "small", className: "font-body text-small", font: "DM Sans 400", spec: "13 px / 1.5" },
   { name: "fresh", className: "font-body text-fresh", font: "DM Sans 500", spec: "13 px / 1.4" },
@@ -102,6 +103,29 @@ function Foundations({ theme }: { theme: Theme }): React.ReactNode {
         </ul>
       </section>
 
+      <section aria-labelledby="f-icons" className="rounded-card bg-card p-5">
+        <h2 id="f-icons" className="font-heading text-section">
+          Icons
+        </h2>
+        {[
+          { title: "Designed (reference HTML)", list: DESIGNED_ICONS },
+          { title: "New (N24, waiting for the maintainer's review)", list: NEW_ICONS },
+        ].map((group) => (
+          <div key={group.title} className="mt-3">
+            <h3 className="font-heading type-card">{group.title}</h3>
+            <ul className="mt-2 grid grid-cols-3 gap-3">
+              {group.list.map((name) => (
+                <li key={name} className="flex flex-col items-center gap-1 rounded-input bg-inset p-3 text-text">
+                  <Icon name={name} size={24} />
+                  <span className="font-mono text-mono text-text-muted">
+                    {name} {ICONS[name].stroke}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
       <section aria-labelledby="f-type" className="rounded-card bg-card p-5">
         <h2 id="f-type" className="font-heading text-section">
           Type styles

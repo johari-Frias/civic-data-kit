@@ -17,7 +17,8 @@ Status marks: `[x]` done, `[~]` in progress, `[ ]` not started. Items marked **N
 - [x] **Approve the `design-system` spec.** Approved under the standing approval (the spec covers build-spec 12.1, 12.4 and 12.8 with nothing cut or added). Logged in `docs/kiro-log.md`.
 - [ ] **Review the new component designs** when task 6 of `design-system` shows them in Storybook (severity tags, map, empty and error states, search suggestions, print layout and others), including a darker text-input border: the designed one measures 2.56:1 (dark) and 2.38:1 (light) against the card, below the 3:1 WCAG requires.
 - [ ] **Review the New York glossary.** All 49 entries in `cities/nyc/glossary.json` are drafts marked `"reviewed": false`, so none is shown to users. A person reads each one, edits it if needed, and sets `"reviewed": true` with their role in `reviewedBy`.
-- [ ] **Approve publishing to GitHub** as the public repository `civic-data-kit`, and create it (or allow the GitHub CLI to be installed).
+- [ ] **Connect the GitHub repository.** On 3 December the reply was "pushed", but this repository has no remote and no public `civic-data-kit` repository was found under `johari-frias`. Steps: create the public repository `civic-data-kit` on github.com (no README, licence or .gitignore), then in this folder run `git remote add origin https://github.com/johari-frias/civic-data-kit.git` and `git push -u origin main`. Push `main` only: `backup/before-email-change` holds the old email and must stay local. The run commits locally and pushes as soon as the remote exists.
+- [ ] **Review the designs built without an approved design (decision 013):** N2 (other-status pill), N16 (notices), N20 (language switch placement), N21 (theme switch), N22 (footer additions), N23 (focus ring), N24 (ten new icons). More are added as they are built.
 - [ ] **Approve each AWS change** before it is made. The planned changes are listed in the `infrastructure` spec before anything is created.
 - [ ] **Add the `KIRO_API_KEY` secret** to the GitHub repository for the headless Kiro check in CI.
 - [ ] **Create `.kiro/settings/mcp.json`** by hand. Kiro blocks agents from writing it. The content is in `docs/kiro-log.md`.
@@ -42,10 +43,10 @@ Each spec gets `requirements.md`, `design.md` and `tasks.md`, approved before co
 |---|---|---|---|
 | 1 | `kit-core` | Shared model, mapping format, normaliser, summaries, freshness, questions, conformance, privacy check, New York reference city | `[x]` |
 | 2 | `portal-adapters` | Socrata, CKAN and ArcGIS adapters, live driver, snapshots | `[x]` |
-| 3 | `design-system` | Tokens, components, Storybook, accessibility checks | `[~]` Tasks 1 to 4 done. Task 5 next. Task 6 stops for the maintainer's design review. |
-| 4 | `kit-ui` | Shared screens and every screen state, sharing, print | `[ ]` |
-| 5 | `lease-check` | Application 1 on the live driver | `[ ]` |
-| 6 | `inspection-finder` | Application 2 on the live driver | `[ ]` |
+| 3 | `design-system` | Tokens, components, Storybook, accessibility checks | `[~]` Tasks 1 to 5.2, 8 and 9 done. Task 6 review replaced for this run by "Needs you" (decision 013). |
+| 4 | `kit-ui` | Shared screens and every screen state, sharing, print | `[~]` Spec written, approved under the standing approval |
+| 5 | `lease-check` | Application 1 on the live driver. Live URL: <https://main.d1fslx9m5womam.amplifyapp.com> | `[~]` Spec written, approved under the standing approval |
+| 6 | `inspection-finder` | Application 2 on the live driver. Live URL: <https://main.d2hc4syzeeboag.amplifyapp.com> | `[~]` Spec written, approved under the standing approval |
 | 7 | `add-a-city` | The repeatable add-a-city process with Kiro | `[ ]` |
 | 8 | `infrastructure` | AWS CDK stacks, environments, secrets | `[ ]` |
 | 9 | `warehouse-ingest` | Nightly loading pipeline in Python | `[ ]` |
@@ -78,7 +79,7 @@ Each city follows build-spec section 19 and gets a log in `docs/deployments/<cit
 ## 4. Accounts and cloud
 
 - [ ] Confirm the AWS account and region to use, and that Bedrock model access is enabled.
-- [ ] Two Amplify apps, one per application folder.
+- [x] Two Amplify apps, one per application folder: static apps deployed from this machine (`docs/decisions/014`).
 - [ ] Amazon Location Service key restricted to the apps' domains.
 - [ ] A second AWS account to prove deployment profiles.
 - [ ] Spending alarm in place.

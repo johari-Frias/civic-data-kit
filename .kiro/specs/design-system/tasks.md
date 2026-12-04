@@ -108,25 +108,25 @@ Property-test tasks and accessibility-check tasks are required. Every property t
   - [ ] 7.4 Write decision record `docs/decisions/010` (tokens, themes, typefaces, contrast and the adjusted values, rem sizes, wording, the outline maximum, target size)
     - _Requirements: 2.6, 27.3_
 
-- [ ] 8. Foundation elements
-  - [ ] 8.1 Write `src/icons.tsx` with the designed icons from the reference HTML and the approved new icons
+- [x] 8. Foundation elements
+  - [x] 8.1 Write `src/icons.tsx` with the designed icons from the reference HTML and the approved new icons
     - Unit tests: 24 by 24 view box, no fill, `currentColor` stroke, the stroke widths of design.md, hidden from screen readers unless named.
     - _Requirements: 5.5, 5.6, 5.7_
-  - [ ] 8.2 Write `Page`, `Card`, `Button`, `IconButton`, `TextLink`, `Chip`, `AppMark` and `Notice`, with stories for each variant and state
+  - [x] 8.2 Write `Page`, `Card`, `Button`, `IconButton`, `TextLink`, `Chip`, `AppMark` and `Notice`, with stories for each variant and state
     - _Requirements: 2.7, 5.4, 8.1, 8.3, 8.4, 8.5, 10.4, 10.5_
-  - [ ] 8.3 Write `StatusPill`, with stories
+  - [x] 8.3 Write `StatusPill`, with stories
     - _Requirements: 8.2_
-  - [ ] 8.4 Property test DS7 for status pills; the chip and tag parts join in tasks 12.4 and 14.3
+  - [x] 8.4 Property test DS7 for status pills; the chip and tag parts join in tasks 12.4 and 14.3
     - _Requirements: 8.2_
-  - [ ] 8.5 Write `LanguageSwitch`, `ThemeSwitch` and `Footer`, with stories and `play` tests for the keyboard and the theme change
+  - [x] 8.5 Write `LanguageSwitch`, `ThemeSwitch` and `Footer`, with stories and `play` tests for the keyboard and the theme change
     - _Requirements: 3.2, 3.3, 3.4, 6.8, 23.1, 23.2, 24.1, 24.2, 24.3_
 
-- [ ] 9. Building outline
-  - [ ] 9.1 Write `src/logic/outline-layout.ts` and `src/components/building-outline.tsx` from the geometry in design.md
+- [x] 9. Building outline
+  - [x] 9.1 Write `src/logic/outline-layout.ts` and `src/components/building-outline.tsx` from the geometry in design.md
     - _Requirements: 7.1, 7.2, 7.4, 7.6, 7.7_
-  - [ ] 9.2 Property test DS6: markers, cells, order, text alternative, same markup for the same count
+  - [x] 9.2 Property test DS6: markers, cells, order, text alternative, same markup for the same count
     - _Requirements: 7.2, 7.3, 7.4, 7.5, 7.6_
-  - [ ] 9.3 Stories: home; report with 0, 1, 3, 8, 9 and 250 open, on the page and on a card
+  - [x] 9.3 Stories: home; report with 0, 1, 3, 8, 9 and 250 open, on the page and on a card
     - _Requirements: 25.1_
 
 - [ ] 10. Search card

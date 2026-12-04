@@ -132,3 +132,16 @@
   --spacing-screen: 1.25rem;
   --spacing-column: 24.375rem; /* 390 px: the page column */
 }
+
+/* Two type styles share their names with colour tokens: `text-card` and `text-link` resolve to the colours `card` and
+   `link`, so Tailwind never reaches the sizes. These utilities apply the theme variables --text-card and --text-link
+   (design.md "Type, shape and spacing"), with the same fallbacks Tailwind's own text utilities use. */
+@utility type-card {
+  font-size: --theme(--text-card);
+  line-height: var(--tw-leading, --theme(--text-card--line-height));
+  font-weight: var(--tw-font-weight, --theme(--text-card--font-weight));
+}
+@utility type-link {
+  font-size: --theme(--text-link);
+  font-weight: var(--tw-font-weight, --theme(--text-link--font-weight));
+}
