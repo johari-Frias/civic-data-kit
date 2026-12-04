@@ -1,9 +1,9 @@
 {
-  "recordedAt": "2026-12-04T05:19:41.644Z",
-  "mapping": "cities/nyc/housing-complaints.mapping.json",
+  "recordedAt": "2026-12-04T07:44:46.280Z",
+  "mapping": "cities/nyc/housing-violations.mapping.json",
   "request": {
     "method": "GET",
-    "url": "https://data.cityofnewyork.us/api/views/ygpa-z7cr/columns.json"
+    "url": "https://data.cityofnewyork.us/api/views/wvxf-dwi5/columns.json"
   },
   "response": {
     "status": 200,
@@ -12,43 +12,68 @@
     },
     "body": [
       {
-        "fieldName": "received_date",
-        "name": "Received Date",
-        "dataTypeName": "calendar_date"
-      },
-      {
-        "fieldName": "problem_id",
-        "name": "Problem ID",
+        "fieldName": "violationid",
+        "name": "ViolationID",
         "dataTypeName": "number"
       },
       {
-        "fieldName": "complaint_id",
-        "name": "Complaint ID",
+        "fieldName": "buildingid",
+        "name": "BuildingID",
         "dataTypeName": "number"
       },
       {
-        "fieldName": "building_id",
-        "name": "Building ID",
+        "fieldName": "registrationid",
+        "name": "RegistrationID",
         "dataTypeName": "number"
       },
       {
-        "fieldName": "borough",
+        "fieldName": "boroid",
+        "name": "BoroID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "boro",
         "name": "Borough",
         "dataTypeName": "text"
       },
       {
-        "fieldName": "house_number",
-        "name": "House Number",
+        "fieldName": "housenumber",
+        "name": "HouseNumber",
         "dataTypeName": "text"
       },
       {
-        "fieldName": "street_name",
-        "name": "Street Name",
+        "fieldName": "lowhousenumber",
+        "name": "LowHouseNumber",
         "dataTypeName": "text"
       },
       {
-        "fieldName": "post_code",
-        "name": "Post Code",
+        "fieldName": "highhousenumber",
+        "name": "HighHouseNumber",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "streetname",
+        "name": "StreetName",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "streetcode",
+        "name": "StreetCode",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "zip",
+        "name": "Postcode",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "apartment",
+        "name": "Apartment",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "story",
+        "name": "Story",
         "dataTypeName": "text"
       },
       {
@@ -62,114 +87,129 @@
         "dataTypeName": "number"
       },
       {
-        "fieldName": "apartment",
-        "name": "Apartment",
+        "fieldName": "class",
+        "name": "Class",
         "dataTypeName": "text"
       },
       {
-        "fieldName": "community_board",
-        "name": "Community Board",
+        "fieldName": "inspectiondate",
+        "name": "InspectionDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "approveddate",
+        "name": "ApprovedDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "originalcertifybydate",
+        "name": "OriginalCertifyByDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "originalcorrectbydate",
+        "name": "OriginalCorrectByDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "newcertifybydate",
+        "name": "NewCertifyByDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "newcorrectbydate",
+        "name": "NewCorrectByDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "certifieddate",
+        "name": "CertifiedDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "ordernumber",
+        "name": "OrderNumber",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "novid",
+        "name": "NOVID",
         "dataTypeName": "number"
       },
       {
-        "fieldName": "unit_type",
-        "name": "Unit Type",
+        "fieldName": "novdescription",
+        "name": "NOVDescription",
         "dataTypeName": "text"
       },
       {
-        "fieldName": "space_type",
-        "name": "Space Type",
-        "dataTypeName": "text"
-      },
-      {
-        "fieldName": "type",
-        "name": "Type",
-        "dataTypeName": "text"
-      },
-      {
-        "fieldName": "major_category",
-        "name": "Major Category",
-        "dataTypeName": "text"
-      },
-      {
-        "fieldName": "minor_category",
-        "name": "Minor Category",
-        "dataTypeName": "text"
-      },
-      {
-        "fieldName": "problem_code",
-        "name": "Problem Code",
-        "dataTypeName": "text"
-      },
-      {
-        "fieldName": "complaint_status",
-        "name": "Complaint Status",
-        "dataTypeName": "text"
-      },
-      {
-        "fieldName": "complaint_status_date",
-        "name": "Complaint Status Date",
+        "fieldName": "novissueddate",
+        "name": "NOVIssuedDate",
         "dataTypeName": "calendar_date"
       },
       {
-        "fieldName": "problem_status",
-        "name": "Problem Status",
+        "fieldName": "currentstatusid",
+        "name": "CurrentStatusID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "currentstatus",
+        "name": "CurrentStatus",
         "dataTypeName": "text"
       },
       {
-        "fieldName": "problem_status_date",
-        "name": "Problem Status Date",
+        "fieldName": "currentstatusdate",
+        "name": "CurrentStatusDate",
         "dataTypeName": "calendar_date"
       },
       {
-        "fieldName": "status_description",
-        "name": "Status Description",
+        "fieldName": "novtype",
+        "name": "NovType",
         "dataTypeName": "text"
       },
       {
-        "fieldName": "problem_duplicate_flag",
-        "name": "Problem Duplicate Flag",
+        "fieldName": "violationstatus",
+        "name": "ViolationStatus",
         "dataTypeName": "text"
       },
       {
-        "fieldName": "complaint_anonymous_flag",
-        "name": "Complaint Anonymous Flag",
-        "dataTypeName": "text"
-      },
-      {
-        "fieldName": "unique_key",
-        "name": "Unique Key",
+        "fieldName": "rentimpairing",
+        "name": "RentImpairing",
         "dataTypeName": "text"
       },
       {
         "fieldName": "latitude",
         "name": "Latitude",
-        "dataTypeName": "number"
+        "dataTypeName": "text"
       },
       {
         "fieldName": "longitude",
         "name": "Longitude",
-        "dataTypeName": "number"
+        "dataTypeName": "text"
       },
       {
-        "fieldName": "council_district",
-        "name": "Council District",
-        "dataTypeName": "number"
+        "fieldName": "communityboard",
+        "name": "CommunityBoard",
+        "dataTypeName": "text"
       },
       {
-        "fieldName": "census_tract",
-        "name": "Census Tract",
-        "dataTypeName": "number"
+        "fieldName": "councildistrict",
+        "name": "CouncilDistrict",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "censustract",
+        "name": "CensusTract",
+        "dataTypeName": "text"
       },
       {
         "fieldName": "bin",
         "name": "BIN",
-        "dataTypeName": "number"
+        "dataTypeName": "text"
       },
       {
         "fieldName": "bbl",
         "name": "BBL",
-        "dataTypeName": "number"
+        "dataTypeName": "text"
       },
       {
         "fieldName": "nta",

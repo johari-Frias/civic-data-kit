@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-04T05:25:25.708Z",
+  "recordedAt": "2026-12-04T07:47:14.373Z",
   "recordings": [
     {
       "file": "001.json",
@@ -11,10 +11,6 @@
     },
     {
       "file": "003.json",
-      "mapping": "cities/nyc/restaurant-inspections.mapping.json"
-    },
-    {
-      "file": "004.json",
       "mapping": "cities/nyc/restaurant-inspections.mapping.json"
     }
   ]

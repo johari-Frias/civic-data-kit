@@ -1,9 +1,9 @@
 {
-  "recordedAt": "2026-12-04T05:22:30.945Z",
+  "recordedAt": "2026-12-04T07:34:20.583Z",
   "mapping": "cities/chicago/food-inspections.mapping.json",
   "request": {
     "method": "GET",
-    "url": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?%24select=address%2Cdba_name%2Clicense_%2Czip&%24where=%28starts_with%28upper%28address%29%2C+%27AMERICANO+1816%27%29+OR+starts_with%28upper%28dba_name%29%2C+%27AMERICANO+1816%27%29%29&%24group=address%2Cdba_name%2Clicense_%2Czip&%24order=address%2Cdba_name%2Clicense_%2Czip&%24limit=8"
+    "url": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?%24select=address%2Caka_name%2Cdba_name%2Clicense_%2Czip&%24where=%28starts_with%28upper%28address%29%2C+%27AMERICANO+1816%27%29+OR+%28starts_with%28upper%28aka_name%29%2C+%27AMERICANO+1816%27%29+OR+starts_with%28upper%28dba_name%29%2C+%27AMERICANO+1816%27%29%29%29&%24group=address%2Caka_name%2Cdba_name%2Clicense_%2Czip&%24order=address%2Caka_name%2Cdba_name%2Clicense_%2Czip&%24limit=8"
   },
   "response": {
     "status": 200,
@@ -14,30 +14,35 @@
     "body": [
       {
         "address": "1800 N LINCOLN AVE",
+        "aka_name": "AMERICANO 1816",
         "dba_name": "AMERICANO 1816",
         "license_": "2939260",
         "zip": "60614"
       },
       {
         "address": "1800 N LINCOLN AVE ",
+        "aka_name": "AMERICANO 1816",
         "dba_name": "AMERICANO 1816",
         "license_": "2939260",
         "zip": "60614"
       },
       {
         "address": "1800 N LINCOLN AVE ",
+        "aka_name": "AMERICANO 1816",
         "dba_name": "AMERICANO 1816",
         "license_": "2939261",
         "zip": "60614"
       },
       {
         "address": "1800 N LINCOLN AVE ",
+        "aka_name": "AMERICANO 1816",
         "dba_name": "AMERICANO 1816",
         "license_": "2939262",
         "zip": "60614"
       },
       {
         "address": "1800 N LINCOLN AVE ",
+        "aka_name": "AMERICANO 1816",
         "dba_name": "AMERICANO 1816",
         "license_": "2939263",
         "zip": "60614"

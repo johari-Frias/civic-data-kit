@@ -52,6 +52,7 @@ const OUTCOMES: Record<PortalType, Outcome[]> = {
 
 /** The problem each failing outcome reports. */
 const PROBLEM: Partial<Record<Outcome, string>> = {
+  "meta-fails": "server-error",
   unreachable: "unreachable",
   timeout: "timeout",
   throttled: "throttled",
@@ -76,7 +77,8 @@ const NOT_FOUND: Record<PortalType, Injection> = {
   arcgis: { status: 200, body: { error: { code: 400, message: "fake: not found", details: ["The requested layer (layerId: 0) was not found."] } } },
 };
 
-function injectionFor(outcome: Outcome, portal: PortalType, request: FakeRequest): Injection | undefined {
+/** `ordinal` counts the dataset's requests of `request.kind`, from 1. */
+function injectionFor(outcome: Outcome, portal: PortalType, request: FakeRequest, ordinal: number): Injection | undefined {
   switch (outcome) {
     case "throttled":
       return { status: 429, headers: { "retry-after": "999" }, text: "" };
@@ -91,7 +93,11 @@ function injectionFor(outcome: Outcome, portal: PortalType, request: FakeRequest
     case "paging-inconsistent":
       return request.kind.endsWith(":rows") ? { repeatInPage: true } : undefined;
     case "meta-fails": {
-      const meta = request.kind === "socrata:view" || request.kind === "arcgis:count" || (request.kind === "ckan:fields" && request.url.searchParams.get("fields") === "_id");
+      // The update-time requests of the driver's metadata read, which asks for no row count (Bugfix live-driver-row-count),
+      // on each of its attempts: every Socrata view document, the first CKAN resource_show requests, and the ArcGIS layer
+      // documents after the column list's. The row read's later version checks answer.
+      const attempts = INTERACTIVE_RETRY.maxAttempts;
+      const meta = request.kind === "socrata:view" || (request.kind === "ckan:resource" && ordinal <= attempts) || (request.kind === "arcgis:layer" && ordinal > 1 && ordinal <= 1 + attempts);
       return meta ? { status: 500, text: "fake: busy" } : undefined;
     }
     default:
@@ -145,7 +151,12 @@ describe("Property PA8: fallback is total and honest", () => {
               t.update((t.rows()[0] as StoredRow).key, {});
             }
           };
-          const inject = (request: FakeRequest) => injectionFor(d.outcome, d.portal, request);
+          const kinds = new Map<string, number>();
+          const inject = (request: FakeRequest) => {
+            const ordinal = (kinds.get(request.kind) ?? 0) + 1;
+            kinds.set(request.kind, ordinal);
+            return injectionFor(d.outcome, d.portal, request, ordinal);
+          };
           const fake =
             d.portal === "socrata"
               ? fakeSocrata({ table: served, inject })

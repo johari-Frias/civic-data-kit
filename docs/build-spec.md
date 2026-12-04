@@ -405,7 +405,8 @@ Place:
 - `idScheme` is a short name for the identifier, such as `camis` or `hpd-building`. It uses lower-case letters, digits and single hyphens. `addr` is kept for address-based IDs.
 - `idField` is the column that holds the identifier.
 - `officialIds` is optional. It maps a name to a column for each other identifier the city publishes. The values are copied into `Place.officialIds`.
-- The place ID is `{city}:{idScheme}:{value}`. When `idField` is empty in a row, the place ID is `{city}:addr:{normalisedAddress}`. A row with neither is rejected with the reason `no-place`.
+- `emptyIdValues` is optional. It lists values of `idField` that mean the row has no identifier, such as `["0"]` for Chicago's food licences. Values are compared trimmed and without regard to case. The list holds at least one value, none empty, and no two the same once compared that way. The key concerns the place only: other uses of the column read it as published (C49, `docs/decisions/018-empty-identifier-values.md`).
+- The place ID is `{city}:{idScheme}:{value}`. When `idField` is empty in a row, or holds one of the `emptyIdValues`, the place ID is `{city}:addr:{normalisedAddress}`. A row with neither is rejected with the reason `no-place`.
 
 Field references. Each entry in `fields` takes one of three forms:
 
@@ -587,13 +588,16 @@ interface SearchQuery {
 
 interface PortalAdapter {
   listColumns(source: Source): Promise<Column[]>;
-  getDatasetMeta(source: Source): Promise<{ updatedAt?: string; rowCount?: number }>;
+  // options default to { rowCount: true }
+  getDatasetMeta(source: Source, options?: { rowCount?: boolean }): Promise<{ updatedAt?: string; rowCount?: number }>;
   fetchRows(source: Source, query: RowQuery): AsyncIterable<RawRow[]>;
   searchAddresses(source: Source, query: SearchQuery): Promise<AddressHit[]>;
 }
 ```
 
 One adapter per portal type. Nothing outside `skeleton/adapters` knows which portal a city uses.
+
+`getDatasetMeta` reads the update time, and the exact row count unless `options.rowCount` is `false`. The count takes its own full-table request, which can take minutes on a large dataset, so with `rowCount: false` no count request is made and `rowCount` is absent. A failed update-time request fails the call. A failed count request only leaves `rowCount` out. The live driver asks with `rowCount: false` (C48, Bugfix spec `live-driver-row-count`).
 
 An adapter cannot know which columns hold an address unless it is told, and it must never search every column (section 7.1). So the search query names the mapping's address reference and, for business datasets, its trade-name reference. Inspection Finder searches by business name through the same method. The adapters have no "near me" query: spec 11 (`search-and-geocode`) designs it.
 

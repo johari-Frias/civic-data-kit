@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-04T05:20:02.399Z",
+  "recordedAt": "2026-12-04T07:45:06.040Z",
   "recordings": [
     {
       "file": "001.json",
@@ -23,18 +23,6 @@
     },
     {
       "file": "006.json",
-      "mapping": "cities/chicago/building-violations.mapping.json"
-    },
-    {
-      "file": "007.json",
-      "mapping": "cities/chicago/building-violations.mapping.json"
-    },
-    {
-      "file": "008.json",
-      "mapping": "cities/chicago/building-violations.mapping.json"
-    },
-    {
-      "file": "009.json",
       "mapping": "cities/chicago/building-violations.mapping.json"
     }
   ]

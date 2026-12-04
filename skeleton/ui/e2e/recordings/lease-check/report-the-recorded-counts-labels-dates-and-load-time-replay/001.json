@@ -1,0 +1,181 @@
+{
+  "recordedAt": "2026-12-04T07:44:21.586Z",
+  "mapping": "cities/nyc/housing-complaints.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/api/views/ygpa-z7cr/columns.json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": [
+      {
+        "fieldName": "received_date",
+        "name": "Received Date",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "problem_id",
+        "name": "Problem ID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "complaint_id",
+        "name": "Complaint ID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "building_id",
+        "name": "Building ID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "borough",
+        "name": "Borough",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "house_number",
+        "name": "House Number",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "street_name",
+        "name": "Street Name",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "post_code",
+        "name": "Post Code",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "block",
+        "name": "Block",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "lot",
+        "name": "Lot",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "apartment",
+        "name": "Apartment",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "community_board",
+        "name": "Community Board",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "unit_type",
+        "name": "Unit Type",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "space_type",
+        "name": "Space Type",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "type",
+        "name": "Type",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "major_category",
+        "name": "Major Category",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "minor_category",
+        "name": "Minor Category",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "problem_code",
+        "name": "Problem Code",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "complaint_status",
+        "name": "Complaint Status",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "complaint_status_date",
+        "name": "Complaint Status Date",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "problem_status",
+        "name": "Problem Status",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "problem_status_date",
+        "name": "Problem Status Date",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "status_description",
+        "name": "Status Description",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "problem_duplicate_flag",
+        "name": "Problem Duplicate Flag",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "complaint_anonymous_flag",
+        "name": "Complaint Anonymous Flag",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "unique_key",
+        "name": "Unique Key",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "latitude",
+        "name": "Latitude",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "longitude",
+        "name": "Longitude",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "council_district",
+        "name": "Council District",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "census_tract",
+        "name": "Census Tract",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "bin",
+        "name": "BIN",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "bbl",
+        "name": "BBL",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "nta",
+        "name": "NTA",
+        "dataTypeName": "text"
+      }
+    ]
+  }
+}

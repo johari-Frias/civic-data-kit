@@ -1,9 +1,9 @@
 {
-  "recordedAt": "2026-12-04T05:22:30.945Z",
+  "recordedAt": "2026-12-04T07:34:20.583Z",
   "mapping": "cities/chicago/food-inspections.mapping.json",
   "request": {
     "method": "GET",
-    "url": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?%24select=count%28*%29+AS+n"
+    "url": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?%24select=address%2Caka_name%2Cdba_name%2Cinspection_date%2Cinspection_id%2Clatitude%2Clicense_%2Clongitude%2Cresults%2Czip%2C%3Aid&%24where=license_+%3D+%272939260%27&%24order=%3Aid&%24limit=1000&%24offset=0"
   },
   "response": {
     "status": 200,
@@ -13,7 +13,134 @@
     },
     "body": [
       {
-        "n": "319170"
+        "address": "1800 N LINCOLN AVE ",
+        "aka_name": "AMERICANO 1816",
+        "dba_name": "AMERICANO 1816",
+        "inspection_date": "2024-08-02T00:00:00.000",
+        "inspection_id": "2598506",
+        "latitude": "41.91549678752247",
+        "license_": "2939260",
+        "longitude": "-87.63431440711459",
+        "results": "Pass",
+        "zip": "60614",
+        ":id": "row-xhn5.mn99~srq5"
+      },
+      {
+        "address": "1800 N LINCOLN AVE ",
+        "aka_name": "AMERICANO 1816",
+        "dba_name": "AMERICANO 1816",
+        "inspection_date": "2024-07-26T00:00:00.000",
+        "inspection_id": "2598105",
+        "latitude": "41.91549678752247",
+        "license_": "2939260",
+        "longitude": "-87.63431440711459",
+        "results": "Fail",
+        "zip": "60614",
+        ":id": "row-np9w-xq8h.nwhc"
+      },
+      {
+        "address": "1800 N LINCOLN AVE",
+        "aka_name": "AMERICANO 1816",
+        "dba_name": "AMERICANO 1816",
+        "inspection_date": "2024-01-17T00:00:00.000",
+        "inspection_id": "2588086",
+        "latitude": "41.91549678752247",
+        "license_": "2939260",
+        "longitude": "-87.63431440711459",
+        "results": "Pass",
+        "zip": "60614",
+        ":id": "row-x7xa-m9m8~macd"
+      },
+      {
+        "address": "1800 N LINCOLN AVE ",
+        "aka_name": "AMERICANO 1816",
+        "dba_name": "AMERICANO 1816",
+        "inspection_date": "2023-11-28T00:00:00.000",
+        "inspection_id": "2585833",
+        "latitude": "41.91549678752247",
+        "license_": "2939260",
+        "longitude": "-87.63431440711459",
+        "results": "Not Ready",
+        "zip": "60614",
+        ":id": "row-gbjh_3rqy_nksp"
+      },
+      {
+        "address": "1800 N LINCOLN AVE",
+        "aka_name": "AMERICANO 1816",
+        "dba_name": "AMERICANO 1816",
+        "inspection_date": "2025-06-24T00:00:00.000",
+        "inspection_id": "2619549",
+        "latitude": "41.91549678752247",
+        "license_": "2939260",
+        "longitude": "-87.63431440711459",
+        "results": "Pass",
+        "zip": "60614",
+        ":id": "row-rdyn.rg9w~qzwm"
+      },
+      {
+        "address": "1800 N LINCOLN AVE",
+        "aka_name": "AMERICANO 1816",
+        "dba_name": "AMERICANO 1816",
+        "inspection_date": "2025-11-17T00:00:00.000",
+        "inspection_id": "2627163",
+        "latitude": "41.91549678752247",
+        "license_": "2939260",
+        "longitude": "-87.63431440711459",
+        "results": "No Entry",
+        "zip": "60614",
+        ":id": "row-bc5b-fieg_s8we"
+      },
+      {
+        "address": "1800 N LINCOLN AVE",
+        "aka_name": "AMERICANO 1816",
+        "dba_name": "AMERICANO 1816",
+        "inspection_date": "2025-12-01T00:00:00.000",
+        "inspection_id": "2627783",
+        "latitude": "41.91549678752247",
+        "license_": "2939260",
+        "longitude": "-87.63431440711459",
+        "results": "Pass",
+        "zip": "60614",
+        ":id": "row-u563_m9dr_5nbp"
+      },
+      {
+        "address": "1800 N LINCOLN AVE",
+        "aka_name": "AMERICANO 1816",
+        "dba_name": "AMERICANO 1816",
+        "inspection_date": "2026-01-15T00:00:00.000",
+        "inspection_id": "2629781",
+        "latitude": "41.91549678752247",
+        "license_": "2939260",
+        "longitude": "-87.63431440711459",
+        "results": "Pass",
+        "zip": "60614",
+        ":id": "row-ku95_ifm4-wf24"
+      },
+      {
+        "address": "1800 N LINCOLN AVE",
+        "aka_name": "AMERICANO 1816",
+        "dba_name": "AMERICANO 1816",
+        "inspection_date": "2025-06-17T00:00:00.000",
+        "inspection_id": "2619267",
+        "latitude": "41.91549678752247",
+        "license_": "2939260",
+        "longitude": "-87.63431440711459",
+        "results": "Fail",
+        "zip": "60614",
+        ":id": "row-zkgv~kn2e~8eqe"
+      },
+      {
+        "address": "1800 N LINCOLN AVE",
+        "aka_name": "AMERICANO 1816",
+        "dba_name": "AMERICANO 1816",
+        "inspection_date": "2026-11-30T00:00:00.000",
+        "inspection_id": "2647374",
+        "latitude": "41.91549678752247",
+        "license_": "2939260",
+        "longitude": "-87.63431440711459",
+        "results": "Pass w/ Conditions",
+        "zip": "60614",
+        ":id": "row-kyh6_timv_v482"
       }
     ]
   }

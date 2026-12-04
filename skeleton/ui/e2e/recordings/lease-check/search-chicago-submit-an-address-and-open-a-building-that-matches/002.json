@@ -1,19 +1,21 @@
 {
-  "recordedAt": "2026-12-04T05:20:02.399Z",
+  "recordedAt": "2026-12-04T07:45:06.040Z",
   "mapping": "cities/chicago/building-violations.mapping.json",
   "request": {
     "method": "GET",
     "url": "https://data.cityofchicago.org/resource/22u3-xenr.json?%24select=address%2Cproperty_group&%24where=starts_with%28upper%28address%29%2C+%274335+W+MAYPOLE%27%29&%24group=address%2Cproperty_group&%24order=address%2Cproperty_group&%24limit=8"
   },
   "response": {
-    "status": 503,
+    "status": 200,
     "headers": {
-      "content-type": "application/json;charset=utf-8"
+      "content-type": "application/json;charset=utf-8",
+      "last-modified": "Thu, 03 Dec 2026 07:54:40 GMT"
     },
-    "body": {
-      "message": "Service unavailable",
-      "errorCode": "service-unavailable",
-      "data": {}
-    }
+    "body": [
+      {
+        "address": "4335 W MAYPOLE AVE",
+        "property_group": "1504"
+      }
+    ]
   }
 }

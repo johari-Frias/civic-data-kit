@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-04T05:22:30.945Z",
+  "recordedAt": "2026-12-04T07:34:20.583Z",
   "recordings": [
     {
       "file": "001.json",
@@ -19,10 +19,6 @@
     },
     {
       "file": "005.json",
-      "mapping": "cities/chicago/food-inspections.mapping.json"
-    },
-    {
-      "file": "006.json",
       "mapping": "cities/chicago/food-inspections.mapping.json"
     }
   ]

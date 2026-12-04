@@ -48,7 +48,8 @@ test("a building report in Chicago: the disclaimer, Method and sources, and Chic
   await axe();
 });
 
-// New York's report from its snapshot: its portal did not answer its full-table counts while recording (data.ts).
+// New York's report from its snapshot, with every portal request aborted (written when New York's portal did not answer
+// the full-table counts the live driver then asked for; Kiro log, lease-check task 6.1 and live-driver-row-count).
 test.describe("New York", () => {
   test.use({ fault: "abort", fixedTime: "2026-11-27T12:00:00.000Z" });
 

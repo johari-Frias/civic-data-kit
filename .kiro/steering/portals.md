@@ -52,12 +52,14 @@ interface SearchQuery {
 
 interface PortalAdapter {
   listColumns(source: Source): Promise<Column[]>;
-  getDatasetMeta(source: Source): Promise<{ updatedAt?: string; rowCount?: number }>;
+  // options default to { rowCount: true }
+  getDatasetMeta(source: Source, options?: { rowCount?: boolean }): Promise<{ updatedAt?: string; rowCount?: number }>;
   fetchRows(source: Source, query: RowQuery): AsyncIterable<RawRow[]>;
   searchAddresses(source: Source, query: SearchQuery): Promise<AddressHit[]>;
 }
 ```
 
+- `getDatasetMeta` with `{ rowCount: false }` makes no count request and gives no `rowCount`. The count is a full-table request that New York's portal took 37 s to more than 200 s to answer. A failed count only leaves `rowCount` out; a failed update-time request fails the call (C48).
 - One adapter per portal type: socrata, ckan, arcgis.
 - Nothing outside `skeleton/adapters` knows which portal a city uses. Only `skeleton/adapters/src/adapters.ts` chooses behaviour by `source.portal`.
 - The adapters have no "near me" query. Spec 11 (`search-and-geocode`) designs it.
@@ -67,6 +69,7 @@ interface PortalAdapter {
 - Queries the portal directly through the adapter. Works with no back end.
 - It is the free path for anyone who forks the kit, and the fallback for deployed apps.
 - It joins a place's datasets only where they share the identifier scheme in the place ID, or, for an `addr:` place, where a search hit supplies the matching column values. It never joins through `officialIds`.
+- It reads each dataset's metadata with `getDatasetMeta(source, { rowCount: false })`: it needs only the update time.
 - Requests time out after 15 seconds and are retried once. `pnpm snapshot:save` and `pnpm fixtures:record` use the batch retry policy.
 - If the portal fails, it serves the newest snapshot in `cities/<city>/snapshots/` with a visible "snapshot from {date}" label (build-spec section 6.5).
 - A dataset it cannot join, or cannot read and has no usable snapshot for, is not covered, and the report is incomplete. So is a dataset whose snapshot does not hold the place. An incomplete report never says that no records were found.

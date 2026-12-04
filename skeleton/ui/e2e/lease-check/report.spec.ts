@@ -9,7 +9,7 @@
 import type { Page } from "@playwright/test";
 import { en } from "../../src/messages/en";
 import { expect, test, type PortalControl } from "../fixtures";
-import { leaseMessages as lc, notLeaseCheckData, NYC_REPORT_JOURNEY, openNycReportThroughSearch, PLACES, portalRequestCount, reportPath } from "./data";
+import { leaseMessages as lc, notLeaseCheckData, PLACES, portalRequestCount, reportPath } from "./data";
 
 const PORTAL = { timeout: 45_000 };
 
@@ -119,12 +119,10 @@ const NYC_DATASETS = [
 ];
 const CHICAGO_DATASETS = [{ key: "building-violations", name: "Chicago violation records" }];
 
-// New York opens its report through search and replays that journey's recordings (data.ts, NYC_REPORT_JOURNEY).
 test.describe("New York", () => {
-  test.use({ journey: NYC_REPORT_JOURNEY });
 
   test("a building with open and closed records in both datasets", async ({ page, axe, portal }) => {
-    const shown = await openAndCheck(page, axe, portal, PLACES.nycBoth, NYC_DATASETS, () => openNycReportThroughSearch(page));
+    const shown = await openAndCheck(page, axe, portal, PLACES.nycBoth, NYC_DATASETS);
     expect(shown.pills.open).toBeGreaterThan(0);
     expect(shown.pills.closed).toBeGreaterThan(0);
     // each New York severity row names the city's own labels
@@ -132,7 +130,7 @@ test.describe("New York", () => {
   });
 
   test("the recorded counts, labels, dates and load time @replay", async ({ page, axe, portal }) => {
-    const shown = await openAndCheck(page, axe, portal, PLACES.nycBoth, NYC_DATASETS, () => openNycReportThroughSearch(page));
+    const shown = await openAndCheck(page, axe, portal, PLACES.nycBoth, NYC_DATASETS);
     expect(shown.pills).toEqual({ open: 3, closed: 16, other: 0 });
     expect(shown.severityRows.map((r) => [r.severity, r.label, r.open, r.closed])).toEqual([
       ["high", "HighCity's label: C", 0, 3],

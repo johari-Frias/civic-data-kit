@@ -104,21 +104,6 @@ export async function openHome(page: Page, path = "/"): Promise<void> {
   await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
 }
 
-/**
- * The journey whose recordings hold New York's report of `PLACES.nycBoth` with every answer the live driver asks for.
- * While recording on 4 December 2026, New York's portal did not answer the driver's full-table `count(*)` within its
- * 15 seconds (58 s to more than 200 s by hand), so later recordings of that report lack them; this one has them.
- * Journeys that show that report open it the same way, through search, and replay these recordings.
- */
-export const NYC_REPORT_JOURNEY = "search-new-york-pick-the-city-type-an-address-and-choose-the-suggestion";
-
-/** Opens New York's report of `PLACES.nycBoth` through Home, as the journey `NYC_REPORT_JOURNEY` does. */
-export async function openNycReportThroughSearch(page: Page): Promise<void> {
-  await openHome(page, "/?city=nyc");
-  await addressBox(page).fill(PLACES.nycBoth.typed);
-  await suggestion(page, PLACES.nycBoth.placeId).click({ timeout: 45_000 });
-}
-
 /** Chooses a city by its key with the city picker. */
 export async function pickCity(page: Page, cityKey: string): Promise<void> {
   await cityPicker(page).click();

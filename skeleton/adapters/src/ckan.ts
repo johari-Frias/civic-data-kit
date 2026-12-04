@@ -7,7 +7,7 @@
 import { CkanSourceSchema, type CkanSource, type Column } from "@civic-data-kit/core";
 import { z } from "zod";
 import { ckanType } from "./column-types";
-import { PortalError } from "./errors";
+import { optionalCount, PortalError } from "./errors";
 import { getJson, MetadataCache, type JsonRequest, type JsonResponse, type PortalFailure, type ResolvedContext } from "./http";
 import { pageSizeFor, readPages, type Page } from "./paging";
 import { allowedColumns, sourceOfForm, toRawRow, validateRowQuery, validateSearchQuery, type ErrorPlace } from "./rows";
@@ -151,17 +151,21 @@ export function ckanAdapter(context: ResolvedContext): PortalAdapter {
   return {
     listColumns: async (s) => listColumns(source(s)),
 
-    async getDatasetMeta(s): Promise<DatasetMeta> {
+    async getDatasetMeta(s, options): Promise<DatasetMeta> {
       const src = source(s);
-      const [lastModified, count] = await Promise.all([
-        readLastModified(src),
-        get(actionUrl(src, "datastore_search", { resource_id: src.resourceId, limit: "0", fields: ROW_ID }), CountSchema),
-      ]);
+      /** The exact total; undefined when CKAN gives none or only an estimate. */
+      const readTotal = async (): Promise<number | undefined> => {
+        const { total, total_was_estimated: estimated } = (await get(actionUrl(src, "datastore_search", { resource_id: src.resourceId, limit: "0", fields: ROW_ID }), CountSchema)).body.result;
+        return total !== null && total !== undefined && estimated !== true ? total : undefined;
+      };
+      // Each request settles on its own, so a failed count never drops the update time (C48).
+      const [lastModified, count] = await Promise.allSettled([readLastModified(src), optionalCount(options?.rowCount !== false, readTotal)]);
+      if (lastModified.status === "rejected") throw lastModified.reason;
+      if (count.status === "rejected") throw count.reason;
       const meta: DatasetMeta = {};
-      const updatedAt = lastModified === undefined ? undefined : ckanTimeAsUtc(lastModified);
+      const updatedAt = lastModified.value === undefined ? undefined : ckanTimeAsUtc(lastModified.value);
       if (updatedAt !== undefined) meta.updatedAt = updatedAt;
-      const { total, total_was_estimated: estimated } = count.body.result;
-      if (total !== null && total !== undefined && estimated !== true) meta.rowCount = total;
+      if (count.value !== undefined) meta.rowCount = count.value;
       return meta;
     },
 

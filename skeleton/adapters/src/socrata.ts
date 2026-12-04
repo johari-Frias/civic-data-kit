@@ -1,12 +1,13 @@
 /**
  * The Socrata adapter (design.md, "Socrata adapter"). Rows come from SODA 2.1 `/resource/{id}.json`, which answers
  * cross-origin requests without a token (V10, decision 7). Column lists come from `/api/views/{id}/columns.json`
- * and the update time from `/api/views/{id}.json` (V11, V12). `$q` is never used (C19).
+ * and the update time from `/api/views/{id}.json` (V11, V12). The row count, when asked for, is a full-table
+ * `$select=count(*) AS n` (C48). `$q` is never used (C19).
  */
 import { SocrataSourceSchema, type Column, type SocrataSource } from "@civic-data-kit/core";
 import { z } from "zod";
 import { socrataType } from "./column-types";
-import { PortalError } from "./errors";
+import { optionalCount, PortalError } from "./errors";
 import { getJson, MetadataCache, type JsonRequest, type JsonResponse, type PortalFailure, type ResolvedContext } from "./http";
 import { pageSizeFor, readPages, type Page } from "./paging";
 import { allowedColumns, sourceOfForm, toRawRow, validateRowQuery, validateSearchQuery, type ErrorPlace } from "./rows";
@@ -109,12 +110,18 @@ export function socrataAdapter(context: ResolvedContext): PortalAdapter {
   return {
     listColumns: async (s) => listColumns(source(s)),
 
-    async getDatasetMeta(s): Promise<DatasetMeta> {
+    async getDatasetMeta(s, options): Promise<DatasetMeta> {
       const src = source(s);
-      const [updated, count] = await Promise.all([readRowsUpdatedAt(src), get(rowsUrl(src, { $select: "count(*) AS n" }), CountSchema)]);
+      // Each request settles on its own, so a failed count never drops the update time (C48).
+      const [updated, count] = await Promise.allSettled([
+        readRowsUpdatedAt(src),
+        optionalCount(options?.rowCount !== false, async () => Number((await get(rowsUrl(src, { $select: "count(*) AS n" }), CountSchema)).body[0].n)),
+      ]);
+      if (updated.status === "rejected") throw updated.reason;
+      if (count.status === "rejected") throw count.reason;
       const meta: DatasetMeta = {};
-      if (updated !== undefined) meta.updatedAt = new Date(updated * 1_000).toISOString();
-      meta.rowCount = Number(count.body[0].n);
+      if (updated.value !== undefined) meta.updatedAt = new Date(updated.value * 1_000).toISOString();
+      if (count.value !== undefined) meta.rowCount = count.value;
       return meta;
     },
 

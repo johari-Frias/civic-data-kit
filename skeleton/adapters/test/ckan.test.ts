@@ -121,6 +121,26 @@ describe("the CKAN adapter, with recordings of data.boston.gov", () => {
     expect(await adapterFor([empty, count]).adapter.getDatasetMeta(BOSTON.source)).toEqual({ rowCount: resultOf(count).total });
   });
 
+  it("reads only resource_show with rowCount false, and gives no rowCount (C48)", async () => {
+    const [resource] = entry("ckan", "boston-violations-meta") as [Fixture, Fixture];
+    const lastModified = resultOf(resource).last_modified as string;
+    const { replay, adapter } = adapterFor([resource]);
+    expect(await adapter.getDatasetMeta(BOSTON.source, { rowCount: false })).toEqual({ updatedAt: `${lastModified.slice(0, 23)}Z` });
+    expect(replay.requests.map((r) => path(r.url))).toEqual(["/api/3/action/resource_show"]);
+  });
+
+  it("keeps the update time and leaves rowCount out when the count fails, and rejects with resource_show's problem when it fails (C48)", async () => {
+    const [resource, count] = entry("ckan", "boston-violations-meta") as [Fixture, Fixture];
+    const lastModified = resultOf(resource).last_modified as string;
+    const failed = adapterFor([resource, withResponse(count, { status: 500, body: {} })]);
+    expect(await failed.adapter.getDatasetMeta(BOSTON.source)).toEqual({ updatedAt: `${lastModified.slice(0, 23)}Z` });
+    expect(failed.replay.requests.filter((r) => path(r.url).endsWith("/datastore_search"))).toHaveLength(2);
+    const notFound = { status: 404, body: { success: false, error: { __type: "Not Found Error", message: "Not found" } } };
+    const down = adapterFor([withResponse(resource, notFound), count]);
+    expect(await rejection(down.adapter.getDatasetMeta(BOSTON.source))).toMatchObject({ code: "not-found", status: 404, endpoint: "https://data.boston.gov/api/3/action/resource_show" });
+    expect(await rejection(down.adapter.getDatasetMeta(BOSTON.source, { rowCount: false }))).toMatchObject({ code: "not-found", status: 404 });
+  });
+
   it("searches a house number and street with datastore_search_sql on the place columns, and parses back to the plan", async () => {
     const fixtures = entry("ckan", "boston-violations-search");
     const { replay, adapter } = adapterFor(fixtures);

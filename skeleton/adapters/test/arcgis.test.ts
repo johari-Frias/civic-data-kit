@@ -165,6 +165,26 @@ describe("the ArcGIS adapter, with recordings of Detroit's Blight Tickets layer"
     expect(replay.requests.map((r) => r.url)).toEqual([`${LAYER}?f=json`, `${QUERY}?where=1%3D1&returnCountOnly=true&f=json`]);
   });
 
+  it("reads only the fresh layer document with rowCount false, and gives no rowCount (C48)", async () => {
+    const [layer] = entry("arcgis", "detroit-blight-meta") as [Fixture, Fixture];
+    const { replay, adapter } = adapterFor([layer]);
+    const editingInfo = bodyOf(layer).editingInfo as { lastEditDate: number };
+    expect(await adapter.getDatasetMeta(DETROIT.source, { rowCount: false })).toEqual({ updatedAt: new Date(editingInfo.lastEditDate).toISOString() });
+    expect(replay.requests.map((r) => r.url)).toEqual([`${LAYER}?f=json`]);
+  });
+
+  it("keeps the update time and leaves rowCount out when the count fails, and rejects when the layer document fails (C48)", async () => {
+    const [layer, count] = entry("arcgis", "detroit-blight-meta") as [Fixture, Fixture];
+    const editingInfo = bodyOf(layer).editingInfo as { lastEditDate: number };
+    const failed = adapterFor([layer, withResponse(count, { status: 500, body: {} })]);
+    expect(await failed.adapter.getDatasetMeta(DETROIT.source)).toEqual({ updatedAt: new Date(editingInfo.lastEditDate).toISOString() });
+    expect(failed.replay.requests.map((r) => isLayer(r.url))).toEqual([true, false, false]);
+    const down = adapterFor([withResponse(layer, { status: 404, body: {} }), count]);
+    expect(await rejection(down.adapter.getDatasetMeta(DETROIT.source))).toMatchObject({ code: "not-found", status: 404, endpoint: LAYER });
+    expect(await rejection(down.adapter.getDatasetMeta(DETROIT.source, { rowCount: false }))).toMatchObject({ code: "not-found", status: 404, endpoint: LAYER });
+    expect(down.replay.requests.every((r) => isLayer(r.url))).toBe(true);
+  });
+
   it("reads the layer document fresh for metadata, while the column list is kept for 15 minutes", async () => {
     let now = Date.parse("2026-11-26T20:00:00.000Z");
     const [layer, count] = entry("arcgis", "detroit-blight-meta") as [Fixture, Fixture];
@@ -257,10 +277,15 @@ describe("the ArcGIS adapter's error objects with HTTP 200 (V40)", () => {
 
   it("retries an error object with code 429 as throttled and one with code 503 as server-error, built from the outcome table", async () => {
     const [layer, count] = entry("arcgis", "detroit-blight-meta") as [Fixture, Fixture];
-    const throttled = withResponse(count, { body: { error: { code: 429, message: "Too many requests", details: [] } } });
-    const t = adapterFor([layer, throttled]);
-    expect(await rejection(t.adapter.getDatasetMeta(DETROIT.source))).toMatchObject({ code: "throttled", status: 200, portalCode: "429", attempts: 2 });
+    const tooMany = { error: { code: 429, message: "Too many requests", details: [] } };
+    const [searchLayer, search] = entry("arcgis", "detroit-blight-search") as [Fixture, Fixture];
+    const t = adapterFor([searchLayer, withResponse(search, { body: tooMany })]);
+    expect(await rejection(t.adapter.searchAddresses(DETROIT.source, searchQueryFor(DETROIT, "260 Schweitzer", 5)))).toMatchObject({ code: "throttled", status: 200, portalCode: "429", attempts: 2 });
     expect(t.replay.requests).toHaveLength(3);
+    // A count throttled on both attempts leaves rowCount out and keeps the update time (C48).
+    const c = adapterFor([layer, withResponse(count, { body: tooMany })]);
+    expect(await c.adapter.getDatasetMeta(DETROIT.source)).toEqual({ updatedAt: new Date((bodyOf(layer).editingInfo as { lastEditDate: number }).lastEditDate).toISOString() });
+    expect(c.replay.requests).toHaveLength(3);
     const unavailable = withResponse(count, { body: { error: { code: 503, message: "", details: [] } } });
     const u = adapterFor([layer, unavailable, count]);
     expect((await u.adapter.getDatasetMeta(DETROIT.source)).rowCount).toBe(bodyOf(count).count);
@@ -305,6 +330,7 @@ describe("the ArcGIS adapter's layer checks, with changed recordings", () => {
         () => collect(adapter.fetchRows(DETROIT.source, rowsQuery())),
         () => adapter.searchAddresses(DETROIT.source, searchQueryFor(DETROIT, "260 Schweitzer", 5)),
         () => adapter.getDatasetMeta(DETROIT.source),
+        () => adapter.getDatasetMeta(DETROIT.source, { rowCount: false }),
       ];
       for (const operation of operations) {
         const error = await rejection(operation());

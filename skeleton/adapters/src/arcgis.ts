@@ -11,7 +11,7 @@
 import { ArcgisSourceSchema, type ArcgisSource, type Column } from "@civic-data-kit/core";
 import { z } from "zod";
 import { arcgisType } from "./column-types";
-import { PortalError } from "./errors";
+import { optionalCount, PortalError } from "./errors";
 import { getJson, MetadataCache, type JsonRequest, type JsonResponse, type PortalFailure, type ResolvedContext } from "./http";
 import { pageSizeFor, readPages, type Page } from "./paging";
 import { allowedColumns, sourceOfForm, toRawRow, validateRowQuery, validateSearchQuery, type ErrorPlace } from "./rows";
@@ -218,14 +218,15 @@ export function arcgisAdapter(context: ResolvedContext): PortalAdapter {
       return (await layerOf(source(s))).columns.map((c) => ({ ...c }));
     },
 
-    async getDatasetMeta(s): Promise<DatasetMeta> {
+    async getDatasetMeta(s, options): Promise<DatasetMeta> {
       const src = source(s);
       const layer = await freshLayer(src);
       requireUtc(src, layer);
-      const count = await get(queryUrl(src, { where: "1=1", returnCountOnly: "true", f: "json" }), CountSchema);
+      // A failed count leaves rowCount out and keeps the update time (C48).
+      const count = await optionalCount(options?.rowCount !== false, async () => (await get(queryUrl(src, { where: "1=1", returnCountOnly: "true", f: "json" }), CountSchema)).body.count);
       const meta: DatasetMeta = {};
       if (layer.lastEditDate !== undefined) meta.updatedAt = new Date(layer.lastEditDate).toISOString();
-      meta.rowCount = count.body.count;
+      if (count !== undefined) meta.rowCount = count;
       return meta;
     },
 

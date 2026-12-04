@@ -142,7 +142,9 @@ Unknown keys are an error. Every column the mapping names in `fields`, `place`, 
 - `idScheme` is a short name for the identifier, such as `camis` or `hpd-building`. It uses lower-case letters, digits and single hyphens. `addr` is kept for address-based IDs.
 - `idField` is the column that holds the identifier.
 - `officialIds` is optional. It maps a name to a column for each other identifier the city publishes. The values are copied into `Place.officialIds`.
-- The place ID is `{city}:{idScheme}:{value}`. When `idField` is empty in a row, the place ID is `{city}:addr:{normalisedAddress}`. A row with neither is rejected with the reason `no-place`.
+- `emptyIdValues` is optional. It lists values of `idField` that mean the row has no identifier, for example `"place": { "idScheme": "license", "idField": "license_", "emptyIdValues": ["0"] }` in Chicago's food inspections. Values are compared trimmed and without regard to case. The list holds at least one value, none empty, and no two the same once compared that way. Only the place uses it: `sourceId`, record links and `officialIds` read the column as published (`docs/decisions/018-empty-identifier-values.md`).
+- The place ID is `{city}:{idScheme}:{value}`. When `idField` is empty in a row, or holds one of the `emptyIdValues`, the place ID is `{city}:addr:{normalisedAddress}`. A row with neither is rejected with the reason `no-place`.
+- When adding a dataset, count the identifier column's placeholder values, such as `0`, `-1` or `N/A`, on the live portal. List the ones the city uses to mean "no identifier" under `emptyIdValues`, with the counts in `docs/deployments/<city>.md`.
 
 ### Field references
 

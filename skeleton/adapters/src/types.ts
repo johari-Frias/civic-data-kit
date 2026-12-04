@@ -94,13 +94,29 @@ export type AddressHit = RawRow;
 export interface DatasetMeta {
   /** ISO 8601 date-time with an offset. Absent when the portal does not publish it. */
   updatedAt?: string;
-  /** The exact row count. Absent when the portal reports only an estimate. */
+  /**
+   * The exact row count. Absent when the portal reports only an estimate, when the count was not asked for, or when
+   * the count request failed (C48).
+   */
   rowCount?: number;
+}
+
+/** What `getDatasetMeta` reads besides the update time (C48). */
+export interface DatasetMetaOptions {
+  /**
+   * Read the exact row count too, with its own full-table request. Default true. With false, no count request is made
+   * and `rowCount` is absent. The live driver asks with false: it never uses the count.
+   */
+  rowCount?: boolean;
 }
 
 export interface PortalAdapter {
   listColumns(source: Source): Promise<Column[]>;
-  getDatasetMeta(source: Source): Promise<DatasetMeta>;
+  /**
+   * The update time, and the row count unless `options.rowCount` is false. A failed update-time request rejects; a
+   * failed count request only leaves `rowCount` out (C48).
+   */
+  getDatasetMeta(source: Source, options?: DatasetMetaOptions): Promise<DatasetMeta>;
   /** One array per page. */
   fetchRows(source: Source, query: RowQuery): AsyncIterable<RawRow[]>;
   searchAddresses(source: Source, query: SearchQuery): Promise<AddressHit[]>;

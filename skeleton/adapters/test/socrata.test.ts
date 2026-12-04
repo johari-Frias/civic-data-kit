@@ -97,6 +97,28 @@ describe("the Socrata adapter, with recordings of data.cityofnewyork.us", () => 
     expect(await adapter.getDatasetMeta(RESTAURANTS.source)).toEqual({ rowCount: 296_232 });
   });
 
+  it("reads only the view document with rowCount false, and gives no rowCount (C48)", async () => {
+    const [view] = entry("socrata", "nyc-restaurants-meta") as [Fixture, Fixture];
+    const { replay, adapter } = adapterFor([view]);
+    expect(await adapter.getDatasetMeta(RESTAURANTS.source, { rowCount: false })).toEqual({ updatedAt: "2026-11-23T23:06:06.000Z" });
+    expect(replay.requests.map((r) => new URL(r.url).pathname)).toEqual(["/api/views/43nn-pn8j.json"]);
+  });
+
+  it("keeps the update time and leaves rowCount out when the count fails, and rejects with the view's problem when the view fails (C48)", async () => {
+    const [view, count] = entry("socrata", "nyc-restaurants-meta") as [Fixture, Fixture];
+    const failed = adapterFor([view, withResponse(count, { status: 500, body: {} })]);
+    expect(await failed.adapter.getDatasetMeta(RESTAURANTS.source)).toEqual({ updatedAt: "2026-11-23T23:06:06.000Z" });
+    expect(failed.replay.requests.filter((r) => new URL(r.url).pathname === "/resource/43nn-pn8j.json")).toHaveLength(2);
+    const drifted = adapterFor([view, withResponse(count, { status: 400, body: { errorCode: "query.soql.no-such-column", data: { column: "n" } } })]);
+    expect(await drifted.adapter.getDatasetMeta(RESTAURANTS.source)).toEqual({ updatedAt: "2026-11-23T23:06:06.000Z" });
+    const missing = { status: 404, body: { code: "dataset.missing", error: true, message: "not found" } };
+    const down = adapterFor([withResponse(view, missing), count]);
+    expect(await rejection(down.adapter.getDatasetMeta(RESTAURANTS.source))).toMatchObject({ code: "not-found", status: 404, endpoint: "https://data.cityofnewyork.us/api/views/43nn-pn8j.json" });
+    // Both requests were made, in parallel, as before.
+    expect(down.replay.requests.map((r) => new URL(r.url).pathname).sort()).toEqual(["/api/views/43nn-pn8j.json", "/resource/43nn-pn8j.json"]);
+    expect(await rejection(down.adapter.getDatasetMeta(RESTAURANTS.source, { rowCount: false }))).toMatchObject({ code: "not-found", status: 404 });
+  });
+
   it("discards cachedContents from column lists, and owner, tableAuthor and columns from the view document (V12)", async () => {
     const MARKED = "\u00A7planted\u00A7";
     const [columns] = entry("socrata", "nyc-restaurants-columns") as [Fixture];

@@ -5,8 +5,8 @@
  * The responses come from the recordings in `test/fixtures/socrata/` and from the saved New York fixtures in
  * `cities/nyc/fixtures/`: the column lists, the sample rows (reduced to the requested columns), and `rowsUpdatedAt`
  * as read on 2026-11-24 (V11). Where a test needs a response that no fixture holds, it is built from those rows and
- * marked "test data": the Socrata row identifiers, the counts, the rows of an `addr:` place and the rows of a read
- * that takes two pages. Nothing uses the network.
+ * marked "test data": the Socrata row identifiers, the rows of an `addr:` place and the rows of a read that takes two
+ * pages. The driver asks for no row count (Bugfix `live-driver-row-count`), so no count is served. Nothing uses the network.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -73,8 +73,6 @@ function fixture(m: Mapping, url: string, body: unknown, headers: Fixture["respo
 
 const columnsFixture = (m: Mapping, columns: Column[] = savedColumns(m.datasetKey)): Fixture => fixture(m, `${base(m)}/api/views/${sourceOf(m).id}/columns.json`, columns);
 const viewFixture = (m: Mapping): Fixture => fixture(m, `${base(m)}/api/views/${sourceOf(m).id}.json`, { rowsUpdatedAt: ROWS_UPDATED_AT[sourceOf(m).id] });
-/** Test data: the count is the number of sample rows, not the dataset's. */
-const countFixture = (m: Mapping): Fixture => fixture(m, `${base(m)}/resource/${sourceOf(m).id}.json?${new URLSearchParams({ $select: "count(*) AS n" })}`, [{ n: String(sample(m.datasetKey).length) }]);
 
 function rowsUrl(m: Mapping, where: readonly Equals[], offset = 0, limit = 1_000): string {
   const params: Record<string, string> = { $select: [...allowedColumns(requestedColumns(m), m.blockedFields), ":id"].join(",") };
@@ -94,7 +92,7 @@ function rowsFixture(m: Mapping, where: readonly Equals[], rows: readonly RawRow
 const byBuilding = (m: Mapping, building = BUILDING): Equals[] => [{ column: idField(m), value: building }];
 
 /** Everything one dataset's live read of the building needs. */
-const liveRead = (m: Mapping, rows = buildingRows(m)): Fixture[] => [columnsFixture(m), viewFixture(m), countFixture(m), rowsFixture(m, byBuilding(m), rows)];
+const liveRead = (m: Mapping, rows = buildingRows(m)): Fixture[] => [columnsFixture(m), viewFixture(m), rowsFixture(m, byBuilding(m), rows)];
 
 /** The records and place `normaliseBatch` gives for rows, as the driver should report them. */
 function expected(m: Mapping, rows: RawRow[], loadedAt: string, placeId = PLACE) {
@@ -314,7 +312,6 @@ describe("readPlace", () => {
     const fake = fakeFetch([
       columnsFixture(violations),
       viewFixture(violations),
-      countFixture(violations),
       rowsFixture(violations, where, first),
       rowsFixture(violations, where, second, { offset: 1_000, lastModified: "Tue, 24 Nov 2026 05:00:00 GMT" }),
       rowsFixture(violations, where, first),
@@ -334,7 +331,6 @@ describe("readPlace", () => {
     const fake = fakeFetch([
       columnsFixture(violations),
       viewFixture(violations),
-      countFixture(violations),
       rowsFixture(violations, where, first),
       rowsFixture(violations, where, second, { offset: 1_000, lastModified: "Tue, 24 Nov 2026 05:00:00 GMT" }),
       ...liveRead(complaints),
@@ -369,7 +365,7 @@ describe("readPlace", () => {
   it("reads an addr: place through its match values, and reports the datasets without match values as not joined", async () => {
     const addrId = normaliseBatch({ mapping: complaints, timezone: TIMEZONE, rows: addrRows(), loadedAt: NOW.toISOString(), now: NOW }).places[0]?.placeId as string;
     expect(addrId).toBe("nyc:addr:413 CENTRAL PARK W MANHATTAN 10025");
-    const fake = fakeFetch([columnsFixture(complaints), viewFixture(complaints), countFixture(complaints), rowsFixture(complaints, ADDR_MATCH, addrRows())]);
+    const fake = fakeFetch([columnsFixture(complaints), viewFixture(complaints), rowsFixture(complaints, ADDR_MATCH, addrRows())]);
     const r = await report(driver(fake.fetch), { city: "nyc", app: "lease-check", placeId: addrId, match: { "housing-complaints": ADDR_MATCH } });
     const c = expected(complaints, addrRows(), NOW.toISOString(), addrId);
     expect(c.records.length).toBeGreaterThan(0);
@@ -397,13 +393,68 @@ describe("readPlace", () => {
     const d = createLiveDriver({ cities: [NYC], snapshots: memorySnapshotStore([]), now: () => new Date(clock), adapters: { ...quiet, fetch: fake.fetch } });
     const paths = () => fake.requests.map((q) => new URL(q.url)).map((u) => `${u.pathname}${u.searchParams.get("$select") === "count(*) AS n" ? " count" : u.searchParams.has("$order") ? " rows" : ""}`);
     await report(d);
-    expect(paths()).toHaveLength(8);
+    expect(paths()).toHaveLength(6);
     clock += 14 * 60_000;
     await report(d);
-    expect(paths().slice(8).sort()).toEqual(["/resource/wvxf-dwi5.json rows", "/resource/ygpa-z7cr.json rows"]);
+    expect(paths().slice(6).sort()).toEqual(["/resource/wvxf-dwi5.json rows", "/resource/ygpa-z7cr.json rows"]);
     clock += 2 * 60_000;
     await report(d);
-    expect(paths().slice(10)).toHaveLength(8);
+    expect(paths().slice(8)).toHaveLength(6);
+  });
+});
+
+/** Whether a request is a full-table count: Socrata's `$select=count(*) AS n`. */
+const isCount = (url: string): boolean => new URL(url).searchParams.get("$select") === "count(*) AS n";
+
+/**
+ * A fetch that never answers a count request: it ends only when its abort signal fires, as New York's portal did on
+ * 4 December 2026 for `wvxf-dwi5` and `ygpa-z7cr`. Every other request goes to `inner`.
+ */
+function countNeverAnswers(inner: typeof fetch): { fetch: typeof fetch; counts: string[] } {
+  const counts: string[] = [];
+  return {
+    counts,
+    fetch: (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (!isCount(url)) return inner(input, init);
+      counts.push(url);
+      return new Promise<Response>((_resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")));
+      });
+    }) as typeof fetch,
+  };
+}
+
+describe("readPlace and the row count (Bugfix live-driver-row-count)", () => {
+  it("reads each dataset's update time without a count request", async () => {
+    const fake = fakeFetch([...liveRead(violations), ...liveRead(complaints)]);
+    const r = await report(driver(fake.fetch));
+    expect(fake.requests.filter((q) => isCount(q.url))).toEqual([]);
+    expect(r.datasets.map((s) => [s.datasetKey, s.read, s.sourceUpdatedAt, s.problems])).toEqual([
+      ["housing-complaints", "live", "2026-11-23T15:08:51.000Z", []],
+      ["housing-violations", "live", "2026-11-23T16:04:21.000Z", []],
+    ]);
+    expect(fake.requests.map((q) => new URL(q.url).pathname).sort()).toEqual([
+      "/api/views/wvxf-dwi5.json",
+      "/api/views/wvxf-dwi5/columns.json",
+      "/api/views/ygpa-z7cr.json",
+      "/api/views/ygpa-z7cr/columns.json",
+      "/resource/wvxf-dwi5.json",
+      "/resource/ygpa-z7cr.json",
+    ]);
+  });
+
+  it("keeps the update time, and marks old data stale, when the portal never answers a count", async () => {
+    const later = new Date("2026-12-05T06:00:00.000Z");
+    const portal = countNeverAnswers(fakeFetch([...liveRead(violations), ...liveRead(complaints)]).fetch);
+    const r = await report(driver(portal.fetch, { now: () => later, adapters: { retry: { ...INTERACTIVE_RETRY, timeoutMs: 25 } } }));
+    expect(r.datasets.map((s) => [s.datasetKey, s.read, s.sourceUpdatedAt, s.stale, s.problems])).toEqual([
+      ["housing-complaints", "live", "2026-11-23T15:08:51.000Z", true, []],
+      ["housing-violations", "live", "2026-11-23T16:04:21.000Z", true, []],
+    ]);
+    expect(portal.counts).toEqual([]);
+    expect(r.stale).toBe(true);
+    expect(r.summary?.stale).toBe(true);
   });
 });
 
@@ -450,7 +501,7 @@ describe("search", () => {
     if (!found.ok) throw new Error("search failed");
     const hit = found.value.hits[1];
     if (hit?.match === undefined) throw new Error("no addr: hit");
-    const readFetch = fakeFetch([columnsFixture(complaints), viewFixture(complaints), countFixture(complaints), rowsFixture(complaints, ADDR_MATCH, addrRows())]);
+    const readFetch = fakeFetch([columnsFixture(complaints), viewFixture(complaints), rowsFixture(complaints, ADDR_MATCH, addrRows())]);
     const r = await report(driver(readFetch.fetch), { city: "nyc", app: "lease-check", placeId: hit.place.placeId, match: hit.match });
     expect(r.records.length).toBeGreaterThan(0);
     expect(r.datasets[0]).toMatchObject({ read: "live", covered: true });

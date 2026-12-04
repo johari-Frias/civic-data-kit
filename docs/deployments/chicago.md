@@ -89,14 +89,14 @@ These are the sentences after "Disclaimer:" in the description. The description 
 
 | Model field | Column | Why |
 |---|---|---|
-| place `license` | `license_` | "License number: This is a unique number assigned to the establishment for the purposes of licensing by the Department of Business Affairs and Consumer Protection." (data description PDF). See "What was unusual" for the 843 rows with 0. |
+| place `license` | `license_`, with `"emptyIdValues": ["0"]` | "License number: This is a unique number assigned to the establishment for the purposes of licensing by the Department of Business Affairs and Consumer Protection." (data description PDF). Licence `0` counts as no licence, so those rows take the address fallback (decision 018). See "What was unusual". |
 | `sourceId` | `inspection_id` | The metadata row identifier; 319,170 distinct values for 319,170 rows. One row per inspection. |
 | `eventDate` | `inspection_date` | 2010-01-04 to 2026-12-02. |
 | `address` | `address` | Filled on every row. |
 | `postcode` | `zip` | Filled on 319,128 rows. |
 | `lat`, `lon` | `latitude`, `longitude` | Filled on 318,105 rows. |
 | `category`, `result` | `results` | The result as published. `category` gives the wording from the glossary (decision 004); `result` shows the value as published. |
-| `tradeName` | `dba_name` | "Doing Business As". See "Privacy review". |
+| `tradeName` | `{ "first": ["aka_name", "dba_name"] }` | The public name, and the legal name only when it is empty. See "Trade names". |
 
 - No `description`: `violations`, the only text about the inspection, holds inspector comments and is blocked. This follows decision 004: the record's wording comes from the reviewed glossary entry for its result.
 - Severity: rule `none`. `risk` ("Risk 1 (High)", "Risk 2 (Medium)", "Risk 3 (Low)", "All") is the establishment's risk category, which sets how often it is inspected. `inspection_type` is the reason for the inspection. Neither is the severity of a record, so neither is used as a label.
@@ -136,11 +136,14 @@ Both are in `building-violations.mapping.json`. The values were scanned in memor
 - `violation_description` (flagged by `pnpm check:privacy` because its name holds "description"): 1,403 distinct values; each of the 1,574 codes has exactly one value, so it is a code table, not typed text. No email address. 26 honorific hits, all "DR" as an abbreviation of door (codes EV0076 to EV2108) or "H/W DR". "OWNER", "TENANT", "OCCUPANT" and "INSPECTOR" appear only in standard wording such as "POST OWNER NAME OF VACNT BLDG", "TENANT ACCESS TO SERVICE" and "SEE INSPECTOR COMMENTS". Three values hold an office phone number for rehabilitation assistance, written as "NHS @" an address (codes CN195309, CN195409, CN195509). Four "@" signs mean "at".
 - `violation_ordinance` (not flagged by the check; listed because it is free text by nature): 1,399 distinct values, one per code. No email address, no honorific. Phone numbers are a number to call to arrange entry for a boiler inspection (BR2010) and the same three rehabilitation-assistance offices. The kit does not request this column; it is in the sample only.
 
-### Trade names (needs a decision)
+### Trade names
 
 - The data description PDF says: "DBA: ‘Doing business as.’ This is legal name of the establishment." and "AKA: ‘Also known as.’ This is the name the public would know the establishment as." A legal name can be a person's name for a sole proprietor.
 - `dba_name` has 35,345 distinct values and differs from `aka_name` on 84,735 rows. A rough in-memory scan found 190 `dba_name` values with an honorific word (for example a trade name starting "MR") and 4,679 values of two or three words with no business word; that scan also matches many real trade names, so it only bounds the question.
-- The mapping uses `dba_name` as `tradeName`, as the lead asked and as New York does with `dba`. The privacy reviewer should decide between `dba_name`, `aka_name` (the public name, empty on 2,425 rows) and `{ "first": ["aka_name", "dba_name"] }`.
+- **Decided on 2026-12-04 (privacy-reviewer recommendation, spec `mapping-empty-ids`):** `tradeName` is `{ "first": ["aka_name", "dba_name"] }`, the mapping format's first-of form (`FieldRefSchema` in `skeleton/core/src/mapping.ts`). `aka_name` is the name the public knows; `dba_name` is used only on the 2,425 rows where `aka_name` is empty (profile `filled`: `aka_name` 316,745 of 319,170).
+- Search follows the mapping: the adapters build the trade-name search from `fields.tradeName`, and a first-of list is searched on each of its columns (`skeleton/adapters/src/search.ts`). So a name search matches `aka_name` or `dba_name`, and both stay requested columns. The mapping has no separate search key.
+- In the sample, three of the four licences have the same `aka_name` and `dba_name` on every row. On licence 2621936 the `aka_name` is the `dba_name` without its company suffix.
+- **Still open (needs a person):** a full-dataset scan of both `aka_name` and `dba_name` by a person, for person names. Until then a sole proprietor's own name can still be shown where the city put it in `aka_name`, or in `dba_name` when `aka_name` is empty.
 
 ## Samples
 
@@ -158,8 +161,8 @@ Both samples were read straight from the portal with an explicit `$select` that 
 ## What was unusual
 
 - **Rows with no description.** 14,835 building violation rows (0.73%) have no `violation_description`. They fall under 15 codes; EL0085 (5,264 rows), CN199029 (3,428), EL1886 (2,394), EL1885 (2,010) and EL0086 (1,544) hold almost all of them. These codes also have no `violation_ordinance`. With `description` mapped, the normaliser rejects these rows as `no-description`, so they are not shown in a report. See "Open questions".
-- **Licence 0.** 843 food inspection rows have `license_` 0, across 368 addresses and 326 `dba_name` values. The normaliser treats 0 as a real value, so all of them would share the place `chicago:license:0`. No sample place uses it. See "Open questions". 19 rows have no `license_`; they get `addr:` places.
-- **Licences with more than one address.** 16,989 licences have two distinct `address` values, 157 three, 33 four, one five and one nine. In the licences checked, most pairs differ only by a trailing space (for example `333 W 35TH ST ` and `333 W 35TH ST`), which the reader trims. Some licences cover two real locations (licence 25152: `4831 S Hermitage` and `436 - 440 E 79TH ST`). The place takes the first address it reads.
+- **Licence 0 (fixed, spec `mapping-empty-ids`, decision 018).** 843 food inspection rows have `license_` 0, across 368 addresses and 326 `dba_name` values. Before the fix the normaliser treated 0 as a real value, so all of them shared the place `chicago:license:0`. The mapping now lists `"emptyIdValues": ["0"]`, so they take the address fallback. Live read on 2026-12-04 at 07:18Z (see Evidence): the portal returns the value as the text `"0"`; the rows form 369 `address` and `zip` pairs, which the core address normaliser keys as 316 addresses. One of them is empty: a single row whose `address` is a space and whose `zip` is empty. Before: 843 rows in 1 place. After: 842 rows in 315 `addr:` places, and 1 row rejected as `no-place` (kept in the rejects list). No sample or snapshot place uses licence 0. 19 rows have no `license_`; they get `addr:` places as before.
+- **Licences with more than one address (left as they are).** 16,989 licences have two distinct `address` values, 157 three, 33 four, one five and one nine (profile). Live read on 2026-12-04 at 07:18Z: under the core address normaliser, of the 49,440 licences other than 0, 49,096 have one address, 339 two and 5 three; most raw pairs differ only by a trailing space (for example `333 W 35TH ST ` and `333 W 35TH ST`). Some licences cover two real locations at the same time: licence 25152 has `4831 S Hermitage` (21 inspections, 2010-06-14 to 2026-05-29) and `436 - 440 E 79TH ST` (42 inspections, 2010-10-07 to 2026-05-14). The place takes the first address it reads, and lists every inspection under the licence. This is left as it is: the licence is the city's identifier for the establishment, splitting places by address would change every food place ID and split spelling variants, and showing several addresses needs a change to `Place` (see "Open questions").
 - **Inspection type values.** 110 distinct `inspection_type` values and 528 `facility_type` values, typed in mixed forms. Neither is mapped.
 - **Map centre.** Both datasets have rows with no coordinates (2,029 building violations, 1,065 food inspections) and none at 0.
 
@@ -175,7 +178,7 @@ Both samples were read straight from the portal with an explicit `$select` that 
 
 `cities/chicago/glossary.json` holds 29 draft entries, all `"reviewed": false` with an empty `reviewedBy`.
 
-- building-violations: 22 entries, one for each code in the sample that has official wording. `sourceText` is the code's `violation_ordinance` text as published, the fuller of the city's two wordings; EL0084 has none, so its `sourceText` is its `violation_description`, "SEE INSPECTOR COMMENTS". The two codes of the rejected rows, CN199029 and EL1885, have neither and get no entry.
+- building-violations: 22 entries, one for each code in the sample that has official wording. `sourceText` is the code's `violation_ordinance` text as published, the fuller of the city's two wordings; EL0084 has none, so its `sourceText` is its `violation_description`, "SEE INSPECTOR COMMENTS". The kit blocks the inspector's comments, so its plain wording says only that the city's wording gives no details and that the details are on the city's record page (changed on 2026-12-04 after the privacy review; still a draft). The two codes of the rejected rows, CN199029 and EL1885, have neither and get no entry.
 - food-inspections: 7 entries, one for each published result, including "Business Not Located", which is not in the sample. `sourceText` is the result as published. The plain wording for Pass, Pass w/ Conditions and Fail comes from the data description PDF:
 
 > Results: An inspection can pass, pass with conditions or fail. Establishments receiving a ‘pass’ were found to have no critical or serious violations (violation number 1-14 and 15-29, respectively). Establishments receiving a ‘pass with conditions’ were found to have critical or serious violations, but these were corrected during the inspection. Establishments receiving a ‘fail’ were found to have critical or serious violations that were not correctable during the inspection. An establishment receiving a ‘fail’ does not necessarily mean the establishment’s licensed is suspended. Establishments found to be out of business or not located are indicated as such.
@@ -200,6 +203,18 @@ pnpm snapshot:save --city chicago --dataset food-inspections --place chicago:lic
 
 Rows per place: property groups 1504: 11, 5931: 6, 7337: 11, 8244: 9; licences 3643: 16, 2621936: 10, 2939260: 10, 3069205: 7. Each snapshot holds the same rows as its sample, limited to the mapping's requested columns (10 for building violations, 9 for food inspections). Both datasets are far above 10 MB in full, so both use scope `places`. No older snapshot existed.
 
+### Food snapshot saved again (spec `mapping-empty-ids`)
+
+The trade name now reads `aka_name` first, so `aka_name` is a requested column, and a snapshot without it is refused as `snapshot-incompatible`. `pnpm test:live` passed just before (2026-12-04T07:27:39Z to 07:29:21Z, "Tests 61 passed (61)"). The same command as above, started at 07:29:25Z, wrote:
+
+| File | Scope | Places | Rows | Bytes | `takenAt` | `sourceUpdatedAt` |
+|---|---|---|---|---|---|---|
+| `cities/chicago/snapshots/food-inspections.2026-12-04.json` | places | 4 | 43 | 13,927 | 2026-12-04T07:29:30.275Z | 2026-12-03T10:12:59.000Z |
+
+Rows per licence are unchanged (3643: 16, 2621936: 10, 2939260: 10, 3069205: 7), now with 10 requested columns. The file replaces the one of 03:22:46Z, which Git keeps. None of the four licences is 0, so the place IDs are unchanged.
+
+The four Chicago Inspection Finder journeys were recorded again from the live portal between 07:33:54Z and 07:34:30Z ("4 passed"), because their row and search requests now name `aka_name`: `report-chicago-the-recorded-report-has-10-records-replay`, `report-chicago-the-report-and-its-counts-match-the-records-listed`, `search-chicago-a-trade-name-is-suggested-and-choosing-it-opens-the-report` and `search-chicago-an-address-suggests-the-businesses-at-it`, under `skeleton/ui/e2e/recordings/inspection-finder/`. They hold no count request, because the live driver no longer makes one (spec `live-driver-row-count`). Every trade name in them is a restaurant's: AMERICANO 1816, PERENNIAL (public name "PERENNIAL  VIBRANT", as published) and THE KENNISON. Replay of the Chicago Inspection Finder journeys in all six projects: "24 passed". `pnpm check:privacy` passed after.
+
 ## Checks
 
 - `pnpm test:conformance`: passed, 48 tests, including all eight checks for both Chicago datasets.
@@ -219,11 +234,12 @@ Rows per place: property groups 1504: 11, 5931: 6, 7337: 11, 8244: 9; licences 3
 
 These need a decision outside `cities/chicago/`.
 
-1. **Licence 0 (skeleton gap).** A mapping cannot say that a value such as `0` in `place.idField` means "no identifier". Today the 843 rows with `license_` 0 would all join the place `chicago:license:0`. A fix needs a change to the mapping schema and the normaliser (and the Python normaliser), through a spec.
+1. **Licence 0.** Fixed by the Bugfix spec `mapping-empty-ids` with `place.emptyIdValues` (decision 018). The Python normaliser of spec 9 must honour the key. A report address naming `chicago:license:0`, shared before the fix, now shows the no-records state; showing "link not found" would need a change to the screens.
 2. **Building violations with no description.** 14,835 rows are rejected as `no-description`. The options are to keep this; to map no description and take the wording from the glossary for every code (decision 004), which shows no wording until each of 1,574 codes is reviewed; or a skeleton change that falls back to the glossary entry when the description column is empty.
-3. **Trade name column.** `dba_name` is described by the city as the legal name. See "Trade names".
-4. **Privacy reviewer.** A person or the `privacy-reviewer` agent must review `cities/chicago/`, including the two `privacyReview` entries and the trade-name question.
+3. **Trade name column.** Decided: `aka_name`, then `dba_name`. Still open: a person scans both columns over the whole dataset for person names. See "Trade names".
+4. **Privacy review.** The `privacy-reviewer` agent has reviewed `cities/chicago/`; its findings on licence 0, the trade-name column, glossary entry EL0084 and the sample's `aka_name` column are handled by the spec `mapping-empty-ids`. A person must still confirm the two `privacyReview` entries and do the trade-name scan in question 3.
 5. **Deployment profiles.** Build-spec section 19 step 9 adds the city to deployment profiles. There is no `deployments/` folder yet, so this was not done.
+6. **Licences with two locations.** 344 of 49,440 licences have more than one normalised address; the report shows the first one read. Showing every address needs a change to `Place`, which needs the maintainer's approval. See "What was unusual".
 
 ## Evidence
 
@@ -269,4 +285,8 @@ Reads straight from the portal, with the UTC time each request started and its H
 - 2026-12-04T03:17:13Z, HTTP 200, distinct `dba_name` (scanned in memory): `https://data.cityofchicago.org/resource/4ijn-s7e5.json?$select=dba_name&$group=dba_name&$order=dba_name&$limit=50000&$offset=0`
 - 2026-12-04T03:17:15Z, HTTP 200, distinct `aka_name` (scanned in memory): `https://data.cityofchicago.org/resource/4ijn-s7e5.json?$select=aka_name&$group=aka_name&$order=aka_name&$limit=50000&$offset=0`
 - 2026-12-04T03:20:19Z to 03:22:25Z, `pnpm test:live` (the kit's own live checks).
+- 2026-12-04T07:18:28Z, HTTP 200, licence 0 and empty licences: `https://data.cityofchicago.org/resource/4ijn-s7e5.json?$select=license_, count(*) AS n&$where=license_ = 0 OR license_ IS NULL&$group=license_` gave `[{"n":"19"},{"license_":"0","n":"843"}]`.
+- 2026-12-04T07:18:35Z, HTTP 200, addresses of licence 0 (keyed in memory with the core address normaliser; repeated once a few minutes later, time not logged, to print the one group with an empty key): `https://data.cityofchicago.org/resource/4ijn-s7e5.json?$select=address, zip, count(*) AS n&$where=license_ = 0&$group=address, zip&$limit=5000`
+- 2026-12-04T07:18:37Z, HTTP 200, addresses per licence (keyed in memory): `https://data.cityofchicago.org/resource/4ijn-s7e5.json?$select=license_, address&$where=license_ != 0&$group=license_, address&$limit=200000` gave 66,846 groups for 49,440 licences.
+- 2026-12-04T07:18:43Z, HTTP 200, licence 25152: `https://data.cityofchicago.org/resource/4ijn-s7e5.json?$select=address, count(*) AS n, min(inspection_date) AS first, max(inspection_date) AS last&$where=license_ = 25152&$group=address`
 - 2026-12-04T03:22:31Z and 03:22:44Z, `pnpm snapshot:save`, commands above (portal, direct, through the Socrata adapter).

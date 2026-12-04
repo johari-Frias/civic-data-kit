@@ -267,7 +267,8 @@ export function createLiveDriver(options: LiveDriverOptions): DataDriver {
     const liveRead = async (): Promise<{ ok: true; rows: RawRow[]; loadedAt: string; meta?: DatasetMeta } | { ok: false; problem: DriverProblem }> => {
       const drift = await checkColumns(mapping);
       if (drift !== undefined) return { ok: false, problem: drift };
-      const meta = await attempt(() => metadata.get(`${city.key}:${mapping.datasetKey}`, () => adapter.getDatasetMeta(source)));
+      // Only the update time: the driver never uses the row count, whose full-table request can take minutes (C48).
+      const meta = await attempt(() => metadata.get(`${city.key}:${mapping.datasetKey}`, () => adapter.getDatasetMeta(source, { rowCount: false })));
       if (!meta.ok) problems.push(meta.problem);
       for (let read = 1; ; read += 1) {
         const loadedAt = now().toISOString();

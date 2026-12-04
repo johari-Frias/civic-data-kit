@@ -59,6 +59,20 @@ function formatMessage(init: PortalErrorInit, endpoint: string, portalCode: stri
   return message;
 }
 
+/**
+ * The row count of a metadata read (C48): undefined when it was not asked for, or when its request failed with a
+ * `PortalError`, so that a failed count never drops the update time. Any other error is a programmer error and is thrown.
+ */
+export async function optionalCount(asked: boolean, read: () => Promise<number | undefined>): Promise<number | undefined> {
+  if (!asked) return undefined;
+  try {
+    return await read();
+  } catch (error) {
+    if (error instanceof PortalError) return undefined;
+    throw error;
+  }
+}
+
 /** The only error the adapters throw. Its message names the portal, the endpoint and the problem, and never holds data. */
 export class PortalError extends Error {
   override readonly name = "PortalError";

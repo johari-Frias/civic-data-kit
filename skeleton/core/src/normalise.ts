@@ -3,7 +3,7 @@ import { checkRecordDates, isKnownTimezone, todayIn, type DateReason } from "./d
 import { columnReferences, MappingSchema, type Mapping } from "./mapping";
 import { IsoDateTimeSchema, type CivicRecord, type Place } from "./model";
 import { mapSeverity } from "./severity";
-import { mapStatus } from "./status";
+import { fold, mapStatus } from "./status";
 import { cell, describeRef, parseCoordinates, parseNumber, readField, type FieldRef, type RawRow } from "./values";
 
 export interface NormaliseInput {
@@ -64,6 +64,12 @@ function strip(raw: RawRow, requested: readonly string[], blocked: ReadonlySet<s
   return row;
 }
 
+/** The place identifier of a row, or undefined when it is missing or one of the mapping's empty identifier values (C49). */
+function placeIdValue(row: RawRow, idField: string, emptyIds: ReadonlySet<string>): string | undefined {
+  const value = cell(row, idField);
+  return value === undefined || emptyIds.has(fold(value)) ? undefined : value;
+}
+
 function read(row: RawRow, ref: FieldRef | undefined): string | undefined {
   return ref === undefined ? undefined : readField(row, ref);
 }
@@ -105,6 +111,7 @@ export function normaliseBatch(input: NormaliseInput): NormaliseResult {
 
   const blocked = new Set(m.blockedFields);
   const requested = [...new Set(columnReferences(m).map((r) => r.column))].filter((c) => !blocked.has(c));
+  const emptyIds = new Set((m.place.emptyIdValues ?? []).map(fold));
   const today = todayIn(timezone, now);
   const f = m.fields;
 
@@ -122,7 +129,7 @@ export function normaliseBatch(input: NormaliseInput): NormaliseResult {
     };
 
     // Place identity.
-    const idValue = cell(row, m.place.idField);
+    const idValue = placeIdValue(row, m.place.idField, emptyIds);
     const street = read(row, f.address);
     const locality = read(row, f.locality);
     const postcode = read(row, f.postcode);
@@ -136,7 +143,9 @@ export function normaliseBatch(input: NormaliseInput): NormaliseResult {
     } else {
       const key = street === undefined ? "" : placeAddressKey(street, locality, postcode);
       if (key === "") {
-        reject("no-place", `${m.place.idField} is missing and the address ${f.address === undefined ? "is not mapped" : "is missing"}`);
+        const published = cell(row, m.place.idField);
+        const id = published === undefined ? "is missing" : `"${published}" is an empty identifier value`;
+        reject("no-place", `${m.place.idField} ${id} and the address ${f.address === undefined ? "is not mapped" : "is missing"}`);
         return;
       }
       scheme = "addr";

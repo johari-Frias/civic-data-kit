@@ -203,8 +203,8 @@
       "datasetKey": "building-violations",
       "category": "EL0084",
       "plain": {
-        "en": "The city's wording for this record points to the inspector's comments. This app does not show those comments. Check the official record.",
-        "es": "El texto de la ciudad para este registro remite a los comentarios del inspector. Esta aplicación no muestra esos comentarios. Consulte el registro oficial."
+        "en": "The city's wording for this record gives no details. The details are on the city's record page.",
+        "es": "El texto de la ciudad para este registro no da detalles. Los detalles están en la página del registro de la ciudad."
       },
       "sourceText": "SEE INSPECTOR COMMENTS",
       "reviewedBy": "",

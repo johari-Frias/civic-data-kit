@@ -140,7 +140,7 @@ export interface DatasetMeta { updatedAt?: string; rowCount?: number }
 
 export interface PortalAdapter {
   listColumns(source: Source): Promise<Column[]>;
-  getDatasetMeta(source: Source): Promise<DatasetMeta>;
+  getDatasetMeta(source: Source, options?: { rowCount?: boolean }): Promise<DatasetMeta>; // C48, Bugfix spec live-driver-row-count
   fetchRows(source: Source, query: RowQuery): AsyncIterable<RawRow[]>;     // one array per page
   searchAddresses(source: Source, query: SearchQuery): Promise<AddressHit[]>;
 }
@@ -344,7 +344,7 @@ Dataset versions (requirement 5.5):
 | Operation | Request | Read from the response |
 |---|---|---|
 | `listColumns` | `GET https://{domain}/api/views/{id}/columns.json` | Each column's `fieldName`, `name` and `dataTypeName`, in the published order, so the list matches the saved fixtures. The row identifier `:id` is not in this list. Everything else is discarded, including `cachedContents`, which holds the most common values of every column, blocked ones too (V12). |
-| `getDatasetMeta` | `GET https://{domain}/api/views/{id}.json` and `GET https://{domain}/resource/{id}.json?$select=count(*) AS n`, in parallel | `rowsUpdatedAt`, whole seconds since 1970 (V11), as an ISO date-time in UTC. `n`, a string of digits (V15), as `rowCount`. Everything else is discarded, including `owner` and `tableAuthor` (V12). |
+| `getDatasetMeta` | `GET https://{domain}/api/views/{id}.json` and `GET https://{domain}/resource/{id}.json?$select=count(*) AS n`, in parallel, each settled on its own; the count only when `rowCount` is not `false` (C48) | `rowsUpdatedAt`, whole seconds since 1970 (V11), as an ISO date-time in UTC. `n`, a string of digits (V15), as `rowCount`. Everything else is discarded, including `owner` and `tableAuthor` (V12). |
 | `fetchRows` | `GET https://{domain}/resource/{id}.json?$select={columns},:id&$where={conditions}&$order=:id&$limit={size}&$offset={offset}` | An array of row objects (V10). `:id` is used for the checks and then removed by the column filter. |
 | `searchAddresses` | `GET https://{domain}/resource/{id}.json?$select={columns}&$where={plan}&$group={columns}&$order={columns}&$limit={limit}` | An array of row objects |
 
@@ -359,7 +359,7 @@ Dataset versions (requirement 5.5):
 | Operation | Request | Read from the response |
 |---|---|---|
 | `listColumns` | `GET {baseUrl}/api/3/action/datastore_search?resource_id={id}&limit=0` | `result.fields`: `id` as `fieldName`, `info.label` when it is text that is not empty and otherwise `id` as `name` (V50), and the translated `type`. `_id` and `_full_text` are left out. |
-| `getDatasetMeta` | `GET {baseUrl}/api/3/action/resource_show?id={id}` and `GET {baseUrl}/api/3/action/datastore_search?resource_id={id}&limit=0&fields=_id`, in parallel | `last_modified`, read as UTC (inferred from the CKAN 2.9 source, V22, decision 8) and written as an ISO date-time with `Z`, when it matches `YYYY-MM-DDTHH:mm:ss` with optional fractions. `total` as `rowCount`, unless `total_was_estimated` is `true`. |
+| `getDatasetMeta` | `GET {baseUrl}/api/3/action/resource_show?id={id}` and `GET {baseUrl}/api/3/action/datastore_search?resource_id={id}&limit=0&fields=_id`, in parallel, each settled on its own; the count only when `rowCount` is not `false` (C48) | `last_modified`, read as UTC (inferred from the CKAN 2.9 source, V22, decision 8) and written as an ISO date-time with `Z`, when it matches `YYYY-MM-DDTHH:mm:ss` with optional fractions. `total` as `rowCount`, unless `total_was_estimated` is `true`. |
 | `fetchRows` | `GET {baseUrl}/api/3/action/datastore_search?resource_id={id}&fields={columns},_id&filters={json}&sort=_id&limit={size}&offset={offset}&include_total=false` | `result.records` and `result.limit` (V30) |
 | `searchAddresses` | `GET {baseUrl}/api/3/action/datastore_search_sql?sql=SELECT DISTINCT {"columns"} FROM "{resourceId}" WHERE {plan} ORDER BY {"columns"} LIMIT {limit}` | `result.records` (V28) |
 
@@ -374,7 +374,7 @@ Dataset versions (requirement 5.5):
 | Operation | Request | Read from the response |
 |---|---|---|
 | `listColumns` | `GET {serviceUrl}/{layerId}?f=json` | `fields`: `name` as `fieldName`, `alias` (or `name`) as `name`, and the translated `type`. The layer's `objectIdField` is left out. The adapter also keeps `maxRecordCount`, `objectIdField`, `advancedQueryCapabilities.supportsPagination` and `supportsDistinct`, `editingInfo.lastEditDate` and `dateFieldsTimeReference` (V38). Everything else is discarded. |
-| `getDatasetMeta` | The layer document, fetched fresh, and `GET {serviceUrl}/{layerId}/query?where=1=1&returnCountOnly=true&f=json` | `editingInfo.lastEditDate`, milliseconds since 1970, as an ISO date-time in UTC. `count` as `rowCount`. |
+| `getDatasetMeta` | The layer document, fetched fresh, and `GET {serviceUrl}/{layerId}/query?where=1=1&returnCountOnly=true&f=json`; the count only when `rowCount` is not `false` (C48) | `editingInfo.lastEditDate`, milliseconds since 1970, as an ISO date-time in UTC. `count` as `rowCount`. |
 | `fetchRows` | `GET {serviceUrl}/{layerId}/query?where={conditions}&outFields={columns},{objectIdField}&orderByFields={objectIdField} ASC&resultOffset={offset}&resultRecordCount={size}&returnGeometry=false&f=json` | `features[].attributes` and `exceededTransferLimit` (V39) |
 | `searchAddresses` | `GET {serviceUrl}/{layerId}/query?where={plan}&outFields={columns}&returnDistinctValues=true&orderByFields={columns}&resultRecordCount={limit}&returnGeometry=false&f=json` | `features[].attributes` |
 
@@ -544,7 +544,7 @@ The place ID is `{city}:{scheme}:{value}`. The datasets are the mappings whose `
 
 1. **Join.** If `scheme` is the dataset's `place.idScheme`, the conditions are `idField = value`. Otherwise, if `scheme` is `addr` and `match` has an entry for the dataset, those are the conditions. Otherwise the dataset is `not-joined`: `read: "none"`, `covered: false`, and no request (C23). Datasets are never joined through `officialIds`.
 2. **Columns.** `listColumns`, kept by the adapter for 15 minutes. If a requested column is missing, the problem is `schema-drift` with every missing column, and the dataset goes to step 6.
-3. **Metadata.** `getDatasetMeta`, kept by the driver for 15 minutes per dataset. A failure here is recorded as a problem, and freshness is then measured from the load time. The problem stays on the dataset's state, also when the dataset goes on to step 6.
+3. **Metadata.** `getDatasetMeta(source, { rowCount: false })`, kept by the driver for 15 minutes per dataset. The driver never uses the row count, so it makes no count request (C48, Bugfix spec `live-driver-row-count`). A failure here is recorded as a problem, and freshness is then measured from the load time. The problem stays on the dataset's state, also when the dataset goes on to step 6.
 4. **Rows.** Collect every page of `fetchRows(source, rowQueryFor(mapping, conditions))`. A `data-changed` read is repeated up to two more times; a repeat that succeeds leaves no problem. Any other `PortalError`, or a third `data-changed`, sends the dataset to step 6.
 5. **Normalise.** `normaliseBatch` with the city timezone, `loadedAt` set to the time the read started, and the current time. Keep the records whose `placeId` is the requested one, and the rejects of the rows read. The state is `read: "live"`, `covered: true`, and `stale` is `isStale` with `updatedAt`, `loadedAt` and the mapping's `staleAfterDays`.
 6. **Snapshot.** `newestSnapshot`. With none usable: `read: "none"`, `covered: false`, and the problems are the portal's problem, `no-snapshot` and any rejected files. With one whose scope does not cover the place: `read: "snapshot"`, `covered: false`, `snapshotTakenAt`, `not-in-snapshot` naming the file, and no records or rejects. In each case the problems also hold every rejected snapshot file. Otherwise normalise `snapshotRows` with `takenAt` as `loadedAt`, keep the place's records, and set `read: "snapshot"`, `covered: true`, `snapshotTakenAt`, and `stale` from the snapshot's `sourceUpdatedAt` and `takenAt`.

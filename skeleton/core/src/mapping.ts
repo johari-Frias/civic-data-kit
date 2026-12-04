@@ -128,6 +128,11 @@ const BaseMappingSchema = z.strictObject({
     idScheme: Key.refine((s) => s !== "addr", { message: '"addr" is kept for address-based place IDs' }),
     idField: Column,
     officialIds: z.record(z.string().min(1), Column).optional(),
+    /** Values of `idField` that mean the row has no identifier, compared trimmed and without regard to case (C49). */
+    emptyIdValues: z
+      .array(z.string().trim().min(1, { message: "values must not be empty" }))
+      .min(1, { message: "must list at least one value; leave the key out when there is none" })
+      .optional(),
   }),
   fields: FieldsSchema,
   status: z.strictObject({
@@ -201,6 +206,14 @@ export const MappingSchema = BaseMappingSchema.superRefine((m, ctx) => {
       if (first !== undefined) ctx.addIssue({ code: "custom", path: ["severity", "map"], message: `keys "${first}" and "${key}" are the same value` });
       else keys.set(folded, key);
     }
+  }
+
+  const emptyIds = new Map<string, string>();
+  for (const value of m.place.emptyIdValues ?? []) {
+    const folded = fold(value);
+    const first = emptyIds.get(folded);
+    if (first !== undefined) ctx.addIssue({ code: "custom", path: ["place", "emptyIdValues"], message: `values "${first}" and "${value}" are the same value` });
+    else emptyIds.set(folded, value);
   }
 
   if (m.recordUrlTemplate !== undefined) {

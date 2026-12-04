@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-04T05:19:41.644Z",
+  "recordedAt": "2026-12-04T07:44:46.280Z",
   "recordings": [
     {
       "file": "001.json",
@@ -27,39 +27,27 @@
     },
     {
       "file": "007.json",
-      "mapping": "cities/nyc/housing-complaints.mapping.json"
+      "mapping": "cities/nyc/housing-violations.mapping.json"
     },
     {
       "file": "008.json",
-      "mapping": "cities/nyc/housing-violations.mapping.json"
+      "mapping": "cities/nyc/housing-complaints.mapping.json"
     },
     {
       "file": "009.json",
-      "mapping": "cities/nyc/housing-complaints.mapping.json"
+      "mapping": "cities/nyc/housing-violations.mapping.json"
     },
     {
       "file": "010.json",
-      "mapping": "cities/nyc/housing-violations.mapping.json"
+      "mapping": "cities/nyc/housing-complaints.mapping.json"
     },
     {
       "file": "011.json",
-      "mapping": "cities/nyc/housing-violations.mapping.json"
+      "mapping": "cities/nyc/housing-complaints.mapping.json"
     },
     {
       "file": "012.json",
-      "mapping": "cities/nyc/housing-complaints.mapping.json"
-    },
-    {
-      "file": "013.json",
       "mapping": "cities/nyc/housing-violations.mapping.json"
-    },
-    {
-      "file": "014.json",
-      "mapping": "cities/nyc/housing-violations.mapping.json"
-    },
-    {
-      "file": "015.json",
-      "mapping": "cities/nyc/housing-complaints.mapping.json"
     }
   ]
 }

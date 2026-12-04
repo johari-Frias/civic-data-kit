@@ -378,6 +378,9 @@ export function planColumns(plan: PlanNode): string[] {
 const BASE_MS = Date.UTC(2026, 10, 23, 23, 0, 0);
 const versionMs = (table: FakeTable): number => BASE_MS + table.version * 1_000;
 
+/** The update time every fake publishes for its table's current version, as `getDatasetMeta` should give it. */
+export const fakeUpdatedAt = (table: FakeTable): string => new Date(versionMs(table)).toISOString();
+
 const NUMERIC_RE = /^-?\d+(\.\d+)?$/;
 
 // ---------------------------------------------------------------- Socrata

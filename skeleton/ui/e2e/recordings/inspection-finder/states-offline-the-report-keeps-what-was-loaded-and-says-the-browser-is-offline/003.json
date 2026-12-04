@@ -1,20 +1,19 @@
 {
-  "recordedAt": "2026-12-04T05:23:15.770Z",
+  "recordedAt": "2026-12-04T07:48:33.565Z",
   "mapping": "cities/nyc/restaurant-inspections.mapping.json",
   "request": {
     "method": "GET",
-    "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=count%28*%29+AS+n"
+    "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=action%2Cbbl%2Cbin%2Cboro%2Cbuilding%2Ccamis%2Ccritical_flag%2Cdba%2Cgrade%2Cinspection_date%2Cinspection_type%2Clatitude%2Clongitude%2Cscore%2Cstreet%2Cviolation_code%2Cviolation_description%2Czipcode%2C%3Aid&%24where=camis+%3D+%2741460077%27&%24order=%3Aid&%24limit=1000&%24offset=0"
   },
   "response": {
-    "status": 200,
+    "status": 503,
     "headers": {
-      "content-type": "application/json;charset=utf-8",
-      "last-modified": "Thu, 03 Dec 2026 23:12:48 GMT"
+      "content-type": "application/json;charset=utf-8"
     },
-    "body": [
-      {
-        "n": "294597"
-      }
-    ]
+    "body": {
+      "message": "Service unavailable",
+      "errorCode": "service-unavailable",
+      "data": {}
+    }
   }
 }
