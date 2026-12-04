@@ -182,7 +182,8 @@ Task 17.2 writes these as `docs/decisions/017-inspection-finder.md`.
 4. **Near me waits for spec 11**: the button is shown only when the driver offers a search by location, so no switch is added.
 5. **Saved is included**, as a shared screen of build-spec 12.2 with a route in decision 2.
 6. **Journeys** in `skeleton/ui/e2e/inspection-finder/` (kit-ui open question 1).
-
+7. **Same build settings and blocker as Lease Check** (task 1.1, 4 December 2026): `next.config.mjs` with `typescript.ignoreBuildErrors` and `eslint.ignoreDuringBuilds`, and `next build` stopped by Next.js's TypeScript 7 check (lease-check design.md decisions 7 and 8).
+8. **Home wording after review** (task 1.3, `plain-language-reviewer`): the headline is "See what the city's inspectors recorded before you eat." instead of "… found …", which stated more than the records, and the intro is "Type a business name or an address to see the city's inspection records in plain words." Plural forms carry `{count}`.
 ## Verified facts
 
 This spec verifies nothing new. It relies on the facts of kit-ui (K1 to K7) and lease-check, the Amplify app address of docs/decisions/014, and `cities/nyc/restaurant-inspections.mapping.json` (dataset `43nn-pn8j`, key `camis`, severity from `critical_flag`, trade name from `dba`, record links from `recordUrlTemplate`).

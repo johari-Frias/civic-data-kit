@@ -6,16 +6,16 @@ Property-test tasks and accessibility-check tasks are required. Every property t
 
 Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/013). They come first, in this order. Every other task stays planned and is done after them. The deadline tasks need the `kit-ui` deadline tasks (kit-ui tasks 1 to 10) and `lease-check` tasks 1.1 and 7.1 first: the app settings Lease Check settles, and the deployment script.
 
-- [ ] 1. App folder and configuration (**Deadline**)
-  - [ ] 1.1 Write `apps/inspection-finder/package.json`, `next.config.ts`, `postcss.config.mjs` and `tsconfig.json` with the settings and versions lease-check task 1.1 recorded
+- [x] 1. App folder and configuration (**Deadline**)
+  - [x] 1.1 Write `apps/inspection-finder/package.json`, `next.config.ts`, `postcss.config.mjs` and `tsconfig.json` with the settings and versions lease-check task 1.1 recorded
     - Install. Confirm that pnpm asks for no build approval beyond `allowBuilds` and writes no `minimumReleaseAgeExclude` entry; if it does either, stop and report it.
     - _Requirements: 1.1, 1.2, 1.4_
-  - [ ] 1.2 Write `app.config.ts` with every switch off and the deadline parts, and a unit test that it passes `AppConfigSchema`
+  - [x] 1.2 Write `app.config.ts` with every switch off and the deadline parts, and a unit test that it passes `AppConfigSchema`
     - _Requirements: 2.1, 2.2, 2.3_
-  - [ ] 1.3 Write `messages/en.ts` with the keys the deadline screens use, from design.md "Wording"
+  - [x] 1.3 Write `messages/en.ts` with the keys the deadline screens use, from design.md "Wording"
     - Run the `plain-language-reviewer` agent on it and apply its findings.
     - _Requirements: 15.1, 15.2, 15.3, 15.4_
-  - [ ] 1.4 Write `app/layout.tsx` as Lease Check's
+  - [x] 1.4 Write `app/layout.tsx` as Lease Check's
     - _Requirements: 1.3, 1.4_
 
 - [ ] 2. Home (**Deadline**)

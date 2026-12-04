@@ -1,0 +1,190 @@
+{
+  "queriedAt": "2026-12-04",
+  "note": "Counts from the socrata MCP server and from the portal's /resource/4ijn-s7e5.json, as listed in docs/deployments/chicago.md. Free-text values were scanned in memory and are not saved here.",
+  "rows": 319170,
+  "distinctInspectionId": 319170,
+  "inspectionDate": {
+    "min": "2010-01-04T00:00:00.000",
+    "max": "2026-12-02T00:00:00.000"
+  },
+  "license_": {
+    "rowsWithValue": 319151,
+    "rowsWithoutValue": 19,
+    "rowsWithZero": 843,
+    "distinct": 49441,
+    "zeroCoversDistinctAddresses": 368
+  },
+  "licencesByDistinctAddressCount": {
+    "1": 32260,
+    "2": 16989,
+    "3": 157,
+    "4": 33,
+    "5": 1,
+    "9": 1,
+    "368": 1
+  },
+  "results": [
+    {
+      "value": "Pass",
+      "count": 165303
+    },
+    {
+      "value": "Fail",
+      "count": 61445
+    },
+    {
+      "value": "Pass w/ Conditions",
+      "count": 47214
+    },
+    {
+      "value": "Out of Business",
+      "count": 26068
+    },
+    {
+      "value": "No Entry",
+      "count": 14370
+    },
+    {
+      "value": "Not Ready",
+      "count": 4674
+    },
+    {
+      "value": "Business Not Located",
+      "count": 96
+    }
+  ],
+  "risk": [
+    {
+      "value": "Risk 1 (High)",
+      "count": 237747
+    },
+    {
+      "value": "Risk 2 (Medium)",
+      "count": 56538
+    },
+    {
+      "value": "Risk 3 (Low)",
+      "count": 24705
+    },
+    {
+      "value": "All",
+      "count": 91
+    },
+    {
+      "value": null,
+      "count": 89
+    }
+  ],
+  "inspection_type": {
+    "distinct": 110
+  },
+  "facility_type": {
+    "distinct": 528
+  },
+  "dba_name": {
+    "distinct": 35345,
+    "rowsWhereDifferentFromAkaName": 84735
+  },
+  "aka_name": {
+    "distinct": 33634
+  },
+  "filled": {
+    "n": 319170,
+    "dba_name": 319170,
+    "aka_name": 316745,
+    "license_": 319151,
+    "address": 319170,
+    "zip": 319128,
+    "city": 318986,
+    "latitude": 318105,
+    "location_zip": 72184
+  },
+  "cityTop20": [
+    {
+      "value": "CHICAGO",
+      "count": 317847
+    },
+    {
+      "value": "Chicago",
+      "count": 544
+    },
+    {
+      "value": null,
+      "count": 184
+    },
+    {
+      "value": "chicago",
+      "count": 175
+    },
+    {
+      "value": "CCHICAGO",
+      "count": 62
+    },
+    {
+      "value": "SCHAUMBURG",
+      "count": 30
+    },
+    {
+      "value": "EVANSTON",
+      "count": 28
+    },
+    {
+      "value": "CHicago",
+      "count": 22
+    },
+    {
+      "value": "MAYWOOD",
+      "count": 15
+    },
+    {
+      "value": "ELK GROVE VILLAGE",
+      "count": 13
+    },
+    {
+      "value": "CHICAGOCHICAGO",
+      "count": 12
+    },
+    {
+      "value": "OAK PARK",
+      "count": 12
+    },
+    {
+      "value": "CHICAGOO",
+      "count": 11
+    },
+    {
+      "value": "CHICAGO.",
+      "count": 10
+    },
+    {
+      "value": "SKOKIE",
+      "count": 10
+    },
+    {
+      "value": "CICERO",
+      "count": 9
+    },
+    {
+      "value": "BERWYN",
+      "count": 9
+    },
+    {
+      "value": "MERRIVILLE",
+      "count": 8
+    },
+    {
+      "value": "ELMHURST",
+      "count": 8
+    },
+    {
+      "value": "INACTIVE",
+      "count": 8
+    }
+  ],
+  "mapCentre": {
+    "avgLatitude": "41.8805394957298651",
+    "avgLongitude": "-87.6763545742748049",
+    "rows": 318105,
+    "where": "latitude IS NOT NULL AND longitude IS NOT NULL AND latitude != 0 AND longitude != 0"
+  }
+}

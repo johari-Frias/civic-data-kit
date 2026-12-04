@@ -430,7 +430,13 @@ Task 21.2 writes these as `docs/decisions/015-kit-ui-screens-and-data.md`.
 13. **Dataset names** fall back to "{city} {kind} records", so a new city needs no app wording.
 14. **The glossary popover in record rows** (C44).
 15. **App stylesheet.** `@civic-data-kit/ui/app.css` imports Tailwind CSS and the kit's styles, so each app's PostCSS builds the same CSS from one import (C38).
-
+16. **Checks at build time, in the screens** (decided while building tasks 2 and 6, 4 December 2026). `checkAppConfig` (in `config.ts`) and `checkAppWording` (in `app-messages.ts`) throw with every field named. Screens call them while rendering, so `next build`'s prerender fails on an invalid configuration or wording, and route files stay a single call.
+17. **Optional report wording** (task 2.2). `AppMessages.report` keys that only the `open-records` part shows (`sentenceNoneOpen`, `supportingNoneClosed`, `openHeading`, `noneOpen`, `seeAll`) are optional, and `checkAppWording` requires them when an app lists that part; Inspection Finder has no such part. `supportingNoneClosed` is added because the DS11 rules allow only the plural forms a locale uses, and English never selects a "zero" form.
+18. **Bundles validate the whole city** (task 3.1). A city whose `city.json` lists the app fails the build when any of its files fails `loadCity`, `parseLiveCity` or the mapping file-name rule, including a mapping of the other app, because the city's files are one unit (as `loadLiveCity` treats them).
+19. **`parseReportQuery(search, app)`** (task 4.2) takes the app, because the target is checked with `ReadPlaceInputSchema`, which needs it. `decodeMatch` accepts only dataset keys as match keys.
+20. **Shell variants** (task 5.1). `AppShell` has the variants `home` and `screen` (every other screen, with report spacing); the screen title is the page's one `h1`. The offline notice from `useOnline` is in the shell's notices slot on every screen; task 17.1 adds its journey.
+21. **App tests in the skeleton** (lease-check and inspection-finder task 1.2). The unit tests of each app's `app.config.ts` and wording live in `skeleton/ui/test/apps/`, because app folders hold only configuration, routes and wording (decision 2).
+22. **Report title** (task 2.3). The report's document title joins "{place} · {title} · {app}" in code, with no catalogue key, because the Spanish key would equal the English one.
 ## Verified facts
 
 | # | Fact | Source | Checked (UTC, 2026-12-04) |

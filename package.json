@@ -20,6 +20,7 @@
     "check:privacy": "tsx scripts/check-privacy.ts",
     "fixtures:record": "tsx skeleton/adapters/scripts/record-fixtures.ts",
     "snapshot:save": "tsx scripts/save-snapshot.ts",
+    "deploy:app": "tsx scripts/deploy-app.ts",
     "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {

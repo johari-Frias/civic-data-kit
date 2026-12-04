@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "city": "chicago",
+  "datasetKey": "building-violations",
+  "kind": "violation",
+  "app": "lease-check",
+  "placeKind": "building",
+  "source": {
+    "portal": "socrata",
+    "domain": "data.cityofchicago.org",
+    "id": "22u3-xenr",
+    "landingUrl": "https://data.cityofchicago.org/d/22u3-xenr"
+  },
+  "place": {
+    "idScheme": "property-group",
+    "idField": "property_group"
+  },
+  "fields": {
+    "sourceId": "id",
+    "eventDate": "violation_date",
+    "description": "violation_description",
+    "address": "address",
+    "lat": "latitude",
+    "lon": "longitude",
+    "status": "violation_status",
+    "closedDate": "violation_status_date",
+    "category": "violation_code"
+  },
+  "status": { "open": ["OPEN"], "closed": ["COMPLIED"], "other": ["NO ENTRY"], "default": "other" },
+  "severity": { "rule": "none" },
+  "blockedFields": ["inspector_id", "violation_inspector_comments", "violation_location"],
+  "privacyReview": [
+    {
+      "column": "violation_description",
+      "reason": "The Department of Buildings' standard short wording for each violation code. On 2026-12-04 the whole dataset had 1,403 distinct values, and each of the 1,574 codes had exactly one value. No value held an email address or an honorific ('DR' only as an abbreviation of door). The only phone numbers were three office numbers for rehabilitation assistance (written as 'NHS @' an address), in the standard wording of codes CN195309, CN195409 and CN195509."
+    },
+    {
+      "column": "violation_ordinance",
+      "reason": "The Department of Buildings' standard ordinance wording for each violation code. On 2026-12-04 the whole dataset had 1,399 distinct values, and each of the 1,574 codes had exactly one value. No value held an email address or an honorific. The only phone numbers were a number to call to arrange entry for a boiler inspection (code BR2010) and the same three rehabilitation-assistance office numbers. Words such as owner, tenant and apartment appear only in the ordinance text. The kit does not request this column."
+    }
+  ],
+  "firstYear": 2006,
+  "notice": "Lenders and title companies, please note: These data are historical in nature and should not be relied upon for real estate transactions. For transactional purposes such as closings, please consult the title commitment for outstanding enforcement actions in the Circuit Court of Cook County or the Chicago Department of Administrative Hearings. The information presented on this website is informational only and does not necessarily reflect the current condition of the building or property. The dataset contains cases where a respondent has been found to be liable as well as cases where the respondent has been found to be not liable.",
+  "freshness": { "expectedUpdate": "daily", "staleAfterDays": 7 }
+}

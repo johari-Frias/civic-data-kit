@@ -1,0 +1,324 @@
+{
+  "city": "chicago",
+  "entries": [
+    {
+      "datasetKey": "building-violations",
+      "category": "CN015062",
+      "plain": {
+        "en": "The city recorded that something was blocking an exit route and made it harder to get out of the building.",
+        "es": "La ciudad registró que algo bloqueaba una ruta de salida y dificultaba salir del edificio."
+      },
+      "sourceText": "Failed to remove obstruction from exitway that hampers travel and evacuation.  (13-160-070, 13-196-080)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN039013",
+      "plain": {
+        "en": "The city recorded that the approved card showing how many people may be in a room or space was not posted where people can see it. This rule covers theaters and other places where people gather.",
+        "es": "La ciudad registró que la tarjeta aprobada que indica cuántas personas pueden estar en un cuarto o espacio no estaba colocada a la vista. Esta regla cubre teatros y otros lugares donde se reúne la gente."
+      },
+      "sourceText": "Failed to post in a conspicuous location, the approved occupancy card indicating the number of people who may legally occupy such rooms and space in every theater, public assembly unit or open air assembly unit and in every room or portion of such units.  (13-84-410)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN044013",
+      "plain": {
+        "en": "The city recorded that openings around exposed pipes or shafts were not filled with an approved material that does not burn.",
+        "es": "La ciudad registró que las aberturas alrededor de tuberías o ejes expuestos no estaban rellenas con un material aprobado que no se quema."
+      },
+      "sourceText": "Failed to fill openings around exposed pipes or power shafting with approved noncombustible materials.  (15-8-640)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN061014",
+      "plain": {
+        "en": "The city recorded that the outside walls had holes, breaks, loose or rotting boards, or other damage that could let rain or damp in.",
+        "es": "La ciudad registró que las paredes exteriores tenían agujeros, roturas, tablas sueltas o podridas, u otros daños que podrían dejar entrar la lluvia o la humedad."
+      },
+      "sourceText": "Failed to maintain the exterior walls of a building or structure free from holes, breaks, loose or rotting boards or timbers and any other conditions which might admit rain or dampness to the walls.  (13-196-530(b), 13-196-641)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN070024",
+      "plain": {
+        "en": "The city recorded that parts of the porch were damaged or missing and needed to be repaired or replaced.",
+        "es": "La ciudad registró que partes del porche estaban dañadas o faltaban y había que repararlas o reemplazarlas."
+      },
+      "sourceText": "Failed to repair or replace defective or missing members of porch system.  (13-196-570, 13-196-641)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN073014",
+      "plain": {
+        "en": "The city recorded that an outside door was not kept in good condition and repair.",
+        "es": "La ciudad registró que una puerta exterior no se mantenía en buen estado."
+      },
+      "sourceText": "Failed to maintain exterior door in sound condition and repair.  (13-196-550(d) and (e), 13-196-641)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN074024",
+      "plain": {
+        "en": "The city recorded that a porch more than two steps high did not have rails at least three and a half feet above the porch floor.",
+        "es": "La ciudad registró que un porche de más de dos escalones de alto no tenía barandas de al menos tres pies y medio sobre el piso del porche."
+      },
+      "sourceText": "Failed to provide porch which is more than two risers high with rails not less than three and one-half feet above the floor of the porch.  (13-196-570(b), 13-196-641",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN077014",
+      "plain": {
+        "en": "The city recorded that a fence was not kept in good condition and repair.",
+        "es": "La ciudad registró que una cerca no se mantenía en buen estado."
+      },
+      "sourceText": "Failed to maintain fence in good condition and repair.  (7-28-060, 13-196-630, 13-196-641)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN104015",
+      "plain": {
+        "en": "The city recorded broken, missing or damaged window panes that needed to be replaced.",
+        "es": "La ciudad registró vidrios de ventana rotos, faltantes o dañados que había que reemplazar."
+      },
+      "sourceText": "Replace broken, missing or defective window panes. (13-196-550 A)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN105055",
+      "plain": {
+        "en": "The city recorded that the entrance door of a home did not have a door viewer (peephole).",
+        "es": "La ciudad registró que la puerta de entrada de una vivienda no tenía mirilla."
+      },
+      "sourceText": "Failed to install door viewing device at the entrance door of a dwelling unit.  (13-164-030)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN107015",
+      "plain": {
+        "en": "The city recorded that a shared hallway or stairway did not have enough light.",
+        "es": "La ciudad registró que un pasillo o una escalera de uso común no tenía suficiente luz."
+      },
+      "sourceText": "Failed to provide and maintain adequate illumination for public hall and stairwell.  (13-196-080, 13-196-450, 13-160-660, 13-160-670)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN107035",
+      "plain": {
+        "en": "The city recorded that exit signs were not kept lit while the building was in use, or were not kept in good condition.",
+        "es": "La ciudad registró que los letreros de salida no se mantenían encendidos mientras el edificio estaba en uso, o no se mantenían en buen estado."
+      },
+      "sourceText": "Failed to maintain all exit signs illuminated when building is occupied and otherwise maintain exit signs in good condition.  (13-196-090, 13-160-700 thru 13-160-770)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN131026",
+      "plain": {
+        "en": "The city recorded a damaged screen that needed to be repaired or replaced.",
+        "es": "La ciudad registró un mosquitero dañado que había que reparar o reemplazar."
+      },
+      "sourceText": "Repair or replace defective screen. (13-196-560 B)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN190019",
+      "plain": {
+        "en": "The city recorded that an inspection of the property needed to be arranged.",
+        "es": "La ciudad registró que había que coordinar una inspección de la propiedad."
+      },
+      "sourceText": "Arrange for inspection of premises. (13-12-100)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN190029",
+      "plain": {
+        "en": "The city recorded that a follow-up inspection was pending.",
+        "es": "La ciudad registró que había una reinspección pendiente."
+      },
+      "sourceText": "pending notice reinspection",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN194019",
+      "plain": {
+        "en": "The city recorded that something needed to be repaired or replaced. The city's wording does not say what.",
+        "es": "La ciudad registró que había que reparar o reemplazar algo. El texto de la ciudad no dice qué."
+      },
+      "sourceText": "Repair or replace",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN196029",
+      "plain": {
+        "en": "The city recorded that the building did not have a sign, visible from the street, with the name, address and phone number of the owner or of whoever manages the building.",
+        "es": "La ciudad registró que el edificio no tenía un letrero, visible desde la calle, con el nombre, la dirección y el teléfono del propietario o de quien administra el edificio."
+      },
+      "sourceText": "Post name, address, and telephone of owner, owner's agent for managing, controlling or collecting rents, and any other person managing or controlling building conspicuously where accessible or visible to public way. (13-12-030)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "CN198019",
+      "plain": {
+        "en": "The city recorded that a building registration statement needed to be filed with the Department of Buildings.",
+        "es": "La ciudad registró que había que presentar una declaración de registro del edificio ante el Departamento de Edificios."
+      },
+      "sourceText": "File building registration statement with Building Dept. (13-10-030, 13-10-040)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "EL0084",
+      "plain": {
+        "en": "The city's wording for this record points to the inspector's comments. This app does not show those comments. Check the official record.",
+        "es": "El texto de la ciudad para este registro remite a los comentarios del inspector. Esta aplicación no muestra esos comentarios. Consulte el registro oficial."
+      },
+      "sourceText": "SEE INSPECTOR COMMENTS",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "EL1819",
+      "plain": {
+        "en": "The city recorded damaged light fixtures that needed to be replaced.",
+        "es": "La ciudad registró lámparas dañadas que había que reemplazar."
+      },
+      "sourceText": "Replace defective light fixtures. (14E-4-410.20, 14E-4-410.21, 14E-4-410.22, 14E-4-410.23)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "RF305011",
+      "plain": {
+        "en": "The city recorded that protective covers on the electrical parts of refrigeration or air conditioning equipment needed to be replaced.",
+        "es": "La ciudad registró que había que reemplazar las tapas protectoras de las partes eléctricas de equipos de refrigeración o aire acondicionado."
+      },
+      "sourceText": "Replace protective electrical covers for refrigeration/air conditioning equipment. (13-192-760)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "building-violations",
+      "category": "VT1010",
+      "plain": {
+        "en": "The city recorded that a final inspection needed to be arranged once work on a ventilation or warm air heating system was finished.",
+        "es": "La ciudad registró que había que coordinar una inspección final al terminar el trabajo en un sistema de ventilación o de calefacción por aire caliente."
+      },
+      "sourceText": "Arrange mechanical ventilation or warm air heating system final inspection when work completed. (13-12-100, 13-176-310, 13-184-140)",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "food-inspections",
+      "category": "Business Not Located",
+      "plain": {
+        "en": "The city recorded that the business could not be found at the time of this inspection.",
+        "es": "La ciudad registró que, al momento de esta inspección, no se pudo encontrar el negocio."
+      },
+      "sourceText": "Business Not Located",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "food-inspections",
+      "category": "Fail",
+      "plain": {
+        "en": "The inspection result was fail. The city's description of this dataset says this means the inspector found critical or serious violations that could not be corrected during the inspection. It does not always mean the business license was suspended.",
+        "es": "El resultado de la inspección fue «Fail» (reprobado). La descripción de estos datos de la ciudad dice que esto significa que el inspector encontró infracciones críticas o graves que no se pudieron corregir durante la inspección. No siempre significa que se suspendió la licencia del negocio."
+      },
+      "sourceText": "Fail",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "food-inspections",
+      "category": "No Entry",
+      "plain": {
+        "en": "The city recorded the result No Entry for this inspection. The dataset does not explain this result further.",
+        "es": "La ciudad registró el resultado «No Entry» (sin entrada) para esta inspección. Los datos no explican más este resultado."
+      },
+      "sourceText": "No Entry",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "food-inspections",
+      "category": "Not Ready",
+      "plain": {
+        "en": "The city recorded the result Not Ready for this inspection. The dataset does not explain this result further.",
+        "es": "La ciudad registró el resultado «Not Ready» (no está listo) para esta inspección. Los datos no explican más este resultado."
+      },
+      "sourceText": "Not Ready",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "food-inspections",
+      "category": "Out of Business",
+      "plain": {
+        "en": "The city recorded that the business was found to be out of business at the time of this inspection.",
+        "es": "La ciudad registró que, al momento de esta inspección, se encontró que el negocio ya no operaba."
+      },
+      "sourceText": "Out of Business",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "food-inspections",
+      "category": "Pass",
+      "plain": {
+        "en": "The inspection result was pass. The city's description of this dataset says a pass means the inspector found no critical or serious violations.",
+        "es": "El resultado de la inspección fue «Pass» (aprobado). La descripción de estos datos de la ciudad dice que esto significa que el inspector no encontró infracciones críticas ni graves."
+      },
+      "sourceText": "Pass",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "food-inspections",
+      "category": "Pass w/ Conditions",
+      "plain": {
+        "en": "The inspection result was pass with conditions. The city's description of this dataset says this means the inspector found critical or serious violations, and they were corrected during the inspection.",
+        "es": "El resultado de la inspección fue «Pass w/ Conditions» (aprobado con condiciones). La descripción de estos datos de la ciudad dice que esto significa que el inspector encontró infracciones críticas o graves, y que se corrigieron durante la inspección."
+      },
+      "sourceText": "Pass w/ Conditions",
+      "reviewedBy": "",
+      "reviewed": false
+    }
+  ]
+}

@@ -60,10 +60,10 @@ The maintainer approves this spec as a whole, including the decisions recorded i
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL provide the package `@civic-data-kit/ui` in `skeleton/ui`, exporting TypeScript source through `exports` (`.`, `./styles.css` and `./fonts`), with no build step.
+1. THE SYSTEM SHALL provide the package `@civic-data-kit/ui` in `skeleton/ui`, exporting TypeScript source through `exports` (`.`, `./styles.css`, `./fonts`, and from kit-ui C38 `./app.css` and the Node-only build-time reader `./server`), with no build step.
 2. THE SYSTEM SHALL build components with React 19 and React Aria Components at the versions in "Verified facts", and SHALL declare React and React DOM as peer dependencies with the range `^19.0.0`, which Next.js 15 accepts (V2).
 3. THE SYSTEM SHALL style components only with Tailwind CSS 4 utilities generated from the design tokens, and SHALL declare Tailwind CSS as a peer dependency.
-4. THE SYSTEM SHALL use no Node.js-only API, no `next/*` module and no import from `@civic-data-kit/adapters` in `skeleton/ui/src`.
+4. THE SYSTEM SHALL use no Node.js-only API, no `next/*` module, no `@civic-data-kit/adapters/node` and no `@civic-data-kit/core/cities` in `skeleton/ui/src`, and SHALL import nothing from `@civic-data-kit/adapters` in `skeleton/ui/src/components`; the shared screens in `skeleton/ui/src/screens` may import its browser-safe main entry (kit-ui C37).
 5. THE SYSTEM SHALL render every component on the server and in the browser with the same markup, so that the apps can render pages on the server.
 6. WHEN dependencies are installed, THE SYSTEM SHALL need no build-script approval beyond the entries under `allowBuilds` in `pnpm-workspace.yaml`, and SHALL add no `minimumReleaseAgeExclude` entry.
 7. THE SYSTEM SHALL take every domain shape from `@civic-data-kit/core` and SHALL never redefine a domain type.
@@ -128,7 +128,7 @@ The maintainer approves this spec as a whole, including the decisions recorded i
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL take every user-facing string that a component shows on its own from an English and a Spanish catalogue in `skeleton/ui`, and SHALL take app-specific text, such as headings, button labels and question wording, from props.
+1. THE SYSTEM SHALL take every user-facing string that a component or a shared screen (kit-ui C40, keys starting with `screen.`) shows on its own from an English and a Spanish catalogue in `skeleton/ui`, and SHALL take app-specific text, such as headings, button labels and question wording, from props.
 2. THE SYSTEM SHALL keep both catalogues with the same keys and the same placeholders for each key, and SHALL give each plural message every form that the language's plural rules use (property DS11).
 3. THE SYSTEM SHALL mark every Spanish message for human review until a reviewer's role is recorded for it.
 4. THE SYSTEM SHALL use the fixed text of `.kiro/steering/plain-language.md` exactly: the empty-state sentence, the AI panel label, the footer disclaimer and "Snapshot from {date}", with their Spanish translations.

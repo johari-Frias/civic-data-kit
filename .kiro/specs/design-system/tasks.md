@@ -16,7 +16,7 @@ Property-test tasks and accessibility-check tasks are required. Every property t
     - Run `pnpm audit --audit-level high`. If it reports an advisory, stop and report it.
     - _Requirements: 1.1, 1.2, 1.3, 1.6_
   - [x] 1.2 Create `src/index.ts` and the boundary test
-    - The test checks that no file in `src` imports `node:`, `next/` or `@civic-data-kit/adapters`, or uses `process.`, `require(`, `Buffer` or `__dirname`.
+    - The test checks that no file in `src` imports `node:`, `next/`, `@civic-data-kit/adapters/node` or `@civic-data-kit/core/cities`, or uses `process.`, `require(`, `Buffer` or `__dirname`; that no file in `src/components` imports `@civic-data-kit/adapters`; and that only `server/` imports `@civic-data-kit/core/cities` (changed by kit-ui C37 and C38).
     - _Requirements: 1.4, 1.7_
 
 - [x] 2. Tokens, themes and typefaces
@@ -129,44 +129,44 @@ Property-test tasks and accessibility-check tasks are required. Every property t
   - [x] 9.3 Stories: home; report with 0, 1, 3, 8, 9 and 250 open, on the page and on a card
     - _Requirements: 25.1_
 
-- [ ] 10. Search card
-  - [ ] 10.1 Write `CityPicker` on React Aria `Select`
+- [x] 10. Search card
+  - [x] 10.1 Write `CityPicker` on React Aria `Select`
     - _Requirements: 9.1, 9.7_
-  - [ ] 10.2 Write `SearchBox` on React Aria `ComboBox`, with the suggestion list and states of N11 and the live count
+  - [x] 10.2 Write `SearchBox` on React Aria `ComboBox`, with the suggestion list and states of N11 and the live count
     - _Requirements: 9.2, 9.3, 9.4, 9.5, 9.6_
-  - [ ] 10.3 Write `SearchCard`, with stories for every state of design.md's inventory and `play` tests: type, move with the arrow keys, choose with Enter, close with Escape, submit with no suggestions available
+  - [x] 10.3 Write `SearchCard`, with stories for every state of design.md's inventory and `play` tests: type, move with the arrow keys, choose with Enter, close with Escape, submit with no suggestions available
     - _Requirements: 9.1 to 9.7, 25.4_
 
-- [ ] 11. Freshness badge and notices
-  - [ ] 11.1 Write `FreshnessBadge` and the `Notice` kinds of N16 and N17, with stories and a `play` test that a notice added after render is announced as a status message
+- [x] 11. Freshness badge and notices
+  - [x] 11.1 Write `FreshnessBadge` and the `Notice` kinds of N16 and N17, with stories and a `play` test that a notice added after render is announced as a status message
     - _Requirements: 10.1 to 10.5_
 
-- [ ] 12. Severity and summary cards
-  - [ ] 12.1 Write `SeverityTag`, with stories
+- [x] 12. Severity and summary cards
+  - [x] 12.1 Write `SeverityTag`, with stories
     - _Requirements: 11.1 to 11.4_
-  - [ ] 12.2 Write `src/logic/severity-rows.ts`, `AddressCard`, `PlainSentenceCard` and `LatestInspectionCard`, with stories
+  - [x] 12.2 Write `src/logic/severity-rows.ts`, `AddressCard`, `PlainSentenceCard` and `LatestInspectionCard`, with stories
     - _Requirements: 12.1 to 12.5_
-  - [ ] 12.3 Property test DS17: summary counts and severity rows equal `summarise`
+  - [x] 12.3 Property test DS17: summary counts and severity rows equal `summarise`
     - _Requirements: 12.3, 12.5_
-  - [ ] 12.4 Extend property test DS7 to severity tags
+  - [x] 12.4 Extend property test DS7 to severity tags
     - _Requirements: 11.1, 11.4_
 
-- [ ] 13. Timeline
-  - [ ] 13.1 Write `src/logic/year-chart.ts` and `YearChart`, with the screen-reader table and the scroll area of N5
+- [x] 13. Timeline
+  - [x] 13.1 Write `src/logic/year-chart.ts` and `YearChart`, with the screen-reader table and the scroll area of N5
     - _Requirements: 13.1, 13.2, 13.3_
-  - [ ] 13.2 Property test DS8: columns, counts, heights and the table
+  - [x] 13.2 Property test DS8: columns, counts, heights and the table
     - _Requirements: 13.1, 13.2_
-  - [ ] 13.3 Write `HistoryTimeline`, with stories
+  - [x] 13.3 Write `HistoryTimeline`, with stories
     - _Requirements: 13.4_
 
 - [ ] 14. Records
-  - [ ] 14.1 Write `src/logic/official-wording.ts` and `RecordRow`, with stories for each wording case of build-spec 12.6
+  - [x] 14.1 Write `src/logic/official-wording.ts` and `RecordRow`, with stories for each wording case of build-spec 12.6
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.8_
-  - [ ] 14.2 Property test DS14: official wording and titles; unreviewed entries change nothing
+  - [x] 14.2 Property test DS14: official wording and titles; unreviewed entries change nothing
     - _Requirements: 14.2, 14.3, 14.4, 16.3_
-  - [ ] 14.3 Write `src/logic/filters.ts`, `RecordFilters` and `RecordList`, with stories and `play` tests for choosing filters, the live count and clearing; extend DS7 to chosen chips
+  - [x] 14.3 Write `src/logic/filters.ts`, `RecordFilters` and `RecordList`, with stories and `play` tests for choosing filters, the live count and clearing; extend DS7 to chosen chips
     - _Requirements: 14.1, 14.5, 14.6, 14.7_
-  - [ ] 14.4 Property test DS9: filters
+  - [x] 14.4 Property test DS9: filters
     - _Requirements: 14.5_
   - [ ] 14.5 Write `RecordDetail` and `GlossaryPopover`, with stories and a `play` test that focus moves into the popover and back on Escape
     - _Requirements: 15.1, 15.2, 16.1, 16.2, 16.3_
@@ -179,10 +179,10 @@ Property-test tasks and accessibility-check tasks are required. Every property t
   - [ ] 15.3 Write `QuestionsList` and `ComparisonCard`, with stories
     - _Requirements: 19.1, 19.2, 20.1, 20.2, 20.3_
 
-- [ ] 16. Empty, error and loading states
-  - [ ] 16.1 Write `EmptyState`, `ErrorState` and `LoadingState`, with stories
+- [x] 16. Empty, error and loading states
+  - [x] 16.1 Write `EmptyState`, `ErrorState` and `LoadingState`, with stories
     - _Requirements: 21.1 to 21.4_
-  - [ ] 16.2 Property test DS13: the empty state never says no records were found for an incomplete report
+  - [x] 16.2 Property test DS13: the empty state never says no records were found for an incomplete report
     - _Requirements: 21.1, 21.2_
 
 - [ ] 17. Map with list twin

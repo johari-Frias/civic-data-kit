@@ -59,8 +59,8 @@ const SKIP_TAGS = new Set(["STYLE", "SCRIPT", "TEMPLATE", "NOSCRIPT", "CANVAS", 
 
 /**
  * The story's root: the element, directly under body, that holds the decorator's main landmark. It is the harness's
- * wrapper, so only its descendants are checked. Overlays that React Aria portals to the body join the check with the
- * first component that has one (tasks 10 and 14).
+ * wrapper, so only its descendants are checked. Overlays that React Aria portals to the body are found by
+ * `overlayRoots` and checked as well (task 10).
  */
 export function storyRoot(doc: Document): Element | undefined {
   const main = doc.querySelector("main");
@@ -69,13 +69,36 @@ export function storyRoot(doc: Document): Element | undefined {
   return node ?? undefined;
 }
 
-/** The elements the story drew: the descendants of the root. The root itself is the test harness's own wrapper. */
-function* elementsOf(root: Element): Generator<Element> {
+/**
+ * The overlays a story has open: React Aria portals each popover to the body, outside the story root, as an element
+ * with a `data-trigger` attribute (the component that opened it, such as "ComboBox" or "Select"). An overlay is a
+ * component's own element, so it is checked together with its descendants.
+ */
+export function overlayRoots(doc: Document): Element[] {
+  const root = storyRoot(doc);
+  const out: Element[] = [];
+  for (const child of doc.body.children) {
+    if (child === root) continue;
+    if (child.matches("[data-trigger]")) out.push(child);
+    else out.push(...child.querySelectorAll("[data-trigger]"));
+  }
+  return out;
+}
+
+/**
+ * The elements to check: the descendants of the root, and the root itself when `includeRoot` is set (an overlay).
+ * The story root is the test harness's own wrapper, so it is left out.
+ */
+function* elementsOf(root: Element, includeRoot = false): Generator<Element> {
+  if (includeRoot) yield root;
   for (const el of root.querySelectorAll("*")) yield el;
 }
 
-/** DS2: the problems, one line each, for colours that are not tokens of the active theme. Empty when the story is clean. */
-export function checkTokenColours(root: Element, tokenHexes: ReadonlySet<string>): string[] {
+/**
+ * DS2: the problems, one line each, for colours that are not tokens of the active theme. Empty when the story is clean.
+ * `includeRoot` checks the root element too, for an overlay.
+ */
+export function checkTokenColours(root: Element, tokenHexes: ReadonlySet<string>, includeRoot = false): string[] {
   const problems: string[] = [];
   const report = (el: Element, property: string, value: string): void => {
     const label = `${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? `.${el.className.split(/\s+/)[0]}` : ""}`;
@@ -86,7 +109,7 @@ export function checkTokenColours(root: Element, tokenHexes: ReadonlySet<string>
     for (const c of coloursIn(value)) if (!isAllowedColour(c, tokenHexes, inShadow)) report(el, property, value);
   };
 
-  for (const el of elementsOf(root)) {
+  for (const el of elementsOf(root, includeRoot)) {
     if (SKIP_TAGS.has(el.tagName.toUpperCase())) continue;
     const cs = getComputedStyle(el);
     if (cs.display === "none") continue;
@@ -137,7 +160,7 @@ export function englishOnlyPatterns(): Array<{ key: MessageKey; pattern: RegExp 
 }
 
 /** The problems, one line each, for English catalogue text found on a Spanish page. Text inside lang="en" is allowed (requirement 6.8). */
-export function checkSpanishText(root: Element): string[] {
+export function checkSpanishText(root: Element, includeRoot = false): string[] {
   const patterns = englishOnlyPatterns();
   const problems: string[] = [];
   const isSpanish = (el: Element | null): boolean => (el?.closest("[lang]")?.getAttribute("lang") ?? "es").toLowerCase().startsWith("es");
@@ -153,6 +176,6 @@ export function checkSpanishText(root: Element): string[] {
     const parent = n.parentElement;
     if (parent && !SKIP_TAGS.has(parent.tagName.toUpperCase())) test(parent, "text", n.textContent);
   }
-  for (const el of elementsOf(root)) for (const attr of ["aria-label", "title", "alt"]) test(el, attr, el.getAttribute(attr));
+  for (const el of elementsOf(root, includeRoot)) for (const attr of ["aria-label", "title", "alt"]) test(el, attr, el.getAttribute(attr));
   return problems;
 }

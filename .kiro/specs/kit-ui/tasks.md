@@ -8,44 +8,44 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
 
 Screens and states marked S in design.md are built in the approved look and listed in PLAN.md under "Needs you" (task 10.1).
 
-- [ ] 1. Screens in the skeleton (**Deadline**)
-  - [ ] 1.1 Add `@civic-data-kit/adapters` (`workspace:*`) to `skeleton/ui/package.json`, create `src/screens/index.ts`, and change the boundary test as in design.md "Node tests" (C37)
+- [x] 1. Screens in the skeleton (**Deadline**)
+  - [x] 1.1 Add `@civic-data-kit/adapters` (`workspace:*`) to `skeleton/ui/package.json`, create `src/screens/index.ts`, and change the boundary test as in design.md "Node tests" (C37)
     - Prove the new test: a temporary file in `src/components/` that imports `@civic-data-kit/adapters`, and one in `src/screens/` that imports `@civic-data-kit/adapters/node`, each fail it. Remove both.
     - Write C37, C38 and C39 into the design-system spec: requirement 1.1 (exports) and 1.4 (imports), design "Files" (the `RouterProvider` sentence) and "Testing strategy" (boundaries), and the task 1.2 description.
     - _Requirements: 1.1, 1.3, 1.4_
-  - [ ] 1.2 Write `src/app.css` and add the `./app.css` export (C38)
+  - [x] 1.2 Write `src/app.css` and add the `./app.css` export (C38)
     - _Requirements: 1.2, 30.1_
-  - [ ] 1.3 Extend the design-system check for hard-coded strings to `src/screens/**/*.tsx`
+  - [x] 1.3 Extend the design-system check for hard-coded strings to `src/screens/**/*.tsx`
     - _Requirements: 24.1_
 
-- [ ] 2. Configuration and wording shapes (**Deadline**)
-  - [ ] 2.1 Write `src/screens/config.ts`: `FEATURE_SWITCHES`, `ReportPart`, `AppConfig`, `AppConfigSchema`, `isOn`, with unit tests for every rule of design.md "App configuration"
+- [x] 2. Configuration and wording shapes (**Deadline**)
+  - [x] 2.1 Write `src/screens/config.ts`: `FEATURE_SWITCHES`, `ReportPart`, `AppConfig`, `AppConfigSchema`, `isOn`, with unit tests for every rule of design.md "App configuration"
     - _Requirements: 2.1, 2.2, 2.3, 2.6_
-  - [ ] 2.2 Write `src/screens/app-messages.ts` (`AppMessages`), `logic/datasets.ts` (`datasetName`) and the helper the app specs use to check that an app's `en.ts` and `es.ts` have the same keys and placeholders
+  - [x] 2.2 Write `src/screens/app-messages.ts` (`AppMessages`), `logic/datasets.ts` (`datasetName`) and the helper the app specs use to check that an app's `en.ts` and `es.ts` have the same keys and placeholders
     - _Requirements: 9.4, 24.1_
-  - [ ] 2.3 Add the `screen.*` keys the deadline screens show to the `skeleton/ui` catalogues, English from design.md, Spanish drafts marked `null` in `review.ts` (C40)
+  - [x] 2.3 Add the `screen.*` keys the deadline screens show to the `skeleton/ui` catalogues, English from design.md, Spanish drafts marked `null` in `review.ts` (C40)
     - Write C40 into design-system requirement 6.1 and its design "Messages and formatting".
     - Run the `plain-language-reviewer` agent on the new keys and apply its findings.
     - _Requirements: 24.1, 24.5, 25.1, 25.2, 25.5_
 
-- [ ] 3. City data at build time (**Deadline**)
-  - [ ] 3.1 Write `server/index.ts` (`loadAppBundles`) and the `./server` export, as in design.md "City data at build time"
+- [x] 3. City data at build time (**Deadline**)
+  - [x] 3.1 Write `server/index.ts` (`loadAppBundles`) and the `./server` export, as in design.md "City data at build time"
     - Unit tests against the real `cities/nyc`: Lease Check gets the two housing mappings, Inspection Finder the restaurant mapping, no unreviewed glossary entry, the snapshots of those datasets only.
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.6_
-  - [ ] 3.2 Property test KU7: the city bundle, on temporary `cities/` folders
+  - [x] 3.2 Property test KU7: the city bundle, on temporary `cities/` folders
     - Include a city whose `apps` does not list the app, a city with no mapping for the app, an invalid mapping, and snapshot files of other datasets.
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
 
-- [ ] 4. The driver in the browser and the report address (**Deadline**)
-  - [ ] 4.1 Write `src/screens/data.tsx`: `useCities`, `useDriver`, `useOnline`, and the schema checks of driver results
+- [x] 4. The driver in the browser and the report address (**Deadline**)
+  - [x] 4.1 Write `src/screens/data.tsx`: `useCities`, `useDriver`, `useOnline`, and the schema checks of driver results
     - _Requirements: 4.1, 4.2, 4.3, 4.5_
-  - [ ] 4.2 Write `src/screens/address.ts`: `reportHref`, `parseReportQuery`, `encodeMatch`, `decodeMatch`
+  - [x] 4.2 Write `src/screens/address.ts`: `reportHref`, `parseReportQuery`, `encodeMatch`, `decodeMatch`
     - _Requirements: 5.1, 5.2, 5.3, 5.5, 5.6_
-  - [ ] 4.3 Property test KU1: report address round trip, and refusal of altered addresses
+  - [x] 4.3 Property test KU1: report address round trip, and refusal of altered addresses
     - _Requirements: 5.1 to 5.6_
 
-- [ ] 5. Shell (**Deadline**)
-  - [ ] 5.1 Write `src/screens/document.tsx` (`KitDocument`) and `src/screens/shell.tsx` (`AppShell`): the theme script in the head, the skip link (S9), the home and report top bars, the notices slot, `main`, and the footer with the disclaimer, the one link, the city's disclaimer and terms, and the theme switch
+- [x] 5. Shell (**Deadline**)
+  - [x] 5.1 Write `src/screens/document.tsx` (`KitDocument`) and `src/screens/shell.tsx` (`AppShell`): the theme script in the head, the skip link (S9), the home and report top bars, the notices slot, `main`, and the footer with the disclaimer, the one link, the city's disclaimer and terms, and the theme switch
     - Read the Next.js 15 Metadata API from the official documentation and record the option names the routes use (title template, description, preview image) in the Kiro log.
     - Tests: static markup has one `main`, the skip link first, the fixed disclaimer, the city's disclaimer unchanged after "The city wrote:", and no language switch while `lang.es` is off.
     - _Requirements: 23.2, 24.3, 28.1, 28.2, 28.3_

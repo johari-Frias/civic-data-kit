@@ -6,17 +6,17 @@ Property-test tasks and accessibility-check tasks are required. Every property t
 
 Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/013). They come first, in this order. Every other task stays planned and is done after them. The deadline tasks need the `kit-ui` deadline tasks first (kit-ui tasks 1 to 10).
 
-- [ ] 1. App folder and configuration (**Deadline**)
-  - [ ] 1.1 Write `apps/lease-check/package.json`, `next.config.ts`, `postcss.config.mjs` and `tsconfig.json` as in design.md "Files"
+- [x] 1. App folder and configuration (**Deadline**)
+  - [x] 1.1 Write `apps/lease-check/package.json`, `next.config.ts`, `postcss.config.mjs` and `tsconfig.json` as in design.md "Files"
     - Read the versions of `postcss`, `@types/react` and `@types/react-dom` from the npm registry and record them in the Kiro log. Install. Confirm that pnpm asks for no build approval beyond `allowBuilds` and writes no `minimumReleaseAgeExclude` entry; if it does either, stop and report it. Run `pnpm audit --audit-level high`; if it reports an advisory, stop and report it.
     - Run `next build` with an empty page and settle open question 1 of design.md: record in the Kiro log whether Next.js 15.5.29 builds with the workspace's TypeScript 7, and what was set. If it cannot build at all, stop and ask.
     - _Requirements: 1.1, 1.2, 1.4_
-  - [ ] 1.2 Write `app.config.ts` with every switch off and the deadline parts, and a unit test that it passes `AppConfigSchema`
+  - [x] 1.2 Write `app.config.ts` with every switch off and the deadline parts, and a unit test that it passes `AppConfigSchema`
     - _Requirements: 2.1, 2.2, 2.3_
-  - [ ] 1.3 Write `messages/en.ts` with the keys the deadline screens use, from design.md "Wording"
+  - [x] 1.3 Write `messages/en.ts` with the keys the deadline screens use, from design.md "Wording"
     - Run the `plain-language-reviewer` agent on it and apply its findings.
     - _Requirements: 13.1, 13.2, 13.4_
-  - [ ] 1.4 Write `app/layout.tsx`: the kit-ui stylesheet and fonts, the page metadata with the option names recorded in kit-ui task 5.1, and `KitDocument`
+  - [x] 1.4 Write `app/layout.tsx`: the kit-ui stylesheet and fonts, the page metadata with the option names recorded in kit-ui task 5.1, and `KitDocument`
     - _Requirements: 1.3, 1.4_
 
 - [ ] 2. Home (**Deadline**)
@@ -48,7 +48,7 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
     - _Requirements: 1.3, 14.4, 16.4_
 
 - [ ] 7. Deployment (**Deadline**)
-  - [ ] 7.1 Write `scripts/deploy-app.ts` and the root command `pnpm deploy:app`, as in design.md "Deployment"
+  - [x] 7.1 Write `scripts/deploy-app.ts` and the root command `pnpm deploy:app`, as in design.md "Deployment"
     - Choose the zip library (open question 3): read its version and licence from the npm registry and record them. Read the AWS CLI command that reads a job's status, and its status values, from the AWS CLI reference and record them.
     - Unit tests, with no AWS call: the argument check, the app ID table, the zip's entry names (relative, forward slashes, `index.html` at the root), and that no output line holds the upload URL.
     - Write C45 into `.kiro/steering/tech.md`.

@@ -5,6 +5,15 @@ packages:
   - "infra"
 allowBuilds:
   esbuild: true
+# Storybook 11.0.2 (decision 009) was published on 2026-12-03 at 13:03 UTC, inside pnpm 11's one-day minimum release
+# age, so pnpm writes these entries on install. They have no effect once the release is a day old.
+minimumReleaseAgeExclude:
+  - '@storybook/addon-a11y@11.0.2'
+  - '@storybook/addon-vitest@11.0.2'
+  - '@storybook/builder-vite@11.0.2'
+  - '@storybook/react-vite@11.0.2'
+  - '@storybook/react@11.0.2'
+  - storybook@11.0.2
 overrides:
   # Next.js 15.5.29 pins postcss below the versions that fix GHSA-r28c-9q8g-f849 and three more advisories.
   "next>postcss": "8.5.34"

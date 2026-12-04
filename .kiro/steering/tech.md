@@ -58,6 +58,7 @@ Take exact configuration syntax for AWS services from the matching Kiro power or
 | `pnpm test:live` | Checks the adapters against the live portals. Not part of `pnpm verify` or CI. Run it before recording fixtures and before saving snapshots. |
 | `pnpm snapshot:save` | Saves a snapshot of one dataset: `--city <key> --dataset <datasetKey>` with `--all`, or with `--place <placeId>` repeated. A Socrata app token is read from `SOCRATA_APP_TOKEN` when set. |
 | `pnpm fixtures:record` | Records the adapter test fixtures listed in `skeleton/adapters/test/fixtures/plan.json`. `--entry <name>`, repeated, records only those entries. |
+| `pnpm deploy:app <app>` | Runs `scripts/deploy-app.ts` for `lease-check` or `inspection-finder`: builds the app, zips its `out/` folder and publishes it with the Amplify manual deployment of docs/decisions/014, then checks the public address. Not part of `pnpm verify` or CI. |
 
 Run `pnpm verify` before reporting any task as done.
 

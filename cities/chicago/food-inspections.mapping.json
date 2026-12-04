@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "city": "chicago",
+  "datasetKey": "food-inspections",
+  "kind": "inspection",
+  "app": "inspection-finder",
+  "placeKind": "business",
+  "source": {
+    "portal": "socrata",
+    "domain": "data.cityofchicago.org",
+    "id": "4ijn-s7e5",
+    "landingUrl": "https://data.cityofchicago.org/d/4ijn-s7e5"
+  },
+  "place": {
+    "idScheme": "license",
+    "idField": "license_"
+  },
+  "fields": {
+    "sourceId": "inspection_id",
+    "eventDate": "inspection_date",
+    "address": "address",
+    "postcode": "zip",
+    "lat": "latitude",
+    "lon": "longitude",
+    "category": "results",
+    "result": "results",
+    "tradeName": "dba_name"
+  },
+  "status": { "open": [], "closed": [], "default": "other" },
+  "severity": { "rule": "none" },
+  "blockedFields": ["violations"],
+  "firstYear": 2010,
+  "notice": "Attempts have been made to minimize any and all duplicate inspection reports. However, the dataset may still contain such duplicates and the appropriate precautions should be exercised when viewing or analyzing these data. The result of the inspections (pass, pass with conditions or fail) as well as the violations noted are based on the findings identified and reported by the inspector at the time of the inspection, and may not reflect the findings noted at other times.",
+  "freshness": { "expectedUpdate": "daily", "staleAfterDays": 7 }
+}

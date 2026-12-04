@@ -1,0 +1,30 @@
+{
+  "datasetKey": "food-inspections",
+  "id": "4ijn-s7e5",
+  "name": "Food Inspections",
+  "attribution": "City of Chicago",
+  "attributionLink": "http://www.cityofchicago.org",
+  "license": {
+    "name": "See Terms of Use"
+  },
+  "licenseId": "SEE_TERMS_OF_USE",
+  "rowsUpdatedAt": "2026-12-03T10:12:59Z",
+  "viewLastModified": "2024-12-05T12:42:03Z",
+  "createdAt": "2011-08-08T21:44:31Z",
+  "publicationDate": "2024-12-05T12:42:03Z",
+  "customFields": {
+    "Metadata": {
+      "Time Period": "January 2010 to present",
+      "Frequency": "Updated daily",
+      "Data Owner": "Public Health"
+    }
+  },
+  "rowIdentifier": "inspection_id",
+  "rowLabel": "Food Inspection",
+  "attachments": [],
+  "category": "Health & Human Services",
+  "landingUrl": "https://data.cityofchicago.org/d/4ijn-s7e5",
+  "descriptionFull": "This information is derived from inspections of restaurants and other food establishments in Chicago from January 1, 2010 to the present. Inspections are performed by staff from the Chicago Department of Public Health’s Food Protection Program using a standardized procedure. The results of the inspection are inputted into a database, then reviewed and approved by a State of Illinois Licensed Environmental Health Practitioner (LEHP). For descriptions of the data elements included in this set, please click <a href=\"https://data.cityofchicago.org/api/assets/BAD5301B-681A-4202-9D25-51B2CAE672FF\">here</a>.\n\nNote about 7/1/2018 change to food inspection procedures that affects the data in this dataset: http://bit.ly/2yWd2JB\n\nDisclaimer: Attempts have been made to minimize any and all duplicate inspection reports. However, the dataset may still contain such duplicates and the appropriate precautions should be exercised when viewing or analyzing these data. The result of the inspections (pass, pass with conditions or fail) as well as the violations noted are based on the findings identified and reported by the inspector at the time of the inspection, and may not reflect the findings noted at other times. For more information about Food Inspections, go to https://www.chicago.gov/city/en/depts/cdph/provdrs/food_safety.html.",
+  "portalTermsOfUseUrl": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+  "note": "Read from https://data.cityofchicago.org/api/views/{id}.json on 2026-12-04 (UTC). Timestamps are converted from Unix seconds. Column top values (cachedContents) were dropped in memory and never saved. portalTermsOfUseUrl is where the portal footer link \"Terms of Use\" (http://www.cityofchicago.org/city/en/narr/foia/data_disclaimer.html) redirects (HTTP 200)."
+}

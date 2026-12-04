@@ -1,0 +1,5 @@
+/* The one stylesheet an app imports (kit-ui C38): Tailwind CSS, then the kit's tokens, theme, base and print styles.
+   Each app's PostCSS (@tailwindcss/postcss) builds the same CSS from this file. The kit's stylesheet tells Tailwind to
+   scan this package's source, so the classes the screens and components use are generated. */
+@import "tailwindcss";
+@import "./styles/index.css";

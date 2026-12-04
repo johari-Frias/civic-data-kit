@@ -1,0 +1,172 @@
+{
+  "queriedAt": "2026-12-04",
+  "note": "Counts from the socrata MCP server and from the portal's /resource/22u3-xenr.json, as listed in docs/deployments/chicago.md. Free-text values were scanned in memory and are not saved here.",
+  "rows": 2039077,
+  "rowsWithPropertyGroup": 2039077,
+  "rowsWithPropertyGroupZeroOrLess": 0,
+  "distinctId": 2039077,
+  "violationDate": {
+    "min": "2006-01-01T00:00:00.000",
+    "max": "2026-12-02T00:00:00.000"
+  },
+  "violation_status": [
+    {
+      "value": "OPEN",
+      "count": 1163979
+    },
+    {
+      "value": "COMPLIED",
+      "count": 867729
+    },
+    {
+      "value": "NO ENTRY",
+      "count": 7369
+    }
+  ],
+  "violationStatusDateByStatus": [
+    {
+      "status": "COMPLIED",
+      "rows": 867729,
+      "withDate": 867720,
+      "min": "2006-01-02T00:00:00.000",
+      "max": "2026-12-02T00:00:00.000"
+    },
+    {
+      "status": "NO ENTRY",
+      "rows": 7369,
+      "withDate": 593,
+      "min": "2009-07-27T00:00:00.000",
+      "max": "2026-11-23T00:00:00.000"
+    },
+    {
+      "status": "OPEN",
+      "rows": 1163979,
+      "withDate": 27,
+      "min": "2006-05-02T00:00:00.000",
+      "max": "2008-02-14T00:00:00.000"
+    }
+  ],
+  "inspection_status": [
+    {
+      "value": "FAILED",
+      "count": 1391382
+    },
+    {
+      "value": "PASSED",
+      "count": 391330
+    },
+    {
+      "value": "CLOSED",
+      "count": 256179
+    },
+    {
+      "value": "HOLD",
+      "count": 170
+    },
+    {
+      "value": null,
+      "count": 16
+    }
+  ],
+  "inspection_waived": [
+    {
+      "value": "N",
+      "count": 2039077
+    }
+  ],
+  "violation_code": {
+    "distinct": 1574,
+    "codesWithMoreThanOneDescription": 0,
+    "codesWithNoDescription": 15
+  },
+  "violation_description": {
+    "distinct": 1403,
+    "rowsWithValue": 2024242,
+    "rowsWithoutValue": 14835,
+    "maxLength": 30,
+    "scan": "No email address. No honorific other than DR as an abbreviation of door. Three values hold an office phone number for rehabilitation assistance, written as 'NHS @' an address (codes CN195309, CN195409, CN195509)."
+  },
+  "rowsWithoutDescriptionByCode": [
+    {
+      "code": "EL0085",
+      "n": 5264
+    },
+    {
+      "code": "CN199029",
+      "n": 3428
+    },
+    {
+      "code": "EL1886",
+      "n": 2394
+    },
+    {
+      "code": "EL1885",
+      "n": 2010
+    },
+    {
+      "code": "EL0086",
+      "n": 1544
+    },
+    {
+      "code": "CN115015",
+      "n": 182
+    },
+    {
+      "code": "EV0240",
+      "n": 3
+    },
+    {
+      "code": "020008",
+      "n": 2
+    },
+    {
+      "code": "IR0052",
+      "n": 2
+    },
+    {
+      "code": "AC",
+      "n": 1
+    },
+    {
+      "code": "ELX085",
+      "n": 1
+    },
+    {
+      "code": "ESX094",
+      "n": 1
+    },
+    {
+      "code": "FP0796",
+      "n": 1
+    },
+    {
+      "code": "FP3026",
+      "n": 1
+    },
+    {
+      "code": "IR0056",
+      "n": 1
+    }
+  ],
+  "violation_ordinance": {
+    "distinct": 1399,
+    "codesWithMoreThanOneValue": 0,
+    "scan": "No email address and no honorific. Phone numbers only for a number to call to arrange entry for a boiler inspection (BR2010) and the same three rehabilitation-assistance offices."
+  },
+  "filled": {
+    "n": 2039077,
+    "address": 2039077,
+    "location_zip": 2037048,
+    "location_city": 2037048,
+    "street_number": 2039077,
+    "latitude": 2037048,
+    "violation_description": 2024242
+  },
+  "department_bureau_by_inspection_category": "35 combinations; CONSERVATION / COMPLAINT is the largest with 1,014,393 rows (see docs/deployments/chicago.md).",
+  "mapCentre": {
+    "avgLatitude": "41.8432652670248456",
+    "avgLongitude": "-87.6709875627271672",
+    "rows": 2037048,
+    "where": "latitude IS NOT NULL AND longitude IS NOT NULL AND latitude != 0 AND longitude != 0"
+  }
+}

@@ -1,0 +1,13 @@
+/**
+ * The shared screens of the Civic Data Kit (kit-ui). Each app's routes render one of them with the app's
+ * configuration, its wording and the city bundles read at build time. Screens may use the browser-safe main entry of
+ * `@civic-data-kit/adapters` (C37); nothing here uses Node.js.
+ */
+export { FEATURE_SWITCHES, REPORT_PARTS, AppConfigSchema, checkAppConfig, isOn, type AppConfig, type FeatureSwitch, type ReportPart } from "./config";
+export { checkAppWording, fillText, wordingProblems, type AppMessages, type Text } from "./app-messages";
+export { datasetName } from "./logic/datasets";
+export { appDriver, checkPlaceReport, checkSearchResult, DriverResultError, liveCitiesOf, liveDriverOf, useCities, useDriver, useOnline, type CityBundleJson } from "./data";
+export { REPORT_PATH, decodeMatch, encodeMatch, parseReportQuery, reportHref, type ReportTarget } from "./address";
+export { KitDocument, type KitDocumentProps } from "./document";
+export { AppShell, METHOD_PATH, type AppShellProps, type ShellCity } from "./shell";
+export { HomeScreen, chooseCity, type HomeScreenProps } from "./home";

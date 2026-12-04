@@ -6,7 +6,7 @@
 import { afterEach } from "vitest";
 import { readTokens } from "../scripts/contrast-core";
 import tokensCss from "../src/styles/tokens.css?raw";
-import { checkSpanishText, checkTokenColours, storyRoot } from "./story-checks";
+import { checkSpanishText, checkTokenColours, overlayRoots, storyRoot } from "./story-checks";
 
 afterEach(() => {
   const root = storyRoot(document);
@@ -16,5 +16,10 @@ afterEach(() => {
 
   const problems = checkTokenColours(root, tokenHexes).map((p) => `DS2: ${p}`);
   if (document.documentElement.lang === "es") problems.push(...checkSpanishText(root).map((p) => `Spanish: ${p}`));
+  // popovers that React Aria portals to the body, such as an open suggestion list or city list (task 10)
+  for (const overlay of overlayRoots(document)) {
+    problems.push(...checkTokenColours(overlay, tokenHexes, true).map((p) => `DS2 (overlay): ${p}`));
+    if (document.documentElement.lang === "es") problems.push(...checkSpanishText(overlay, true).map((p) => `Spanish (overlay): ${p}`));
+  }
   if (problems.length > 0) throw new Error(`${problems.length} story check problem(s):\n${[...new Set(problems)].slice(0, 20).join("\n")}`);
 });
