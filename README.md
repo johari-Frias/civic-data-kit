@@ -9,6 +9,8 @@ Both apps read from a shared skeleton (`skeleton/`). The skeleton reads city ope
 
 Sources: `docs/build-spec.md` section 2 and `.kiro/steering/product.md`. This README describes the repository as it stands on 4 December 2026.
 
+Source code: <https://github.com/johari-Frias/civic-data-kit>.
+
 ## Live apps
 
 | App | Address |
@@ -16,7 +18,7 @@ Sources: `docs/build-spec.md` section 2 and `.kiro/steering/product.md`. This RE
 | Lease Check | <https://main.d1fslx9m5womam.amplifyapp.com> |
 | Inspection Finder | <https://main.d2hc4syzeeboag.amplifyapp.com> |
 
-Both were last deployed on 4 December 2026 from commit `5c27820` (deployment job 8 of each app). Each serves the pages `/`, `/method/`, `/report/`, `/saved/`, `/glossary/` and `/404/`. After that deployment, the end-to-end journeys run against the public addresses gave "304 passed" for Lease Check and "1 failed, 321 passed" for Inspection Finder. The one failure came because New York's portal did not answer one read during the run, so the report showed the saved copy before the test expected it (`docs/kiro-log.md`, "Deployment job 8 of both apps").
+Both were last deployed on 4 December 2026 (deployment job 9 of each app) from the source of commit `861ec29`, which shows load times in the reader's time zone with the zone named. Each serves the pages `/`, `/method/`, `/report/`, `/saved/`, `/glossary/` and `/404/`. After deployment job 8, the end-to-end journeys run against the public addresses gave "304 passed" for Lease Check and "1 failed, 321 passed" for Inspection Finder. The one failure came because New York's portal did not answer one read during the run, so the report showed the saved copy before the test expected it (`docs/kiro-log.md`, "Deployment job 8 of both apps"). Job 9 was checked with a scripted browser set to New York time, not with the full live journeys (`docs/kiro-log.md`, "load-time-zone").
 
 ## Cities live today
 
@@ -126,6 +128,12 @@ docs/             build spec, design, Kiro log, decisions, city logs, reports
 ## Run it locally
 
 You need Node 24 and pnpm 11. The repository pins `pnpm@11.17.0` in `package.json`. CI uses Node 24.
+
+Get the code first:
+
+```n git clone https://github.com/johari-Frias/civic-data-kit.git
+cd civic-data-kit
+```
 
 1. Install the dependencies. This also points Git at the pre-commit hook in `.githooks/`.
 
