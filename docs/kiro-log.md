@@ -702,3 +702,13 @@ Bugfix specs and Quick Specs are recorded here too.
   - Documents: `docs/build-spec.md` 8.2, steering `portals.md`, and the portal-adapters design's `getDatasetMeta` rows and live driver step 3.
   - Incident: a PowerShell call meant for the test file resolved a relative path against the repository root; a `live-driver.test.ts` found there was then deleted by this job. It held a scratch script of the parallel job (a Chicago `4ijn-s7e5` query), was untracked and cannot be restored from Git.
 - **Evidence:** `pnpm check:privacy` "Privacy check passed". `pnpm verify` (`%TEMP%\rc-verify.txt`): "Tasks: 5 successful, 5 total"; "Test Files 202 passed (202)", "Tests 3094 passed (3094)"; end-to-end "362 passed (6.1m)". Logs: `%TEMP%\rc-red.txt`, `%TEMP%\rc-red2.txt`, `%TEMP%\rc-mut.txt`, `%TEMP%\rc-e2e1.txt`, `%TEMP%\rc-live.txt`, `%TEMP%\rc-rec-lc.txt`, `%TEMP%\rc-rec-if.txt`, `%TEMP%\rc-privacy.txt`.
+
+## lease-check and inspection-finder: task 8 closed; kit-ui: task 10 closed
+- **Spec and task:** `lease-check` 8.1 and 8.2, `inspection-finder` 8.1 and 8.2, `kit-ui` 10.1. Deadline tasks.
+- **Kiro features used:** spec; steering (`working-habits` scripted browser checks). Surface: IDE.
+- **What happened:**
+  - 8.1: every journey of both apps runs in all six projects (Chromium, Firefox and WebKit, phone and desktop), with axe in both themes, inside `pnpm verify`: "362 passed" at commit 4a2a5ec, with no failure to fix.
+  - 8.2: after deployment job 4 of each app, `pnpm test:e2e:live https://main.d1fslx9m5womam.amplifyapp.com` gave "160 passed (2.9m)" and `pnpm test:e2e:live https://main.d2hc4syzeeboag.amplifyapp.com` gave "166 passed (3.1m)". A scripted timing check against the live apps (Chromium, 390 px) after the row-count fix: Lease Check New York report (411 WEST 24 STREET) ready in 4.6 s, Chicago (4335 W MAYPOLE AVE) 2.3 s; Inspection Finder New York (5 NAPKIN BURGER) 2.8 s, Chicago (AMERICANO 1816) 13.8 s; New York "no records" report 9.9 s.
+  - 10.1: screenshots of S1, S7, S8, S9 and S12 taken against the live apps in both themes and saved under `docs/reports/screens/`; S4 and S10 use the task 9.3 shots. Listed in PLAN.md "Needs you". S11 has no screenshot because nothing built in this run links to it.
+- **Seen in the live check, left for later tasks:** Inspection Finder lists each inspection as "Inspection" with an "Other status" pill and does not yet show the result the city published (Pass, Fail, grade). That is `inspection-finder` task 9 (latest inspection result), not a deadline task.
+- **Evidence:** `%TEMP%\live-lc.txt`, `%TEMP%\live-if.txt` (not kept); screenshots in `docs/reports/screens/`.

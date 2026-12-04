@@ -57,10 +57,10 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
     - Before it, confirm that Chicago's files are in `cities/chicago` (design.md open question 2); if not, deploy with New York and record that Chicago follows.
     - _Requirements: 3.4, 15.1, 15.2, 15.4, 15.6_
 
-- [ ] 8. End-to-end tests (**Deadline**)
-  - [ ] 8.1 Run every Lease Check journey in every project, both themes, with axe, and fix every failure
+- [x] 8. End-to-end tests (**Deadline**)
+  - [x] 8.1 Run every Lease Check journey in every project, both themes, with axe, and fix every failure
     - _Requirements: 16.1 to 16.5_
-  - [ ] 8.2 Run `pnpm test:e2e:live https://main.d1fslx9m5womam.amplifyapp.com` and record the results in the Kiro log; update PLAN.md
+  - [x] 8.2 Run `pnpm test:e2e:live https://main.d1fslx9m5womam.amplifyapp.com` and record the results in the Kiro log; update PLAN.md
     - _Requirements: 15.4, 16.6_
 
 - [ ] 9. Plain-language explanations

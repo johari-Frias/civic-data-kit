@@ -103,8 +103,8 @@ Screens and states marked S in design.md are built in the approved look and list
   - [x] 9.4 Write the root command `pnpm test:e2e:live <url>`, which runs the journeys against a deployed app without replay or clock and with `--grep-invert @replay`
     - _Requirements: 31.5_
 
-- [ ] 10. Undesigned screens listed for review (**Deadline**)
-  - [ ] 10.1 Add to PLAN.md "Needs you" every S design of design.md that a deadline task built, with a screenshot path from task 9.3 for each
+- [x] 10. Undesigned screens listed for review (**Deadline**)
+  - [x] 10.1 Add to PLAN.md "Needs you" every S design of design.md that a deadline task built, with a screenshot path from task 9.3 for each
     - _Requirements: 30.4_
 
 - [ ] 11. Glossary screen
