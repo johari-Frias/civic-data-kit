@@ -16,7 +16,7 @@ Sources: `docs/build-spec.md` section 2 and `.kiro/steering/product.md`. This RE
 | Lease Check | <https://main.d1fslx9m5womam.amplifyapp.com> |
 | Inspection Finder | <https://main.d2hc4syzeeboag.amplifyapp.com> |
 
-Both were last deployed on 4 December 2026 (deployment job 5 of each app). After that deployment, the end-to-end journeys run against the public addresses gave "160 passed" for Lease Check and "184 passed" for Inspection Finder (`docs/kiro-log.md`, "Deployment job 5 of both apps").
+Both were last deployed on 4 December 2026 from commit `5c27820` (deployment job 8 of each app). Each serves the pages `/`, `/method/`, `/report/`, `/saved/`, `/glossary/` and `/404/`. After that deployment, the end-to-end journeys run against the public addresses gave "304 passed" for Lease Check and "1 failed, 321 passed" for Inspection Finder. The one failure came because New York's portal did not answer one read during the run, so the report showed the saved copy before the test expected it (`docs/kiro-log.md`, "Deployment job 8 of both apps").
 
 ## Cities live today
 
@@ -63,30 +63,47 @@ These apply to every screen:
 
 - **Shared core** (`skeleton/core`, spec `kit-core`, all tasks done): the shared record model, the mapping format, the normaliser, summaries, freshness, the logic for questions to ask the landlord, the mapping conformance suite and the privacy check.
 - **Portal adapters** (`skeleton/adapters`, spec `portal-adapters`, all tasks done): Socrata, CKAN and ArcGIS adapters behind one interface, the live driver that reads portals from the browser, and saved snapshots used when a portal does not answer. The CKAN and ArcGIS adapters are tested with responses recorded from Boston and Detroit. No CKAN or ArcGIS city is live yet.
-- **Design system** (`skeleton/ui`, spec `design-system`, tasks 1 to 4, 5.1, 5.2, 8 to 13, 14.1 to 14.4 and 16): design tokens, light and dark themes, the components, and Storybook.
-- **Shared screens** (spec `kit-ui`, tasks 1 to 10): Home with address or name search and suggestions, the report screen, the Method and sources screen, the end-to-end test harness, and the loading, empty, error, incomplete, stale, offline, snapshot and link-not-found states.
-- **Lease Check** (spec `lease-check`, tasks 1 to 8): search by address with suggestions; a building report with the address, a freshness badge, open and closed counts, counts by severity with the city's labels, the most recent record date, what is still open, the full record list with filters, and a source link for every record.
-- **Inspection Finder** (spec `inspection-finder`, tasks 1 to 9): search by business name or address with suggestions; a business report with the latest inspection result as the city published it, the freshness badge, the record list and a source link for every record.
+- **Design system** (`skeleton/ui`, spec `design-system`, tasks 1 to 4, 5.1, 5.2, 8 to 13, 14.1 to 14.4, 16 and 18): design tokens, light and dark themes, the components, the print layout, and Storybook. The questions list of task 15.3 is built too, but task 15.3 is not ticked, because its comparison card is not.
+- **Shared screens** (spec `kit-ui`, tasks 1 to 15, 17 and 18):
+  - Home with address or name search and suggestions, and a "Saved places" link.
+  - The report screen, the Method and sources screen and the Saved places screen.
+  - Saving a place in the browser, sharing a report link, and a clean print layout.
+  - The timeline parts: a "Reports by year" chart and an inspection history.
+  - A glossary screen at `/glossary/`. It shows reviewed entries only. No entry is reviewed yet, so it shows only the sentence "No plain explanations have been reviewed for {city} yet. Records still show the city's own wording." No screen links to it yet.
+  - An offline notice on every screen.
+  - The loading, empty, error, incomplete, stale, offline, snapshot and link-not-found states.
+  - A property test (KU2): both apps ship with every feature switch off, and with any mix of switches each screen is the same as with all off, apart from the language switch.
+  - The end-to-end test harness.
+- **Lease Check** (spec `lease-check`, tasks 1 to 8, 10 to 12 and 16.2):
+  - Search by address with suggestions.
+  - A building report with the address, a freshness badge, open and closed counts, counts by severity with the city's labels, the most recent record date, the "Reports by year" chart, what is still open, the full record list with filters, and a source link for every record.
+  - Questions to ask the landlord, worked out from the records, in a card titled "Ask the landlord". Each question links to the records behind it.
+  - Save, share and print.
+  - A review by the accessibility, plain-language and privacy agents, with its findings in `docs/reports/accessibility.md`.
+- **Inspection Finder** (spec `inspection-finder`, tasks 1 to 11, 14 and 18.2):
+  - Search by business name or address with suggestions.
+  - A business report with the latest inspection result as the city published it, the serious violations, the inspection history, the freshness badge, the record list and a source link for every record.
+  - Save, share and print.
+  - The same agent review as Lease Check.
 - **Cities:** New York City, Chicago and Austin, as listed above. Spec `add-a-city` tasks 1 to 8 added Austin.
 - **Two Bugfix specs:** `mapping-empty-ids` (a licence number of 0 no longer merges different Chicago businesses) and `live-driver-row-count` (the live driver no longer asks the portal for a full-table count).
 
-### Being finished in this run
-
-These are not ticked yet. Other jobs are working on them on 4 December 2026.
-
-- Serious violations in Inspection Finder (`inspection-finder` task 10). <!-- recheck at freeze -->
-- Inspection history timeline in Inspection Finder (`inspection-finder` task 11) and the timeline in Lease Check (`lease-check` task 11, `kit-ui` task 15). <!-- recheck at freeze -->
-- Saved places, share and print (`lease-check` task 10, `inspection-finder` task 14, `kit-ui` tasks 12 to 14). <!-- recheck at freeze -->
-
 ### Planned
 
-- **Glossary display.** Plain-language explanations of each violation type. Draft entries exist (49 for New York, 29 for Chicago, 3 for Austin). All are marked `"reviewed": false`, so the apps show none of them. A person must review each entry first.
-- **Questions to ask the landlord** on the Lease Check report (`lease-check` task 12). The logic exists in `skeleton/core`; the screen does not.
-- **AI features:** "Explain this building", "Explain this record" and "Ask about this building". The `skeleton/ai` module does not exist yet. The apps are built to work fully without it.
-- **Map** with a list view beside it.
-- **Comparison** with similar-size buildings, only where a city publishes unit counts.
-- **Spanish.** Spanish text exists in the message catalogues, marked for review. The `lang.es` switch is off.
-- **Near me** in Inspection Finder.
+These tasks are not ticked. Nothing below is built.
+
+- **Glossary text in the apps.** Draft entries exist: 49 for New York, 29 for Chicago and 3 for Austin. All are marked `"reviewed": false`, so no app shows any of them. A person must review each entry first. Still to build: the glossary popover in record rows (`kit-ui` 16, `design-system` 14.5), the link to the glossary screen (`lease-check` 9, `inspection-finder` 12, whose link is "What the codes mean").
+- **AI features:** "Explain this building", "Explain this record" and "Ask about this building" (`design-system` 15.1 and 15.2, `kit-ui` 19.2 and 19.3, `lease-check` 14.1 and 14.2, `inspection-finder` 16.1). The `skeleton/ai` module does not exist. The apps work fully without it.
+- **Map** with a list view beside it (`design-system` 17, `kit-ui` 19.4, `lease-check` 14.3, `inspection-finder` 16.2).
+- **Comparison** with similar-size buildings, only where a city publishes unit counts (`design-system` 15.3, `kit-ui` 19.5, `lease-check` 15).
+- **Spanish** (`kit-ui` 19.6, `lease-check` 13, `inspection-finder` 13). The shared screens have Spanish drafts, marked for review. The apps have no Spanish files yet. The `lang.es` switch is off.
+- **Near me** in Inspection Finder (`inspection-finder` 15). It needs search by location from `PLAN.md` spec 11.
+- **Report pages rendered on the server**, each with its own description and preview image (`kit-ui` 22). It needs the Git-connected Amplify app of the `infrastructure` spec.
+- **Reading from the warehouse**, with the live driver as fallback (`kit-ui` 19.1).
+- **Design review and checks still to do:** the maintainer's review of the designs built without an approved design, and recording the approved designs (`design-system` 6 and 7); the Storybook browser tests and `pnpm test:ui` (`design-system` 5.3); accessibility checks of every story (`design-system` 19); visual tests and baselines (`design-system` 20, `kit-ui` 20.2, `lease-check` 16.1, `inspection-finder` 18.1); keyboard, reflow and text-spacing journeys for every screen (`kit-ui` 20.1); the agent reviews of `skeleton/ui` and its screens (`design-system` 19.7, `kit-ui` 20.3); adding the designs F3 to F6 to `PLAN.md` (`inspection-finder` 18.3).
+- **Documentation:** decision records, the `skeleton/ui` README and spec changes written back into the build spec (`design-system` 21, `kit-ui` 21, `lease-check` 17, `inspection-finder` 17).
+- **Final checks** that close each spec (`design-system` 22, `kit-ui` 23, `lease-check` 18, `inspection-finder` 19).
+- **Add-a-city process:** confirm the skill and workflow formats in Kiro's documentation, add the cities to deployment profiles, and close the spec (`add-a-city` 9 to 11).
 - **Warehouse and services:** the loading pipeline, SQL models, search and geocoding, the report API, AWS infrastructure in CDK, monitoring, deployment profiles, self-maintenance, and the kit packaged as a Kiro power (`PLAN.md` specs 8 to 21). The folders `services/`, `infra/`, `deployments/`, `power/`, `skeleton/warehouse` and `skeleton/ai` do not exist yet.
 - **More cities:** Boston (CKAN), Detroit (ArcGIS) and others, to reach eight to ten.
 

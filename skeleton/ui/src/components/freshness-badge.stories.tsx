@@ -4,6 +4,8 @@ import { expect } from "storybook/test";
 import { LOADED_AT, SOURCE_UPDATED_AT } from "../../stories/data";
 import { atWidth, localeOf } from "../../stories/helpers";
 import { formatDateTime, formatRelative } from "../format/dates";
+/** UiProvider shows exact date-times in the browser's own zone after hydration (Bugfix `load-time-zone`). */
+const BROWSER_ZONE = new Intl.DateTimeFormat().resolvedOptions().timeZone;
 import { t } from "../messages/format";
 import { FreshnessBadge } from "./freshness-badge";
 import { Notice } from "./notice";
@@ -33,7 +35,7 @@ export const Fresh: Story = {
     await expect(time).toHaveTextContent(formatRelative(LOADED_AT, NOW, locale));
     const line = canvasElement.querySelector("p");
     await expect(line).toHaveTextContent(t(locale, "fresh.loaded", { time: formatRelative(LOADED_AT, NOW, locale) }));
-    await expect(line).toHaveTextContent(formatDateTime(LOADED_AT, locale));
+    await expect(line).toHaveTextContent(formatDateTime(LOADED_AT, locale, BROWSER_ZONE));
   },
 };
 /** Stale (N17): the clock icon and "It may be out of date." */
@@ -51,7 +53,7 @@ export const Snapshot: Story = {
   args: { freshness: { loadedAt: LOADED_AT, stale: true, snapshotTakenAt: SNAPSHOT_AT } },
   play: async ({ canvasElement, globals }) => {
     const locale = localeOf(globals);
-    await expect(canvasElement.querySelector("p")).toHaveTextContent(t(locale, "fresh.snapshot", { date: formatDateTime(SNAPSHOT_AT, locale) }));
+    await expect(canvasElement.querySelector("p")).toHaveTextContent(t(locale, "fresh.snapshot", { date: formatDateTime(SNAPSHOT_AT, locale, BROWSER_ZONE) }));
     await expect(canvasElement.querySelector("time")).toHaveAttribute("datetime", SNAPSHOT_AT);
   },
 };

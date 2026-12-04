@@ -30,11 +30,15 @@ export function formatMonthYear(date: string, locale: Locale): string {
   return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { year: "numeric", month: "long", timeZone: "UTC" }).format(utc);
 }
 
-/** A date and time for an accessible name or a print header, in the given time zone (UTC by default, so servers and browsers agree). */
+/**
+ * A date and time in the given time zone (UTC by default), followed by the zone's short name, for example
+ * "Nov 23, 2026, 3:30 PM EST" (Bugfix `load-time-zone`). The fields are named one by one because `Intl` does not allow
+ * `timeZoneName` together with `dateStyle` or `timeStyle`.
+ */
 export function formatDateTime(iso: string, locale: Locale, timeZone = "UTC"): string {
   const when = new Date(iso);
   if (Number.isNaN(when.getTime())) throw new Error(`formatDateTime: "${iso}" is not a date-time`);
-  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { dateStyle: "medium", timeStyle: "short", timeZone }).format(when);
+  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short", timeZone }).format(when);
 }
 
 const UNITS: Array<{ unit: Intl.RelativeTimeFormatUnit; seconds: number }> = [

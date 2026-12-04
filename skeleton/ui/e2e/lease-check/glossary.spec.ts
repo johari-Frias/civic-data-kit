@@ -15,6 +15,9 @@ import type { Theme } from "../screens";
 import { portalRequestCount } from "./data";
 
 const APP = "lease-check";
+// Four axe runs and two review screenshots take most of Playwright's default 30 s in Firefox, so closing the context
+// then ran out of time (three failures on 4 December). The same budget as the other journeys that do this much.
+test.describe.configure({ timeout: 120_000 });
 const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 const cityOf = (key: string): { name: string; terms: { url: string; disclaimer: string } } => JSON.parse(readFileSync(join(ROOT, "cities", key, "city.json"), "utf8")) as { name: string; terms: { url: string; disclaimer: string } };
 /** The cities whose `city.json` lists the app, read from `cities/`. */

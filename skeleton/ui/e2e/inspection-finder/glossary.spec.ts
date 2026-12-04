@@ -15,6 +15,8 @@ import type { Theme } from "../screens";
 import { portalRequests } from "./journey";
 
 const APP = "inspection-finder";
+// The same budget as Lease Check's glossary journey: four axe runs and the review screenshots took Firefox past 30 s.
+test.describe.configure({ timeout: 120_000 });
 const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 const cityOf = (key: string): { name: string; terms: { url: string; disclaimer: string } } => JSON.parse(readFileSync(join(ROOT, "cities", key, "city.json"), "utf8")) as { name: string; terms: { url: string; disclaimer: string } };
 /** The cities whose `city.json` lists the app, read from `cities/`. */

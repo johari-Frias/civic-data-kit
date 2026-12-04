@@ -95,8 +95,8 @@ describe("DS12: relative load times", () => {
 
 describe("formatDateTime, formatNumber and formatMiles", () => {
   it("format a date and time in a named zone, UTC by default", () => {
-    expect(formatDateTime("2026-11-23T20:30:00Z", "en")).toBe("Nov 23, 2026, 8:30 PM");
-    expect(formatDateTime("2026-11-23T20:30:00Z", "en", "America/New_York")).toBe("Nov 23, 2026, 3:30 PM");
+    expect(formatDateTime("2026-11-23T20:30:00Z", "en")).toBe("Nov 23, 2026, 8:30 PM UTC");
+    expect(formatDateTime("2026-11-23T20:30:00Z", "en", "America/New_York")).toBe("Nov 23, 2026, 3:30 PM EST");
     expect(() => formatDateTime("nope", "en")).toThrow("not a date-time");
   });
 
@@ -105,5 +105,34 @@ describe("formatDateTime, formatNumber and formatMiles", () => {
     expect(formatNumber(1234567, "es")).toMatch(/1[.,\u202f\u00a0 ]?234[.,\u202f\u00a0 ]?567/);
     expect(formatMiles(482.8, "en")).toBe("0.3");
     expect(formatMiles(1609.344 * 12, "en")).toBe("12.0");
+  });
+});
+
+describe("TZ1: exact date-times name their zone (Bugfix load-time-zone)", () => {
+  const zones = Intl.supportedValuesOf("timeZone");
+  it("show the instant's year, month, day, hour and minute in the zone, then the zone's short name", () => {
+    fc.assert(
+      fc.property(fc.date({ min: new Date("1990-01-01T00:00:00Z"), max: new Date("2100-12-31T23:59:59Z"), noInvalidDate: true }), fc.constantFrom(...zones), locale, (when, zone, loc) => {
+        const iso = when.toISOString();
+        const text = formatDateTime(iso, loc, zone);
+        // the expected parts come from a formatter built here with numeric fields, not from the code under test
+        const parts = Object.fromEntries(
+          new Intl.DateTimeFormat("en-US", { timeZone: zone, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit", hourCycle: "h23" })
+            .formatToParts(when)
+            .map((p) => [p.type, p.value]),
+        );
+        const name = new Intl.DateTimeFormat(FORMAT_LOCALE[loc], { timeZone: zone, timeZoneName: "short" }).formatToParts(when).find((p) => p.type === "timeZoneName")?.value;
+        expect(name).toBeDefined();
+        expect(text.endsWith(` ${name as string}`), `${text} ends with ${String(name)}`).toBe(true);
+        expect(text).toContain(String(Number(parts.year)));
+        expect(text).toContain(new Intl.DateTimeFormat(FORMAT_LOCALE[loc], { timeZone: zone, month: "short" }).format(when));
+        expect(text).toContain(String(Number(parts.day)));
+        expect(text).toContain(String(parts.minute).padStart(2, "0"));
+        const hour24 = Number(parts.hour) % 24;
+        const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+        expect(text).toMatch(new RegExp(`\\b${hour12}:${String(parts.minute).padStart(2, "0")}\\b`));
+      }),
+      RUNS,
+    );
   });
 });

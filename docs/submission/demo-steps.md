@@ -1,17 +1,18 @@
 # Demo steps: both live apps in 3 minutes
 
-This script shows Lease Check and Inspection Finder for New York City, Chicago and Austin. Every address and business below was checked in `docs/kiro-log.md` or `docs/deployments/*.md`.
+This script shows Lease Check and Inspection Finder for New York City, Chicago and Austin. Every step was checked on 4 December 2026 with a headless Playwright script (Chromium, 1280 px wide) against the live apps of deployment job 8. The button and link names below are the names the live pages showed.
 
-The apps read each city's portal when the page opens. The counts change when the city updates its data. The numbers below are examples, with the date of the log entry they come from. Say "for example" when you narrate them.
+The apps read each city's portal when the page opens. The counts change when the city updates its data. The numbers below are examples from 4 December 2026. Say "for example" when you narrate them.
+
+A city portal can be slow or not answer. The app then shows a saved copy and says so: "The city's data service did not answer. This shows a saved copy." with "Snapshot from" and the date of the copy (`docs/kiro-log.md`, deployment jobs 6 and 7). If that happens while you record, point to it. It is a good demo point.
 
 ## Before you record
 
-1. Use a desktop browser at full width, or a phone-size window (the apps were checked at 390 px wide).
-2. Open these tabs in this order. The Chicago food search was the slowest read in the log (13.8 s on 4 December 2026), so let every tab finish loading before you start.
-   - Lease Check: <https://main.d1fslx9m5womam.amplifyapp.com>
-   - Inspection Finder, Chicago report for AMERICANO 1816: <https://main.d2hc4syzeeboag.amplifyapp.com/report/?city=chicago&place=chicago%3Alicense%3A2939260>
+1. Use a desktop browser at full width.
+2. Open the Lease Check tab: <https://main.d1fslx9m5womam.amplifyapp.com>. Let it finish loading.
 3. Leave the theme on "Device" or "Light", so the switch to dark shows on camera.
-4. Open the empty-state address in step 7 once before recording to check that it still shows the empty state.
+4. Open the empty-state address in step 9 once before recording to check that it still shows the empty state.
+5. If you use a saved list from an earlier try, open "Saved places" and press "Remove" on each row first.
 
 Backup report addresses, in case a search is slow:
 
@@ -28,132 +29,130 @@ Backup report addresses, in case a search is slow:
 
 | Time | Step |
 |---|---|
-| 0:00 to 0:10 | 1. Lease Check Home |
-| 0:10 to 0:45 | 2. New York building report |
-| 0:45 to 1:00 | 3. Footer and dark theme |
-| 1:00 to 1:15 | 4. Method and sources |
-| 1:15 to 1:30 | 5. Chicago building report |
-| 1:30 to 1:45 | 6. Austin building report |
-| 1:45 to 1:55 | 7. Empty state |
-| 1:55 to 2:20 | 8. Inspection Finder, New York |
-| 2:20 to 2:35 | 9. Inspection Finder, Chicago |
-| 2:35 to 2:50 | 10. Inspection Finder, Austin |
-| 2:50 to 3:00 | 11. Close on the footer |
-
-Steps 12 to 14 cover features that were not finished when this file was written. Add them only if they are live, and shorten steps 2 and 8 to make room.
+| 0:00 to 0:08 | 1. Lease Check Home |
+| 0:08 to 0:35 | 2. New York building report |
+| 0:35 to 0:48 | 3. Ask the landlord |
+| 0:48 to 0:58 | 4. Footer and dark theme |
+| 0:58 to 1:12 | 5. Save, share and print |
+| 1:12 to 1:20 | 6. Saved places |
+| 1:20 to 1:28 | 7. Method and sources |
+| 1:28 to 1:38 | 8. Chicago and Austin buildings |
+| 1:38 to 1:45 | 9. Empty state |
+| 1:45 to 2:15 | 10. Inspection Finder, New York |
+| 2:15 to 2:30 | 11. Inspection Finder, Chicago and Austin |
+| 2:30 to 2:45 | 12. Offline notice |
+| 2:45 to 3:00 | 13. Close on the footer |
 
 ## Lease Check
 
 ### 1. Home
 
-- Go to the Lease Check tab.
-- The viewer sees the headline "See a building's bones before you sign.", a city picker, the "Address" box and the "Check building" button.
+- The viewer sees "Lease Check", the headline "See a building's bones before you sign.", the "City" picker, the "Address" box and the "Check building" button.
+- Below them are the links "How this works and where the data comes from" and "Saved places".
 - Say: free to use, no sign-in.
 
 ### 2. New York: 411 WEST 24 STREET
 
-- Click the city picker and choose "New York City".
-- Type `411 West 24` in the address box.
+- Click the "City" picker and choose "New York City".
+- Type `411 West 24` in the "Address" box.
 - Click the suggestion "411 WEST 24 STREET" (MANHATTAN).
 - The viewer sees:
-  - The title "Building check" and the address card with the load time.
-  - A plain sentence first, then the counts. For example: 3 open and 16 closed, most recent record 28 Oct 2026 (log entry `lease-check` task 2.2, 4 December 2026).
-  - Counts by severity, with New York's own labels beside them, for example C, B and A.
-  - "What is still open", then "All records" with filters.
-  - "See the official record" on each record.
-  - "Where this comes from", listing "Housing violations" and "Housing complaints", each with its load time and "See the city's page".
-- Alternative building: type `260 Underhill` and choose "260 UNDERHILL AVENUE, BRONX". For example: 6 open, 18 closed, most recent record 26 Dec 2012, labels C, B and EMERGENCY (log entry for `lease-check` tasks 2.1, 3.1 and 7, 3 December 2026).
-- If New York's portal does not answer, the report shows "The city's data service did not answer." and "Snapshot from …" with the saved date. Say that the app shows a saved copy and its date.
+  - The title "Building check", the address, and the badge "Loaded now" with the load time.
+  - A plain sentence first, then the counts. For example, on 4 December 2026: "3 things are still open here.", 3 open, 16 closed, most recent record Oct 28, 2026.
+  - "By severity", with New York's own labels beside the shared levels: "City's label: C", "B" and "A", and "Not rated" with "EMERGENCY, IMMEDIATE EMERGENCY, NON EMERGENCY".
+  - "Reports by year": one column per year. For example, on 4 December 2026 it ran from 1985 to 2026.
+  - "What is still open", each record with "See the official record".
+- Click "See all 19 reports" (the number changes with the data). The full list opens under "All records", with filters and "Showing 19 of 19 records".
 
-### 3. Footer and dark theme
+### 3. Ask the landlord
+
+- Scroll to "Ask the landlord".
+- For example, on 4 December 2026 it listed:
+  - "The city lists 3 open records that are not marked serious. Which of them have been fixed?"
+  - "The city lists 2 open records that are more than a year old, the oldest from 1985. What is the plan for them?"
+  - "The city received 3 complaints about this building in the last year. What were they about, and were they resolved?"
+- Say: each question comes from the records and links to the records behind it.
+- Scroll to "Where this comes from": "Housing complaints" and "Housing violations", each with its load time and "See the city's page".
+
+### 4. Footer and dark theme
 
 - Scroll to the footer.
 - The viewer sees:
   - "These are the city's records. They are not a verdict, and this is not legal advice."
-  - "The city wrote:" followed by New York's disclaimer, word for word.
+  - "The city wrote:" followed by New York's disclaimer, word for word, and "New York City's terms of use".
   - The link "How this works and where the data comes from".
-  - The theme switch, labelled "Theme", with "Device", "Light" and "Dark".
+  - "Theme", with "Device", "Light" and "Dark".
 - Click "Dark". The page changes to the dark theme.
 
-### 4. Method and sources
+### 5. Save, share and print
 
-- Click "How this works and where the data comes from".
-- The viewer sees the "Method and sources" page with:
-  - "How the data is loaded": each record is read from the city's public data website; after 15 seconds and a second try, the app shows a saved copy and its date.
-  - "What severity means": each city rates records in its own way, and levels from different cities are not compared.
-  - "Sources": each dataset, how often the city updates it, and when its data counts as out of date.
-  - "Terms of use".
-- Click the back arrow ("Back to search").
+- Scroll back to the top of the report.
+- Click "Save". It changes to "Saved".
+- Click "Share this report" in the top bar. If the browser has a share sheet, it opens. If not, the app copies the link and says "Link copied." (The headless check got "Link copied.")
+- Click "Print". The print dialog shows the clean print layout. Close it.
 
-### 5. Chicago: 4335 W MAYPOLE AVE
+### 6. Saved places
 
-- Choose "Chicago" in the city picker.
-- Type `4335 W Maypole` and click "4335 W MAYPOLE AVE".
-- The viewer sees, for example, 5 open and 5 closed (log, 3 and 4 December 2026; the recording of 4 December gives the most recent record as 20 Dec 2019).
-- Sources: "Chicago violation records".
-- Footer: "The city wrote:" followed by Chicago's disclaimer.
+- Click "Back to search". On Home, click "Saved places".
+- The viewer sees "Saved places" with a row for "411 WEST 24 STREET", "New York City", "Saved" with the date, "See the report" and "Remove".
+- Say: the list stays in this browser only. There is no account.
+
+### 7. Method and sources
+
+- Click "How this works and where the data comes from" in the footer.
+- The viewer sees "Method and sources" with "How the data is loaded", "What severity means" (one part per city), "Sources" and "Terms of use".
+- Say: each city rates records in its own way, and levels from different cities are not compared.
 - Click "Back to search".
 
-### 6. Austin: 8205 SAM RAYBURN DR
+### 8. Chicago and Austin buildings
 
-- Choose "Austin" in the city picker.
-- Type `8205 Sam Rayburn` and click "8205 SAM RAYBURN DR".
-- The viewer sees, for example, 1 open, 5 closed and 3 other status, most recent record 3 Dec 2026 (log, deployment job 5, 4 December 2026). Each record is a "Complaint".
-- Sources: "Austin complaint records", with a link to <https://data.austintexas.gov/d/6wtj-zbtb>.
-- Footer: "The city wrote:" followed by Austin's disclaimer.
+- Choose "Chicago" in the "City" picker. Type `4335 W Maypole` and click "4335 W MAYPOLE AVE".
+- For example, on 4 December 2026: "5 things are still open here.", 5 open, 5 closed, most recent record Dec 20, 2019. The source is "Chicago violation records".
+- Click "Back to search". Choose "Austin", type `8205 Sam Rayburn` and click "8205 SAM RAYBURN DR".
+- For example, on 4 December 2026: "1 thing is still open here.", 1 open, 5 closed, 3 other status, most recent record Dec 3, 2026. The source is "Austin complaint records".
+- In the footer: "The city wrote:" followed by Austin's disclaimer.
 
-### 7. Empty state
+### 9. Empty state
 
 - Open <https://main.d1fslx9m5womam.amplifyapp.com/report/?city=chicago&place=chicago%3Aproperty-group%3A999999999>. This identifier has no records. The end-to-end journeys use it (`skeleton/ui/e2e/lease-check/data.ts`, `chicagoNone`).
-- The viewer sees "No records were found, and this does not prove there are no problems.", then "We searched these city records:" with each dataset and its load time. No counts and no records are shown.
+- The viewer sees "No records were found, and this does not prove there are no problems.", then "We searched these city records:" with "Chicago violation records" and its load time. No counts and no records are shown.
 
 ## Inspection Finder
 
-### 8. New York: 5 NAPKIN BURGER
+### 10. New York: 5 NAPKIN BURGER
 
-- Open <https://main.d2hc4syzeeboag.amplifyapp.com>, or click "Open Inspection Finder" in the footer of Lease Check Home.
-- The viewer sees the headline "See what the city's inspectors recorded before you eat." and the "Business name or address" box.
-- Choose "New York City" in the city picker.
-- Type `5 napkin` and click the suggestion "5 NAPKIN BURGER", shown above "2315 BROADWAY".
+- Open <https://main.d2hc4syzeeboag.amplifyapp.com>. (Lease Check Home also links to it in its footer: "Checking a restaurant instead? Open Inspection Finder".)
+- The viewer sees the headline "See what the city's inspectors recorded before you eat.", the "Business name or address" box and the "Check inspections" button.
+- Choose "New York City" in the "City" picker. Type `5 napkin` and click "5 NAPKIN BURGER" (2315 BROADWAY).
 - The viewer sees:
   - The title "Inspection check".
-  - "Latest inspection", for example Jan 22, 2026, with "Result as the city published it:" "Violations were cited in the following area(s)." and "Grade: A" (log, deployment job 5, 4 December 2026).
-  - A plain sentence with the number of inspection records. For example, a portal query on 4 December 2026 found 10 rows on 4 inspection dates.
-  - The record list, each record with "See the official record", and "Where this comes from" with "Restaurant inspections".
+  - "Latest inspection". For example, on 4 December 2026: Jan 22, 2026, "Result as the city published it:" "Violations were cited in the following area(s)." and "Grade: A".
+  - "The city has 10 inspection records for this place." (for example, on 4 December 2026).
+  - "Serious violations": for example, 4 records, each "High" with "City's label: Critical" and "The city wrote:" before the city's own words.
+  - "Inspection history", newest first. For example: Jan 22, 2026 (Grade: A, 2 records), Jan 7, 2025, Nov 20, 2024 (Grade: B) and Feb 1, 2024.
+  - "All records" with filters, and "Where this comes from" with "Restaurant inspections".
 
-### 9. Chicago: AMERICANO 1816
+### 11. Chicago and Austin businesses
 
-- Switch to the tab opened before recording, or choose "Chicago", type `americano 1816` and click "AMERICANO 1816" (1800 N LINCOLN AVE).
-- The viewer sees "Latest inspection", for example Nov 30, 2026, with "Pass w/ Conditions", and 10 inspections (log, `inspection-finder` task 9, 4 December 2026).
-- There is no grade pill, because the Chicago mapping has no grade column. Each city's result is shown as that city publishes it.
-- Footer: Chicago's disclaimer.
+- Click "Back to search". Choose "Chicago", type `americano 1816` and click "AMERICANO 1816" (1800 N LINCOLN AVE).
+- For example, on 4 December 2026: "Latest inspection" Nov 30, 2026, "Pass w/ Conditions", 10 inspection records.
+- There is no grade pill, because the Chicago mapping has no grade column. "Serious violations" says "None of these records are marked as serious by the city.", because the Chicago food mapping rates no severity. The app does not make one up.
+- Click "Back to search". Choose "Austin", type `Buffet Palace` and click "Buffet Palace" (4608 West Gate Blvd).
+- For example, on 4 December 2026: "Latest inspection" Nov 3, 2026, "Grade: 70-89 (Yellow)" as Austin publishes it, 13 inspection records, and "The city wrote: Routine Inspection" on the records.
 
-### 10. Austin: Buffet Palace
+### 12. Offline notice
 
-- Choose "Austin", type `Buffet Palace` and click "Buffet Palace 4608 West Gate Blvd Austin, TX 78745-1411".
-- The viewer sees, for example, "The city has 13 inspection records for this place.", "Latest inspection" Nov 3, 2026, "Grade: 70-89 (Yellow)" as Austin publishes it, and "The city wrote: Routine Inspection" on a record (log, 4 December 2026).
-- Sources link to <https://datahub.austintexas.gov/d/ecmv-9xxi>.
+- Turn off the network: switch off Wi-Fi, or choose "Offline" in the browser's developer tools.
+- The viewer sees "You are offline." and "This shows what was loaded before. Some parts may be missing." The report stays on screen.
+- Turn the network back on. The notice goes away.
 
-### 11. Close on the footer
+### 13. Close on the footer
 
 - Scroll to the footer, still in the dark theme.
 - Point to "These are the city's records. They are not a verdict, and this is not legal advice." and to Austin's disclaimer after "The city wrote:".
 - Say: no names of people, every record links to the city's official record, and every source shows when it was loaded.
 
-## Steps for features not finished yet
+## Not in the 3 minutes
 
-Add these only if the feature is live when you record.
-
-### 12. Serious violations (Inspection Finder) <!-- recheck at freeze -->
-
-- On the 5 NAPKIN BURGER report, show the list of serious violations under the latest inspection. In the log's query of 4 December 2026, 4 of its 10 rows were marked Critical by the city. <!-- recheck at freeze -->
-
-### 13. Inspection history timeline <!-- recheck at freeze -->
-
-- On the 5 NAPKIN BURGER report, show the inspection history, newest first. On 411 WEST 24 STREET in Lease Check, show the timeline of records. <!-- recheck at freeze -->
-
-### 14. Share, print and saved places <!-- recheck at freeze -->
-
-- On any report, press "Share this report" in the top bar. <!-- recheck at freeze -->
-- Print the report and show the clean print layout. <!-- recheck at freeze -->
-- Save a building, then show it in the saved list. <!-- recheck at freeze -->
+- The glossary screen is live at `/glossary/`, for example <https://main.d1fslx9m5womam.amplifyapp.com/glossary/?city=nyc>. It shows only reviewed entries. No entry is reviewed yet, so it says "No plain explanations have been reviewed for New York City yet. Records still show the city's own wording." No screen links to it yet.
+- The AI features, the map, the comparison with similar buildings, Spanish and "near me" are not built. Do not show them.

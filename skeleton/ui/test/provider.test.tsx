@@ -33,7 +33,7 @@ describe("UiProvider", () => {
         <Probe />
       </UiProvider>,
     );
-    expect(html).toBe("en | Open | 3 open | Oct 14, 2026 | 2 days ago | 12,345 | 0.3 | Nov 23, 2026, 8:30 PM");
+    expect(html).toBe("en | Open | 3 open | Oct 14, 2026 | 2 days ago | 12,345 | 0.3 | Nov 23, 2026, 8:30 PM UTC");
   });
 
   it("gives Spanish text and formats", () => {
