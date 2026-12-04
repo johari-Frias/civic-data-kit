@@ -1,0 +1,38 @@
+{
+  "city": "austin",
+  "entries": [
+    {
+      "datasetKey": "code-complaints",
+      "category": "Complaints",
+      "plain": {
+        "en": "Someone reported a possible problem at this property, and the city opened a code complaint case. A complaint case is a report to the city. It is not a violation.",
+        "es": "Alguien reportó un posible problema en esta propiedad, y la ciudad abrió un caso de queja de código. Un caso de queja es un reporte a la ciudad. No es una infracción."
+      },
+      "sourceText": "Complaints",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "food-inspections",
+      "category": "Follow-Up Inspection",
+      "plain": {
+        "en": "Austin Public Health inspected this food business again after an earlier inspection. The city says its inspections follow the Texas Food Establishment Rules and City of Austin codes.",
+        "es": "Austin Public Health inspeccionó este negocio de comida otra vez después de una inspección anterior. La ciudad dice que sus inspecciones siguen las reglas de establecimientos de comida de Texas (Texas Food Establishment Rules) y los códigos de la Ciudad de Austin."
+      },
+      "sourceText": "Follow-Up Inspection",
+      "reviewedBy": "",
+      "reviewed": false
+    },
+    {
+      "datasetKey": "food-inspections",
+      "category": "Routine Inspection",
+      "plain": {
+        "en": "Austin Public Health inspected this food business as one of its regular inspections. The city says its inspections follow the Texas Food Establishment Rules and City of Austin codes.",
+        "es": "Austin Public Health inspeccionó este negocio de comida como parte de sus inspecciones regulares. La ciudad dice que sus inspecciones siguen las reglas de establecimientos de comida de Texas (Texas Food Establishment Rules) y los códigos de la Ciudad de Austin."
+      },
+      "sourceText": "Routine Inspection",
+      "reviewedBy": "",
+      "reviewed": false
+    }
+  ]
+}

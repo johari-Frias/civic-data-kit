@@ -2,7 +2,7 @@
  * kit-ui task 9.2: the matching rule of portal replay, the refusal of tokens, the mapping a request belongs to, and
  * the reading and saving of a journey's recordings (design.md "End-to-end tests": Portal replay and Recording).
  */
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import fc from "fast-check";
@@ -88,7 +88,18 @@ describe("tokens", () => {
 
 describe("the mapping a request belongs to", () => {
   it("knows the portal origins of the app's mappings", () => {
-    expect([...portalOrigins(lease)].sort()).toEqual(["https://data.cityofchicago.org", "https://data.cityofnewyork.us"].sort());
+    // The expected origins are read straight from the Socrata mapping files under cities/, so adding a city to an app
+    // does not need this test changed. New York and Chicago must be among them.
+    const expected = new Set<string>();
+    for (const city of readdirSync(join(ROOT, "cities"), { withFileTypes: true }).filter((d) => d.isDirectory())) {
+      for (const file of readdirSync(join(ROOT, "cities", city.name)).filter((f) => f.endsWith(".mapping.json"))) {
+        const mapping = JSON.parse(readFileSync(join(ROOT, "cities", city.name, file), "utf8")) as { app?: string; source?: { portal?: string; domain?: string } };
+        if (mapping.app === "lease-check" && mapping.source?.portal === "socrata") expected.add(`https://${mapping.source.domain}`);
+      }
+    }
+    expect(expected).toContain("https://data.cityofnewyork.us");
+    expect(expected).toContain("https://data.cityofchicago.org");
+    expect([...portalOrigins(lease)].sort()).toEqual([...expected].sort());
   });
 
   it("finds the mapping by the source ID in the request, for every request kind of a Socrata dataset", () => {

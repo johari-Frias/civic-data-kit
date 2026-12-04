@@ -209,7 +209,7 @@ The maintainer approves this spec as a whole, including the decisions recorded i
 1. THE SYSTEM SHALL provide the address card of docs/design.md section 6.5: the report outline, the address as the heading, the locality, and the freshness badge, without the "Sample data" pill.
 2. THE SYSTEM SHALL provide the plain-sentence card of section 6.6: a sentence and a supporting sentence given by the app, the open and closed counts as pills, and the most recent record date.
 3. WHERE counts by severity are given, THE SYSTEM SHALL show the open and closed counts for each shared severity that has records, with the city's labels for that severity.
-4. THE SYSTEM SHALL provide a card for a business's latest inspection that shows the result and the grade exactly as the city published them, with the inspection date.
+4. THE SYSTEM SHALL provide a card for a business's latest inspection that takes the inspection, `{ eventDate, results, grades, sourceUrl }`, and the freshness, and shows the inspection date, every result and every grade exactly as the city published them and in the order given, and the link to the official record (inspection-finder change C47).
 5. THE SYSTEM SHALL show counts in the cards equal to the summary and records they are given (property DS17).
 
 ### Requirement 13: Timeline

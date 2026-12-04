@@ -1,0 +1,67 @@
+[
+  {
+    "fieldName": "restaurant_name",
+    "name": "Restaurant Name",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "zip_code",
+    "name": "Zip Code",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "inspection_date",
+    "name": "Inspection Date",
+    "dataTypeName": "calendar_date"
+  },
+  {
+    "fieldName": "score",
+    "name": "Score",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "address",
+    "name": "Address",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "facility_id",
+    "name": "Facility ID",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "process_description",
+    "name": "Process Description",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "lat",
+    "name": "lat",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "lng",
+    "name": "lng",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "inspectionid",
+    "name": "InspectionID",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "georeferenct",
+    "name": "GeoReferenct",
+    "dataTypeName": "point"
+  },
+  {
+    "fieldName": "inspectionscorecategory",
+    "name": "InspectionScoreCategory",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": ":@computed_region_q9nd_rr82",
+    "name": "BOUNDARIES_single_member_districts",
+    "dataTypeName": "number"
+  }
+]

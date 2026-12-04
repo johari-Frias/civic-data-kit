@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "city": "austin",
+  "datasetKey": "food-inspections",
+  "kind": "inspection",
+  "app": "inspection-finder",
+  "placeKind": "business",
+  "source": {
+    "portal": "socrata",
+    "domain": "datahub.austintexas.gov",
+    "id": "ecmv-9xxi",
+    "landingUrl": "https://datahub.austintexas.gov/d/ecmv-9xxi"
+  },
+  "place": {
+    "idScheme": "facility",
+    "idField": "facility_id"
+  },
+  "fields": {
+    "sourceId": "inspectionid",
+    "eventDate": "inspection_date",
+    "description": "process_description",
+    "address": "address",
+    "postcode": "zip_code",
+    "lat": "lat",
+    "lon": "lng",
+    "category": "process_description",
+    "grade": "inspectionscorecategory",
+    "score": "score",
+    "tradeName": "restaurant_name"
+  },
+  "status": { "open": [], "closed": [], "default": "other" },
+  "severity": { "rule": "none" },
+  "blockedFields": [],
+  "privacyReview": [
+    {
+      "column": "process_description",
+      "reason": "The type of inspection (column description: PROCESSDESC). On 2026-12-04 the whole dataset had 2 distinct values on 20,075 rows (19,975 and 100 rows), at most 20 characters, with no email address, phone number, honorific, at sign or word such as name, owner, operator or inspector."
+    }
+  ],
+  "firstYear": 2023,
+  "freshness": { "expectedUpdate": "irregular", "staleAfterDays": 21 }
+}

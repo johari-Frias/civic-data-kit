@@ -1,0 +1,241 @@
+{
+  "queriedAt": "2026-12-04",
+  "note": "Counts from the socrata MCP server and from the portal's /resource/ecmv-9xxi.json, as listed in docs/deployments/austin.md. Trade names and addresses were scanned in memory and are not saved here; only counts are.",
+  "rows": 20075,
+  "distinctInspectionId": 20075,
+  "inspectionDate": {
+    "min": "2023-12-02T00:00:00.000",
+    "max": "2026-11-10T00:00:00.000"
+  },
+  "inspectionsByYear": [
+    {
+      "year": 2023,
+      "count": 496
+    },
+    {
+      "year": 2024,
+      "count": 6783
+    },
+    {
+      "year": 2025,
+      "count": 7114
+    },
+    {
+      "year": 2026,
+      "count": 5682
+    }
+  ],
+  "rowsWithDateAfter2026_12_04": 0,
+  "facility_id": {
+    "rowsWithValue": 20075,
+    "distinct": 6443,
+    "rowsZeroOrLess": 0,
+    "facilitiesWithMoreThanOneAddress": 0,
+    "facilitiesWithMoreThanOneName": 0
+  },
+  "facilitiesByInspectionCount": {
+    "1": 1156,
+    "2": 1498,
+    "3": 1510,
+    "4": 875,
+    "5": 774,
+    "6": 445,
+    "7": 139,
+    "8": 38,
+    "9": 7,
+    "10+": 1
+  },
+  "score": {
+    "rowsWithValue": 20032,
+    "rowsWithoutValue": 43,
+    "min": "0.000000",
+    "max": "100.000000"
+  },
+  "inspectionscorecategory": [
+    {
+      "value": "90+ (Green)",
+      "count": 13274,
+      "scoreMin": "90.000000",
+      "scoreMax": "100.000000"
+    },
+    {
+      "value": "70-89 (Yellow)",
+      "count": 6671,
+      "scoreMin": "70.000000",
+      "scoreMax": "89.000000"
+    },
+    {
+      "value": " Under 70 (Red)",
+      "count": 87,
+      "scoreMin": "0.000000",
+      "scoreMax": "69.000000"
+    },
+    {
+      "value": null,
+      "count": 43,
+      "scoreMin": null,
+      "scoreMax": null
+    }
+  ],
+  "process_description": [
+    {
+      "value": "Follow-Up Inspection",
+      "count": 100
+    },
+    {
+      "value": "Routine Inspection",
+      "count": 19975
+    }
+  ],
+  "processByScoreCategory": [
+    {
+      "process_description": "Routine Inspection",
+      "inspectionscorecategory": "90+ (Green)",
+      "count": 13248
+    },
+    {
+      "process_description": "Routine Inspection",
+      "inspectionscorecategory": "70-89 (Yellow)",
+      "count": 6601
+    },
+    {
+      "process_description": "Routine Inspection",
+      "inspectionscorecategory": " Under 70 (Red)",
+      "count": 86
+    },
+    {
+      "process_description": "Follow-Up Inspection",
+      "inspectionscorecategory": "70-89 (Yellow)",
+      "count": 70
+    },
+    {
+      "process_description": "Routine Inspection",
+      "inspectionscorecategory": null,
+      "count": 40
+    },
+    {
+      "process_description": "Follow-Up Inspection",
+      "inspectionscorecategory": "90+ (Green)",
+      "count": 26
+    },
+    {
+      "process_description": "Follow-Up Inspection",
+      "inspectionscorecategory": null,
+      "count": 3
+    },
+    {
+      "process_description": "Follow-Up Inspection",
+      "inspectionscorecategory": " Under 70 (Red)",
+      "count": 1
+    }
+  ],
+  "restaurant_name": {
+    "distinct": 5924,
+    "scan": {
+      "honorificValues": 20,
+      "phoneValues": 0,
+      "emailValues": 0,
+      "atSignValues": 105,
+      "personWordValues": 3,
+      "twoOrThreeWordsWithNoBusinessWordValues": 1142,
+      "possessiveValues": 779
+    },
+    "valuesWithAPrefixBeforeADash": 948,
+    "prefixesWithFiveOrMoreValues": [
+      {
+        "prefix": "PF",
+        "values": 245,
+        "rows": 1064
+      },
+      {
+        "prefix": "OOB",
+        "values": 263,
+        "rows": 617
+      },
+      {
+        "prefix": "LW",
+        "values": 111,
+        "rows": 411
+      },
+      {
+        "prefix": "BC",
+        "values": 101,
+        "rows": 396
+      },
+      {
+        "prefix": "MN",
+        "values": 77,
+        "rows": 303
+      },
+      {
+        "prefix": "WL",
+        "values": 44,
+        "rows": 185
+      },
+      {
+        "prefix": "SV",
+        "values": 31,
+        "rows": 100
+      },
+      {
+        "prefix": "ABIA",
+        "values": 35,
+        "rows": 92
+      },
+      {
+        "prefix": "COTA",
+        "values": 14,
+        "rows": 71
+      },
+      {
+        "prefix": "RW",
+        "values": 7,
+        "rows": 31
+      },
+      {
+        "prefix": "7",
+        "values": 6,
+        "rows": 23
+      }
+    ]
+  },
+  "address": {
+    "distinct": 5283,
+    "rowsWithCityStateAndZip": 20071,
+    "unitMarkerRows": {
+      "STE": 3742,
+      "HASH": 628,
+      "UNIT": 1275,
+      "APT": 84,
+      "BLDG": 874
+    }
+  },
+  "zip_code": {
+    "distinct": 3475,
+    "rowsWithoutValue": 8
+  },
+  "filled": {
+    "n": 20075,
+    "restaurant_name": 20075,
+    "address": 20075,
+    "zip_code": 20067,
+    "lat": 19494,
+    "lng": 19494,
+    "score": 20032,
+    "inspectionscorecategory": 20032,
+    "process_description": 20075
+  },
+  "latOrLngZero": 0,
+  "mapCentre": {
+    "avgLatitude": "30.3198624094593208",
+    "avgLongitude": "-97.7415170550425772",
+    "rows": 19494,
+    "where": "lat IS NOT NULL AND lng IS NOT NULL AND lat != 0 AND lng != 0",
+    "bounds": {
+      "minLat": "30.083810",
+      "maxLat": "30.504230",
+      "minLon": "-98.151910",
+      "maxLon": "-97.434410"
+    }
+  }
+}

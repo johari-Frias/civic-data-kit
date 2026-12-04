@@ -1,0 +1,207 @@
+[
+  {
+    "fieldName": "case_id",
+    "name": "CASE_ID",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "priority",
+    "name": "PRIORITY",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "status",
+    "name": "STATUS",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "address",
+    "name": "ADDRESS_LONG",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "house_number",
+    "name": "HOUSE_NUMBER",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "street_name",
+    "name": "STREET_NAME",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "city",
+    "name": "CITY",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "state",
+    "name": "STATE",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "zip_code",
+    "name": "ZIP_CODE",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "opened_date",
+    "name": "OPENED_DATE",
+    "dataTypeName": "calendar_date"
+  },
+  {
+    "fieldName": "closed_date",
+    "name": "CLOSED_DATE",
+    "dataTypeName": "calendar_date"
+  },
+  {
+    "fieldName": "department",
+    "name": "DEPARTMENT",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "case_type",
+    "name": "CASE_TYPE",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "description",
+    "name": "DESCRIPTION",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "inspector",
+    "name": "INSPECTOR",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "date_updated",
+    "name": "DATE_UPDATED",
+    "dataTypeName": "calendar_date"
+  },
+  {
+    "fieldName": "last_update",
+    "name": "LAST_UPDATE",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "violationcasenumber",
+    "name": "VIOLATIONCASENUMBER",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "violationcaselink",
+    "name": "VIOLATIONCASELINK",
+    "dataTypeName": "url"
+  },
+  {
+    "fieldName": "parcelid",
+    "name": "PARCELID",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "location",
+    "name": "Location",
+    "dataTypeName": "point"
+  },
+  {
+    "fieldName": "location_address",
+    "name": "Location (address)",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "latitude",
+    "name": "LATITUDE",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "longitude",
+    "name": "LONGITUDE",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": "location_city",
+    "name": "Location (city)",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "location_state",
+    "name": "Location (state)",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "repeatoffenderrelated",
+    "name": "REPEATOFFENDERRELATED",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "location_zip",
+    "name": "Location (zip)",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "shorttermrentalrelated",
+    "name": "SHORTTERMRENTALRELATED",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": "servicerequestnumber",
+    "name": "SERVICEREQUESTNUMBER",
+    "dataTypeName": "text"
+  },
+  {
+    "fieldName": ":@computed_region_qwte_z96m",
+    "name": "Zoning Review Cases_data",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": ":@computed_region_jcrc_4uuy",
+    "name": "Boundaries: Zip Code Tabulation Areas, 2017",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": ":@computed_region_5gse_m7ik",
+    "name": "Boundaries: City of Austin Council Districts",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": ":@computed_region_wv2p_cxha",
+    "name": "Boundaries: Austin Neighborhood Planning Areas",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": ":@computed_region_a3it_2a2z",
+    "name": "Zip Codes",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": ":@computed_region_8spj_utxs",
+    "name": "Single Member Council Districts",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": ":@computed_region_q9nd_rr82",
+    "name": "BOUNDARIES_single_member_districts",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": ":@computed_region_8gam_6cv8",
+    "name": "Boundaries: Austin City Council Districts (Updated 10/1/24)",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": ":@computed_region_rcvh_ig8c",
+    "name": "Spatial Lens Boundary: City of Austin & Surrounding Areas Zip Codes (For Development Tracker) KML",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": ":@computed_region_8iue_8ivy",
+    "name": "City of Austin Council Districts (10/24/24)",
+    "dataTypeName": "number"
+  },
+  {
+    "fieldName": ":@computed_region_xwrb_yyai",
+    "name": "City of Austin Neighborhoods (10/24/24)",
+    "dataTypeName": "number"
+  }
+]

@@ -31,7 +31,10 @@ Read `.kiro/steering/add-a-city.md`, `.kiro/steering/city-mapping.md` and `.kiro
    ```
    pnpm test:glossary
    ```
-8. Save a snapshot in `cities/<city>/snapshots/` for fallback.
+8. Save a snapshot in `cities/<city>/snapshots/` for fallback, in the format of build-spec section 6.5. Run `pnpm test:live` first. Then run `pnpm snapshot:save --city <city> --dataset <datasetKey>` with `--all`, or with `--place <placeId>` repeated. A dataset whose full snapshot would be larger than 10 MB uses scope `places`. Then run:
+   ```
+   pnpm check:privacy
+   ```
 9. Add the city to the relevant deployment profiles in `deployments/`.
 10. Write `docs/deployments/<city>.md`: what the data looked like, what was unusual, what failed and how it was resolved.
 11. Append an entry to `docs/kiro-log.md`.

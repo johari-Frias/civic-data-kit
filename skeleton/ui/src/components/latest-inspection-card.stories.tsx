@@ -57,12 +57,31 @@ export const SeveralResults: Story = {
     inspection: {
       ...inspection,
       results: ["Corrections were listed.", "A follow-up visit was set."],
-      grades: ["B", "Grade pending"],
+      grades: ["B", "P"],
     },
   },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelectorAll("[data-result]")).toHaveLength(2);
     await expect(canvasElement.querySelectorAll("[data-grade]")).toHaveLength(2);
+  },
+};
+
+/** Design F3 at the narrowest width: each result on its own line, and the grade pills wrap inside the card. */
+export const SeveralResultsAt320: Story = {
+  args: {
+    inspection: {
+      ...inspection,
+      results: ["Corrections were listed.", "A follow-up visit was set.", "No corrections were listed."],
+      grades: ["B", "P", "C"],
+    },
+  },
+  decorators: [atWidth(320)],
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("[data-result]")).toHaveLength(3);
+    const card = canvasElement.querySelector("section");
+    if (card === null) throw new Error("the card has no section");
+    const right = card.getBoundingClientRect().right;
+    for (const pill of canvasElement.querySelectorAll("[data-grade]")) await expect(pill.getBoundingClientRect().right).toBeLessThanOrEqual(right);
   },
 };
 
@@ -72,7 +91,7 @@ const Long: Story = {
   args: {
     inspection: {
       ...inspection,
-      results: ["Corrections were listed, and the place must make them before the next visit the city sets."],
+      results: ["Corrections were listed, and the city set a date for its next visit, when it will check them."],
     },
   },
 };

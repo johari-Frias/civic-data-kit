@@ -1,0 +1,36 @@
+{
+  "datasetKey": "food-inspections",
+  "id": "ecmv-9xxi",
+  "name": "Food Establishment Inspection Scores",
+  "attribution": "City of Austin, Texas - data.austintexas.gov",
+  "attributionLink": "http://www.ci.austin.tx.us/health/restaurant/search.cfm",
+  "license": {
+    "name": "Public Domain"
+  },
+  "licenseId": "PUBLIC_DOMAIN",
+  "rowsUpdatedAt": "2026-12-01T18:00:57Z",
+  "viewLastModified": "2026-12-01T18:00:29Z",
+  "createdAt": "2011-12-13T18:47:37Z",
+  "publicationDate": "2026-09-10T16:22:54Z",
+  "customFields": {
+    "Ownership": {
+      "Program Name": "Environmental Health Services",
+      "Department name": "Austin Public Health"
+    },
+    "Publishing Information": {
+      "Update Frequency": "Bi-Weekly",
+      "Time range of data": "Updates every 2 weeks on Tuesday"
+    },
+    "Citywide Strategic Plan": {
+      "Strategic Priority": "Community Health & Sustainability"
+    }
+  },
+  "rowIdentifier": null,
+  "rowLabel": "Individual Inspection",
+  "attachments": [],
+  "category": "Health and Community Services",
+  "landingUrl": "https://datahub.austintexas.gov/d/ecmv-9xxi",
+  "descriptionFull": "Provides food establishment inspection scores performed within the last 3 years. Inspections are conducted in accordance with the Texas Food Establishment Rules (TFER) and City of Austin Codes. Inspections are completed by Environmental Health Officers working for Austin Public Health (APH) Environmental Health Services Division (EHSD).",
+  "portalTermsOfUseUrl": "https://data.austintexas.gov/stories/s/ranj-cccq",
+  "note": "Read from https://datahub.austintexas.gov/api/views/{id}.json on 2026-12-04 at 08:42:46Z (UTC). Timestamps are converted from Unix seconds. Column top values (cachedContents) were dropped in memory and never saved. The owner, author and approval blocks of the view were not kept. portalTermsOfUseUrl is the target of the portal footer link \"Terms of Use\" on https://data.austintexas.gov/ and \"Open Data Terms of Use\" on https://datahub.austintexas.gov/ (HTTP 200, no redirect)."
+}

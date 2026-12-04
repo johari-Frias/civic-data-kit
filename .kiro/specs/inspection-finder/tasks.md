@@ -57,14 +57,14 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
   - [x] 8.2 Run `pnpm test:e2e:live https://main.d2hc4syzeeboag.amplifyapp.com` and record the results in the Kiro log; update PLAN.md
     - _Requirements: 17.2, 18.6_
 
-- [ ] 9. Latest inspection result
-  - [ ] 9.1 Write `skeleton/ui/src/screens/report/inspections.ts`: `inspectionsOf` and `seriousOf`
+- [x] 9. Latest inspection result
+  - [x] 9.1 Write `skeleton/ui/src/screens/report/inspections.ts`: `inspectionsOf` and `seriousOf`
     - _Requirements: 7.1, 8.1, 9.1_
-  - [ ] 9.2 Property test IF1: latest inspection
+  - [x] 9.2 Property test IF1: latest inspection
     - _Requirements: 7.1_
-  - [ ] 9.3 Write C47 into the design-system spec (requirement 12.4, design "Summary cards" and inventory, N4), change `LatestInspectionCard` and its stories, including more than one result
+  - [x] 9.3 Write C47 into the design-system spec (requirement 12.4, design "Summary cards" and inventory, N4), change `LatestInspectionCard` and its stories, including more than one result
     - _Requirements: 7.1, 7.2_
-  - [ ] 9.4 Write the `latest-inspection` part, add it to the report, and write `latest.spec.ts`
+  - [x] 9.4 Write the `latest-inspection` part, add it to the report, and write `latest.spec.ts`
     - _Requirements: 6.1, 7.1 to 7.4_
 
 - [ ] 10. Serious violations

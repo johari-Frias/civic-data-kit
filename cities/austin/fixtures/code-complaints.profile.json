@@ -1,0 +1,495 @@
+{
+  "queriedAt": "2026-12-04",
+  "note": "Counts from the socrata MCP server and from the portal's /resource/6wtj-zbtb.json, as listed in docs/deployments/austin.md. Free-text values and the values of blocked columns were scanned in memory and are not saved here; only counts are.",
+  "rows": 82676,
+  "distinctCaseId": 82676,
+  "openedDate": {
+    "min": "2004-09-09T00:00:00.000",
+    "max": "2026-12-03T00:00:00.000",
+    "rowsWithValue": 82676
+  },
+  "openedDateByStatus": [
+    {
+      "status": "Active",
+      "rows": 2754,
+      "min": "2004-09-09T00:00:00.000",
+      "max": "2026-12-03T00:00:00.000"
+    },
+    {
+      "status": "Closed",
+      "rows": 79795,
+      "min": "2023-12-04T00:00:00.000",
+      "max": "2026-12-03T00:00:00.000"
+    },
+    {
+      "status": "Pending",
+      "rows": 127,
+      "min": "2026-10-27T00:00:00.000",
+      "max": "2026-12-03T00:00:00.000"
+    }
+  ],
+  "openedByYear": [
+    {
+      "year": 2004,
+      "count": 1
+    },
+    {
+      "year": 2006,
+      "count": 1
+    },
+    {
+      "year": 2008,
+      "count": 1
+    },
+    {
+      "year": 2009,
+      "count": 3
+    },
+    {
+      "year": 2010,
+      "count": 1
+    },
+    {
+      "year": 2011,
+      "count": 1
+    },
+    {
+      "year": 2012,
+      "count": 3
+    },
+    {
+      "year": 2013,
+      "count": 10
+    },
+    {
+      "year": 2014,
+      "count": 4
+    },
+    {
+      "year": 2015,
+      "count": 1
+    },
+    {
+      "year": 2016,
+      "count": 7
+    },
+    {
+      "year": 2017,
+      "count": 9
+    },
+    {
+      "year": 2018,
+      "count": 13
+    },
+    {
+      "year": 2019,
+      "count": 13
+    },
+    {
+      "year": 2020,
+      "count": 28
+    },
+    {
+      "year": 2021,
+      "count": 60
+    },
+    {
+      "year": 2022,
+      "count": 43
+    },
+    {
+      "year": 2023,
+      "count": 1510
+    },
+    {
+      "year": 2024,
+      "count": 25317
+    },
+    {
+      "year": 2025,
+      "count": 27628
+    },
+    {
+      "year": 2026,
+      "count": 28022
+    }
+  ],
+  "status": [
+    {
+      "value": "Closed",
+      "count": 79795,
+      "withClosedDate": 79789,
+      "closedDateMin": "2023-12-04T00:00:00.000",
+      "closedDateMax": "2026-12-03T00:00:00.000"
+    },
+    {
+      "value": "Active",
+      "count": 2754,
+      "withClosedDate": 13,
+      "closedDateMin": "2019-03-18T00:00:00.000",
+      "closedDateMax": "2026-11-03T00:00:00.000"
+    },
+    {
+      "value": "Pending",
+      "count": 127,
+      "withClosedDate": 0
+    }
+  ],
+  "rowsWithClosedDateBeforeOpenedDate": 82,
+  "rowsWithDateAfter2026_12_04": 0,
+  "priority": [
+    {
+      "value": "0",
+      "count": 13
+    },
+    {
+      "value": "1",
+      "count": 5
+    },
+    {
+      "value": "2",
+      "count": 22245
+    },
+    {
+      "value": "3",
+      "count": 6510
+    },
+    {
+      "value": "4",
+      "count": 3440
+    },
+    {
+      "value": "5",
+      "count": 48090
+    },
+    {
+      "value": "9",
+      "count": 1
+    },
+    {
+      "value": "90",
+      "count": 1
+    },
+    {
+      "value": null,
+      "count": 2371
+    }
+  ],
+  "department": [
+    {
+      "value": "Code Enforcement",
+      "count": 82676
+    }
+  ],
+  "case_type": [
+    {
+      "value": "Complaints",
+      "count": 82676
+    }
+  ],
+  "parcelid": {
+    "rowsWithValue": 71772,
+    "rowsWithoutValue": 10904,
+    "distinct": 27882,
+    "tenDigitRows": 69728,
+    "letterRPlusSixDigitsRows": 2044,
+    "letterRPlusSixDigitsDistinct": 838,
+    "placeholderValuesChecked": [
+      "0",
+      "00",
+      "000",
+      "0000000000",
+      "-1",
+      "N/A",
+      "NA",
+      "NONE",
+      "UNKNOWN",
+      "",
+      " "
+    ],
+    "placeholderRows": 0
+  },
+  "parcelsByDistinctStreetAddress": {
+    "1": 26939,
+    "2": 724,
+    "3": 128,
+    "4": 39,
+    "5": 24,
+    "6": 12,
+    "7": 2,
+    "8": 3,
+    "9": 4,
+    "10+": 7
+  },
+  "streetParts": {
+    "house_number": 72793,
+    "street_name": 72799,
+    "rowsWithoutHouseNumber": 9883,
+    "rowsWithoutHouseNumberWithParcel": 0,
+    "rowsWithoutHouseNumberWithLatitude": 0,
+    "rowsWithoutHouseNumberByStatus": [
+      {
+        "status": "Active",
+        "rows": 76
+      },
+      {
+        "status": "Pending",
+        "rows": 24
+      },
+      {
+        "status": "Closed",
+        "rows": 9783
+      }
+    ],
+    "rowsWithoutParcel": 10904,
+    "rowsWithoutParcelWithHouseNumber": 1021,
+    "houseNumberShapes": [
+      {
+        "shape": "9999",
+        "rows": 56360
+      },
+      {
+        "shape": "<null>",
+        "rows": 9883
+      },
+      {
+        "shape": "999",
+        "rows": 8468
+      },
+      {
+        "shape": "99999",
+        "rows": 6711
+      },
+      {
+        "shape": "9999-9999",
+        "rows": 447
+      },
+      {
+        "shape": "99",
+        "rows": 345
+      },
+      {
+        "shape": "9999-9/9",
+        "rows": 220
+      },
+      {
+        "shape": "9-9999",
+        "rows": 94
+      },
+      {
+        "shape": "99999-9/9",
+        "rows": 68
+      },
+      {
+        "shape": "999-999",
+        "rows": 25
+      },
+      {
+        "shape": "999-9/9",
+        "rows": 19
+      },
+      {
+        "shape": "9-999",
+        "rows": 9
+      }
+    ],
+    "streetNameValuesWithAUnitWord": [
+      {
+        "token": "SPACE",
+        "words": 2,
+        "n": 7
+      }
+    ],
+    "unitWordsInHouseNumber": 0
+  },
+  "addressLongColumn": {
+    "distinct": 48026,
+    "rowsWithValue": 82638,
+    "rowsWithoutValue": 38,
+    "rowsWithAUnitMarker": 9920,
+    "unitMarkerRows": {
+      "APT": 14,
+      "UNIT": 7582,
+      "HASH": 127,
+      "STE": 6,
+      "BLDG": 3333,
+      "SPC": 7,
+      "LOT": 7,
+      "RM": 21,
+      "FL": 1
+    },
+    "note": "ADDRESS_LONG spells street types out (DRIVE, STREET) and carries unit, building and space numbers; the street parts do not."
+  },
+  "descriptionColumnScan": {
+    "distinct": 9,
+    "rowsWithValue": 82676,
+    "rowsWithoutValue": 0,
+    "maxLength": 67,
+    "valuesWith10OrMoreRows": 4,
+    "rowsInThoseValues": 82671,
+    "valuesWithOneRow": 5,
+    "rareValuesWithAWordNotInTheCommonValues": 2,
+    "scan": {
+      "honorific": 0,
+      "phone": 0,
+      "email": 0,
+      "at_sign": 0,
+      "word_name": 0,
+      "word_owner": 0,
+      "word_tenant": 0,
+      "word_landlord": 0,
+      "word_neighbor": 0,
+      "word_resident": 0,
+      "word_complainant": 0,
+      "word_apartment_unit": 0,
+      "first_person": 0
+    }
+  },
+  "lastUpdateColumnScan": {
+    "distinct": 47,
+    "rowsWithValue": 82548,
+    "rowsWithoutValue": 128,
+    "maxLength": 46,
+    "valuesWith10OrMoreRows": 30,
+    "rowsInThoseValues": 82510,
+    "valuesWithFewerThan10Rows": 16,
+    "rowsInThoseRareValues": 38,
+    "rareValuesWithAWordNotInTheCommonValues": 14,
+    "scan": {
+      "honorific": 0,
+      "phone": 0,
+      "email": 0,
+      "at_sign": 0,
+      "word_name": 0,
+      "word_owner": 0,
+      "word_tenant": 0,
+      "word_landlord": 0,
+      "word_neighbor": 0,
+      "word_resident": 0,
+      "word_complainant": 0,
+      "word_apartment_unit": 0,
+      "first_person": 0
+    }
+  },
+  "inspectorColumn": {
+    "rowsWithValue": 82676,
+    "note": "Blocked. Only the count of filled rows was read."
+  },
+  "locationAddressColumn": {
+    "rowsWithValue": 0
+  },
+  "violationcaselink": {
+    "rowsWithValue": 20418,
+    "urlForm": "https://abc.austintexas.gov/web/permit/public-search-other?t_detail=<digit>&t_selected_folderrsn=<8 digits>",
+    "holdsViolationCaseNumber": 0
+  },
+  "violationcasenumber": {
+    "rowsWithValue": 23904,
+    "distinct": 23904
+  },
+  "servicerequestnumber": {
+    "rowsWithValue": 72829,
+    "distinct": 72723
+  },
+  "repeatoffenderrelated": [
+    {
+      "value": "No",
+      "count": 76075
+    },
+    {
+      "value": "Yes",
+      "count": 6544
+    },
+    {
+      "value": null,
+      "count": 57
+    }
+  ],
+  "shorttermrentalrelated": [
+    {
+      "value": null,
+      "count": 79492
+    },
+    {
+      "value": "Yes",
+      "count": 3127
+    },
+    {
+      "value": "No",
+      "count": 57
+    }
+  ],
+  "city": [
+    {
+      "value": "AUSTIN",
+      "count": 72754
+    },
+    {
+      "value": null,
+      "count": 9878
+    },
+    {
+      "value": "PFLUGERVILLE",
+      "count": 17
+    },
+    {
+      "value": "DEL VALLE",
+      "count": 8
+    },
+    {
+      "value": "MUSTANG RIDGE",
+      "count": 5
+    },
+    {
+      "value": "CEDAR PARK",
+      "count": 3
+    },
+    {
+      "value": "CEDAR CREEK",
+      "count": 2
+    },
+    {
+      "value": "MANOR",
+      "count": 2
+    },
+    {
+      "value": "MANCHACA",
+      "count": 2
+    },
+    {
+      "value": "CREEDMOOR",
+      "count": 2
+    },
+    {
+      "value": "LEANDER",
+      "count": 2
+    },
+    {
+      "value": "SUNSET VALLEY",
+      "count": 1
+    }
+  ],
+  "filled": {
+    "n": 82676,
+    "parcelid": 71772,
+    "house_number": 72793,
+    "street_name": 72799,
+    "addressLong": 82638,
+    "latitude": 72250,
+    "zip_code": 72196,
+    "date_updated": 82676
+  },
+  "latitudeOrLongitudeZero": 0,
+  "mapCentre": {
+    "avgLatitude": "30.2917430059080969",
+    "avgLongitude": "-97.7335945982387543",
+    "rows": 72250,
+    "where": "latitude IS NOT NULL AND longitude IS NOT NULL AND latitude != 0 AND longitude != 0",
+    "bounds": {
+      "minLat": "30.06448382",
+      "maxLat": "30.55598081",
+      "minLon": "-97.96996932",
+      "maxLon": "-97.50875495"
+    }
+  }
+}

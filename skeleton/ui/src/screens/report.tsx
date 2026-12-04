@@ -25,6 +25,7 @@ import { checkAppConfig, isOn, type AppConfig, type FeatureSwitch, type ReportPa
 import { useCities, useDriver, type CityBundleJson } from "./data";
 import { ALL_RECORDS_ID, glossaryOf, recordsFocus, reportView, sentenceMode, SOURCES_ID, type ReportView } from "./logic/report-view";
 import { AddressPart, showsAddressCard } from "./report/address";
+import { LatestInspectionPart } from "./report/latest-inspection";
 import { OpenRecordsPart } from "./report/open-records";
 import { RecordsPart } from "./report/records";
 import { SourcesPart } from "./report/sources";
@@ -50,10 +51,10 @@ export const PART_SWITCHES: Partial<Record<ReportPart, readonly FeatureSwitch[]>
 };
 
 /** The parts this version of the screen draws. The others join with the tasks that build them (kit-ui tasks 15, 19 and the app specs). */
-export const BUILT_PARTS: readonly ReportPart[] = ["address", "summary", "open-records", "records", "sources"];
+export const BUILT_PARTS: readonly ReportPart[] = ["address", "latest-inspection", "summary", "open-records", "records", "sources"];
 
 /** The parts that show records, which the empty and incomplete states replace when there are none (requirement 14). */
-const RECORD_PARTS: readonly ReportPart[] = ["summary", "open-records", "records"];
+const RECORD_PARTS: readonly ReportPart[] = ["latest-inspection", "summary", "open-records", "records"];
 
 /** The parts of the configuration that are rendered: those whose switches are on. A listed part that is not built fails the build. */
 export function renderedParts(config: AppConfig): ReportPart[] {
@@ -303,6 +304,9 @@ function ReportBody({ view, parts, messages, recordsShown, focusIds, hash, onRet
       case "address":
         out.push(<AddressPart key={part} view={view} />);
         if (empty && emptyAt < 0) pushEmpty();
+        break;
+      case "latest-inspection":
+        out.push(<LatestInspectionPart key={part} view={view} />);
         break;
       case "summary":
         out.push(<SummaryPart key={part} view={view} messages={messages} mode={sentenceMode(parts)} {...(parts.includes("sources") ? { sourcesHref: `#${SOURCES_ID}` } : {})} />);

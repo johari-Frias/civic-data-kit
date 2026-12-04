@@ -1,0 +1,76 @@
+{
+  "snapshotVersion": 1,
+  "city": "austin",
+  "datasetKey": "food-inspections",
+  "takenAt": "2026-12-04T09:08:21.847Z",
+  "sourceUpdatedAt": "2026-12-01T18:00:57.000Z",
+  "source": {
+    "portal": "socrata",
+    "domain": "datahub.austintexas.gov",
+    "id": "ecmv-9xxi",
+    "landingUrl": "https://datahub.austintexas.gov/d/ecmv-9xxi"
+  },
+  "columns": [
+    "address",
+    "facility_id",
+    "inspection_date",
+    "inspectionid",
+    "inspectionscorecategory",
+    "lat",
+    "lng",
+    "process_description",
+    "restaurant_name",
+    "score",
+    "zip_code"
+  ],
+  "types": {
+    "address": "text",
+    "facility_id": "number",
+    "inspection_date": "calendar_date",
+    "inspectionid": "number",
+    "inspectionscorecategory": "text",
+    "lat": "number",
+    "lng": "number",
+    "process_description": "text",
+    "restaurant_name": "text",
+    "score": "number",
+    "zip_code": "text"
+  },
+  "scope": {
+    "kind": "places",
+    "placeIds": [
+      "austin:facility:11705287",
+      "austin:facility:11798933",
+      "austin:facility:12186559"
+    ]
+  },
+  "rows": [
+    {"address":"500 Canyon Ridge Dr # Bunit # 275 Austin, TX 78753-1632","facility_id":"11705287","inspection_date":"2025-04-17T00:00:00.000","inspectionid":"1504139","inspectionscorecategory":" Under 70 (Red)","lat":"30.405280","lng":"-97.671900","process_description":"Routine Inspection","restaurant_name":"INELIGIBLE FOR RENEWAL - Pushpa The Indian Restaurant","score":"63.000000","zip_code":"78753-1632"},
+    {"address":"500 Canyon Ridge Dr # Bunit # 275 Austin, TX 78753-1632","facility_id":"11705287","inspection_date":"2025-02-19T00:00:00.000","inspectionid":"1500000","inspectionscorecategory":"70-89 (Yellow)","lat":"30.405280","lng":"-97.671900","process_description":"Routine Inspection","restaurant_name":"INELIGIBLE FOR RENEWAL - Pushpa The Indian Restaurant","score":"70.000000","zip_code":"78753-1632"},
+    {"address":"500 Canyon Ridge Dr # Bunit # 275 Austin, TX 78753-1632","facility_id":"11705287","inspection_date":"2024-12-16T00:00:00.000","inspectionid":"1428990","inspectionscorecategory":"70-89 (Yellow)","lat":"30.405280","lng":"-97.671900","process_description":"Routine Inspection","restaurant_name":"INELIGIBLE FOR RENEWAL - Pushpa The Indian Restaurant","score":"71.000000","zip_code":"78753-1632"},
+    {"address":"500 Canyon Ridge Dr # Bunit # 275 Austin, TX 78753-1632","facility_id":"11705287","inspection_date":"2024-10-18T00:00:00.000","inspectionid":"1386077","inspectionscorecategory":"90+ (Green)","lat":"30.405280","lng":"-97.671900","process_description":"Follow-Up Inspection","restaurant_name":"INELIGIBLE FOR RENEWAL - Pushpa The Indian Restaurant","score":"95.000000","zip_code":"78753-1632"},
+    {"address":"500 Canyon Ridge Dr # Bunit # 275 Austin, TX 78753-1632","facility_id":"11705287","inspection_date":"2024-10-15T00:00:00.000","inspectionid":"1404239","inspectionscorecategory":"70-89 (Yellow)","lat":"30.405280","lng":"-97.671900","process_description":"Follow-Up Inspection","restaurant_name":"INELIGIBLE FOR RENEWAL - Pushpa The Indian Restaurant","score":"83.000000","zip_code":"78753-1632"},
+    {"address":"500 Canyon Ridge Dr # Bunit # 275 Austin, TX 78753-1632","facility_id":"11705287","inspection_date":"2024-09-03T00:00:00.000","inspectionid":"1413772","inspectionscorecategory":" Under 70 (Red)","lat":"30.405280","lng":"-97.671900","process_description":"Routine Inspection","restaurant_name":"INELIGIBLE FOR RENEWAL - Pushpa The Indian Restaurant","score":"66.000000","zip_code":"78753-1632"},
+    {"address":"500 Canyon Ridge Dr # Bunit # 275 Austin, TX 78753-1632","facility_id":"11705287","inspection_date":"2024-07-30T00:00:00.000","inspectionid":"1367639","inspectionscorecategory":"70-89 (Yellow)","lat":"30.405280","lng":"-97.671900","process_description":"Routine Inspection","restaurant_name":"INELIGIBLE FOR RENEWAL - Pushpa The Indian Restaurant","score":"70.000000","zip_code":"78753-1632"},
+    {"address":"500 Canyon Ridge Dr # Bunit # 275 Austin, TX 78753-1632","facility_id":"11705287","inspection_date":"2024-05-29T00:00:00.000","inspectionid":"1385589","inspectionscorecategory":"90+ (Green)","lat":"30.405280","lng":"-97.671900","process_description":"Follow-Up Inspection","restaurant_name":"INELIGIBLE FOR RENEWAL - Pushpa The Indian Restaurant","score":"90.000000","zip_code":"78753-1632"},
+    {"address":"500 Canyon Ridge Dr # Bunit # 275 Austin, TX 78753-1632","facility_id":"11705287","inspection_date":"2024-05-21T00:00:00.000","inspectionid":"1460658","inspectionscorecategory":" Under 70 (Red)","lat":"30.405280","lng":"-97.671900","process_description":"Routine Inspection","restaurant_name":"INELIGIBLE FOR RENEWAL - Pushpa The Indian Restaurant","score":"56.000000","zip_code":"78753-1632"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2026-11-03T00:00:00.000","inspectionid":"1532319","inspectionscorecategory":"70-89 (Yellow)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"71.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2026-09-04T00:00:00.000","inspectionid":"1530008","inspectionscorecategory":"70-89 (Yellow)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"89.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2026-09-01T00:00:00.000","inspectionid":"1529872","inspectionscorecategory":" Under 70 (Red)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"63.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2026-07-01T00:00:00.000","inspectionid":"1527675","inspectionscorecategory":"70-89 (Yellow)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"74.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2026-04-30T00:00:00.000","inspectionid":"1524922","inspectionscorecategory":"70-89 (Yellow)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"70.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2026-02-03T00:00:00.000","inspectionid":"1518779","inspectionscorecategory":"70-89 (Yellow)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"76.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2025-10-28T00:00:00.000","inspectionid":"1514115","inspectionscorecategory":"70-89 (Yellow)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"75.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2025-07-28T00:00:00.000","inspectionid":"1509650","inspectionscorecategory":"70-89 (Yellow)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"72.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2025-05-27T00:00:00.000","inspectionid":"1506185","inspectionscorecategory":"70-89 (Yellow)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"76.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2024-12-10T00:00:00.000","inspectionid":"1456584","inspectionscorecategory":"70-89 (Yellow)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"82.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2024-09-23T00:00:00.000","inspectionid":"1477173","inspectionscorecategory":"70-89 (Yellow)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"74.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2024-07-16T00:00:00.000","inspectionid":"1359885","inspectionscorecategory":" Under 70 (Red)","lat":"30.230280","lng":"-97.801280","process_description":"Follow-Up Inspection","restaurant_name":"Buffet Palace","score":"63.000000","zip_code":"78745-1411"},
+    {"address":"4608 West Gate Blvd Austin, TX 78745-1411","facility_id":"11798933","inspection_date":"2024-07-02T00:00:00.000","inspectionid":"1361674","inspectionscorecategory":" Under 70 (Red)","lat":"30.230280","lng":"-97.801280","process_description":"Routine Inspection","restaurant_name":"Buffet Palace","score":"57.000000","zip_code":"78745-1411"},
+    {"address":"15803 Windermere Dr Pflugerville, TX 78660-2402","facility_id":"12186559","inspection_date":"2024-09-17T00:00:00.000","inspectionid":"1474781","inspectionscorecategory":"90+ (Green)","lat":"30.446690","lng":"-97.647480","process_description":"Routine Inspection","restaurant_name":"PF - Casa Garcia's Mexican Restaurant","score":"95.000000","zip_code":"78660-2402"},
+    {"address":"15803 Windermere Dr Pflugerville, TX 78660-2402","facility_id":"12186559","inspection_date":"2024-04-25T00:00:00.000","inspectionid":"1339365","inspectionscorecategory":"90+ (Green)","lat":"30.446690","lng":"-97.647480","process_description":"Routine Inspection","restaurant_name":"PF - Casa Garcia's Mexican Restaurant","score":"96.000000","zip_code":"78660-2402"},
+    {"address":"15803 Windermere Dr Pflugerville, TX 78660-2402","facility_id":"12186559","inspection_date":"2024-01-16T00:00:00.000","inspectionid":"1495497","lat":"30.446690","lng":"-97.647480","process_description":"Routine Inspection","restaurant_name":"PF - Casa Garcia's Mexican Restaurant","zip_code":"78660-2402"},
+    {"address":"15803 Windermere Dr Pflugerville, TX 78660-2402","facility_id":"12186559","inspection_date":"2024-01-16T00:00:00.000","inspectionid":"1463725","lat":"30.446690","lng":"-97.647480","process_description":"Routine Inspection","restaurant_name":"PF - Casa Garcia's Mexican Restaurant","zip_code":"78660-2402"},
+    {"address":"15803 Windermere Dr Pflugerville, TX 78660-2402","facility_id":"12186559","inspection_date":"2024-01-16T00:00:00.000","inspectionid":"1486468","lat":"30.446690","lng":"-97.647480","process_description":"Routine Inspection","restaurant_name":"PF - Casa Garcia's Mexican Restaurant","zip_code":"78660-2402"}
+  ]
+}

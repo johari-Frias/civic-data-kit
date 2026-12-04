@@ -1,0 +1,12 @@
+{
+  "key": "austin",
+  "name": "Austin",
+  "region": "TX",
+  "timezone": "America/Chicago",
+  "mapCentre": { "lat": 30.2977, "lon": -97.7353, "zoom": 11 },
+  "apps": ["lease-check", "inspection-finder"],
+  "terms": {
+    "url": "https://data.austintexas.gov/stories/s/ranj-cccq",
+    "disclaimer": "THE CITY OF AUSTIN MAKES NO REPRESENTATIONS OR WARRANTY AS TO THE COMPLETENESS, ACCURACY, QUALITY, TIMELINESS, CONTENT, OR ANY OTHER ASPECT OF ANY DATA MADE AVAILABLE THROUGH THIS SITE. THE CITY OF AUSTIN EXPRESSLY DISCLAIMS ALL WARRANTIES, WHETHER EXPRESSED OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. It is understood that the information contained in the site is being used at your own risk."
+  }
+}
