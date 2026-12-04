@@ -11,3 +11,7 @@ export { REPORT_PATH, decodeMatch, encodeMatch, parseReportQuery, reportHref, ty
 export { KitDocument, type KitDocumentProps } from "./document";
 export { AppShell, METHOD_PATH, type AppShellProps, type ShellCity } from "./shell";
 export { HomeScreen, chooseCity, type HomeScreenProps } from "./home";
+export { ReportScreen, renderedParts, reportTitle, type ReportScreenProps } from "./report";
+export { focusedRecordsHash, reportView, type ReportView, type SourceView } from "./logic/report-view";
+export { MethodScreen, type MethodScreenProps } from "./method";
+export { methodTitle, methodView, type MethodCity, type MethodDataset, type MethodSeverity, type MethodView } from "./logic/method-view";

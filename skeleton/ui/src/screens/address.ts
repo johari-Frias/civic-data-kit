@@ -18,38 +18,48 @@ export const REPORT_PATH = "/report/";
 
 const BASE64URL_RE = /^[A-Za-z0-9_-]*$/;
 
-/** base64url of the UTF-8 JSON of a match, without padding. */
-export function encodeMatch(match: Record<string, Equals[]>): string {
-  const bytes = new TextEncoder().encode(JSON.stringify(match));
+/** base64url of the UTF-8 JSON of a value, without padding: the form of `m` and of the focused-records hash. */
+export function encodeJson(value: unknown): string {
+  const bytes = new TextEncoder().encode(JSON.stringify(value));
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
   return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 }
 
-/** The match an `m` value encodes, or undefined when it is not base64url of UTF-8 JSON of conditions per dataset. */
-export function decodeMatch(text: string): Record<string, Equals[]> | undefined {
+/** The value a base64url text of UTF-8 JSON encodes, or undefined when the text is not one. */
+export function decodeJson(text: string): unknown {
   if (!BASE64URL_RE.test(text) || text.length % 4 === 1) return undefined;
   try {
     const binary = atob(text.replaceAll("-", "+").replaceAll("_", "/"));
     const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
-    const value: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
-    if (typeof value !== "object" || value === null || Array.isArray(value)) return undefined;
-    const match: Record<string, Equals[]> = {};
-    for (const [key, conditions] of Object.entries(value)) {
-      // Dataset keys only, so no key such as "__proto__" can reach the object.
-      if (!KEY_RE.test(key) || !Array.isArray(conditions)) return undefined;
-      const parsed: Equals[] = [];
-      for (const condition of conditions) {
-        const one = EqualsSchema.safeParse(condition);
-        if (!one.success) return undefined;
-        parsed.push(one.data);
-      }
-      match[key] = parsed;
-    }
-    return match;
+    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)) as unknown;
   } catch {
     return undefined;
   }
+}
+
+/** base64url of the UTF-8 JSON of a match, without padding. */
+export function encodeMatch(match: Record<string, Equals[]>): string {
+  return encodeJson(match);
+}
+
+/** The match an `m` value encodes, or undefined when it is not base64url of UTF-8 JSON of conditions per dataset. */
+export function decodeMatch(text: string): Record<string, Equals[]> | undefined {
+  const value = decodeJson(text);
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return undefined;
+  const match: Record<string, Equals[]> = {};
+  for (const [key, conditions] of Object.entries(value)) {
+    // Dataset keys only, so no key such as "__proto__" can reach the object.
+    if (!KEY_RE.test(key) || !Array.isArray(conditions)) return undefined;
+    const parsed: Equals[] = [];
+    for (const condition of conditions) {
+      const one = EqualsSchema.safeParse(condition);
+      if (!one.success) return undefined;
+      parsed.push(one.data);
+    }
+    match[key] = parsed;
+  }
+  return match;
 }
 
 /** The address of a place's report. `m` is added only for an `addr:` place with a match (requirement 5.2). */

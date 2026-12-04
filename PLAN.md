@@ -44,7 +44,7 @@ Each spec gets `requirements.md`, `design.md` and `tasks.md`, approved before co
 | 1 | `kit-core` | Shared model, mapping format, normaliser, summaries, freshness, questions, conformance, privacy check, New York reference city | `[x]` |
 | 2 | `portal-adapters` | Socrata, CKAN and ArcGIS adapters, live driver, snapshots | `[x]` |
 | 3 | `design-system` | Tokens, components, Storybook, accessibility checks | `[~]` Tasks 1 to 4, 5.1, 5.2, 8 to 13, 14.1 to 14.4 and 16 done. Task 6 review replaced for this run by "Needs you" (decision 013). |
-| 4 | `kit-ui` | Shared screens and every screen state, sharing, print | `[~]` Tasks 1 to 5 done |
+| 4 | `kit-ui` | Shared screens and every screen state, sharing, print | `[~]` Tasks 1 to 9 done |
 | 5 | `lease-check` | Application 1 on the live driver. Live URL: <https://main.d1fslx9m5womam.amplifyapp.com> | `[~]` Tasks 1 and 7.1 done. Home page deployed; search and report not built yet. |
 | 6 | `inspection-finder` | Application 2 on the live driver. Live URL: <https://main.d2hc4syzeeboag.amplifyapp.com> | `[~]` Task 1 done. Home page deployed; search and report not built yet. |
 | 7 | `add-a-city` | The repeatable add-a-city process with Kiro | `[ ]` |

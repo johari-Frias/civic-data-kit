@@ -4,7 +4,33 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "storybook-static/**"]
+      "outputs": ["dist/**", "out/**", ".next/**", "!.next/cache/**", "storybook-static/**"]
+    },
+    "@civic-data-kit/lease-check#build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/cities/**",
+        "$TURBO_ROOT$/skeleton/core/src/**",
+        "$TURBO_ROOT$/skeleton/adapters/src/**",
+        "$TURBO_ROOT$/skeleton/ui/src/**",
+        "$TURBO_ROOT$/skeleton/ui/server/**",
+        "$TURBO_ROOT$/skeleton/*/package.json"
+      ],
+      "outputs": ["out/**", ".next/**", "!.next/cache/**"]
+    },
+    "@civic-data-kit/inspection-finder#build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/cities/**",
+        "$TURBO_ROOT$/skeleton/core/src/**",
+        "$TURBO_ROOT$/skeleton/adapters/src/**",
+        "$TURBO_ROOT$/skeleton/ui/src/**",
+        "$TURBO_ROOT$/skeleton/ui/server/**",
+        "$TURBO_ROOT$/skeleton/*/package.json"
+      ],
+      "outputs": ["out/**", ".next/**", "!.next/cache/**"]
     },
     "typecheck": {
       "dependsOn": ["^typecheck"]

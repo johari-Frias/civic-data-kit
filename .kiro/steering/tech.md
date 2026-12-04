@@ -51,16 +51,19 @@ Take exact configuration syntax for AWS services from the matching Kiro power or
 |---|---|
 | `pnpm test --run` | Runs all tests once |
 | `pnpm typecheck` | Type-checks every package |
-| `pnpm verify` | Type-check, then all tests |
+| `pnpm verify` | Type-check, then all tests, then `pnpm test:e2e` (C42; it runs after `pnpm test:ui` once design-system task 5.3 adds that command) |
 | `pnpm test:conformance` | Runs the mapping conformance suite |
 | `pnpm test:glossary` | Runs the glossary coverage tests |
 | `pnpm check:privacy` | Runs the privacy check |
 | `pnpm test:live` | Checks the adapters against the live portals. Not part of `pnpm verify` or CI. Run it before recording fixtures and before saving snapshots. |
+| `pnpm test:e2e` | Builds both apps with Turborepo, then runs the end-to-end journeys in `skeleton/ui/e2e/` with Playwright on the static builds, in Chromium, Firefox and WebKit at phone and desktop size, with recorded portal responses and a fixed clock. Part of `pnpm verify`. |
+| `pnpm test:e2e:live <url>` | Runs the same journeys against a deployed app and the real portals, without replay or clock, leaving out tests tagged `@replay`. The app is found from its `siteUrl`, or given with `--app <app>`. Not part of `pnpm verify` or CI. |
+| `pnpm test:e2e:record` | Records the portal responses the journeys use from the real portals into `skeleton/ui/e2e/recordings/<app>/<journey>/`, keeping only the requested columns and refusing any token. Run `pnpm test:live` first. Then run `pnpm check:privacy`, which also checks the recordings (C43). |
 | `pnpm snapshot:save` | Saves a snapshot of one dataset: `--city <key> --dataset <datasetKey>` with `--all`, or with `--place <placeId>` repeated. A Socrata app token is read from `SOCRATA_APP_TOKEN` when set. |
 | `pnpm fixtures:record` | Records the adapter test fixtures listed in `skeleton/adapters/test/fixtures/plan.json`. `--entry <name>`, repeated, records only those entries. |
 | `pnpm deploy:app <app>` | Runs `scripts/deploy-app.ts` for `lease-check` or `inspection-finder`: builds the app, zips its `out/` folder and publishes it with the Amplify manual deployment of docs/decisions/014, then checks the public address. Not part of `pnpm verify` or CI. |
 
-Run `pnpm verify` before reporting any task as done.
+Run `pnpm verify` before reporting any task as done. It includes `pnpm test:e2e`, so the Playwright browsers must be installed.
 
 ## Windows
 

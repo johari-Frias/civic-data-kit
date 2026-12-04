@@ -42,6 +42,13 @@ export const Report: Story = {
   ),
 };
 
+/** On the method and sources page itself: the link to it is marked as the current page. */
+export const OnMethodPage: Story = {
+  render: (_args, { globals }) => <Footer link={{ href: "#method", label: textOf(globals).reportFooterLink, current: true }} />,
+  play: async ({ canvas, globals }) => {
+    await expect(canvas.getByRole("link", { name: textOf(globals).reportFooterLink })).toHaveAttribute("aria-current", "page");
+  },
+};
 /** Report with the city's disclaimer, unchanged and introduced by "The city wrote:", and its terms of use. */
 export const ReportWithCityTerms: Story = {
   render: (_args, { globals }) => {

@@ -20,6 +20,16 @@ export function formatCalendarDate(date: string, locale: Locale, style: "short" 
   }).format(utc);
 }
 
+/** The month and year of a calendar date (`YYYY-MM-DD`), read in UTC so the month never shifts: "November 2026". */
+export function formatMonthYear(date: string, locale: Locale): string {
+  const m = CALENDAR_DATE.exec(date);
+  if (m === null) throw new Error(`formatMonthYear: "${date}" is not YYYY-MM-DD`);
+  const utc = new Date(0);
+  utc.setUTCFullYear(Number(m[1]), Number(m[2]) - 1, 1);
+  utc.setUTCHours(0, 0, 0, 0);
+  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { year: "numeric", month: "long", timeZone: "UTC" }).format(utc);
+}
+
 /** A date and time for an accessible name or a print header, in the given time zone (UTC by default, so servers and browsers agree). */
 export function formatDateTime(iso: string, locale: Locale, timeZone = "UTC"): string {
   const when = new Date(iso);

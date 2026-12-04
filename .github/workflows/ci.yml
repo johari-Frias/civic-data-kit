@@ -40,6 +40,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # pnpm verify runs the end-to-end journeys (kit-ui C42), which need Playwright's browsers.
+      - name: Install the Playwright browsers
+        run: pnpm --filter @civic-data-kit/ui exec playwright install --with-deps chromium firefox webkit
       - name: Type-check and run all tests
         run: pnpm verify
 

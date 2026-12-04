@@ -50,57 +50,57 @@ Screens and states marked S in design.md are built in the approved look and list
     - Tests: static markup has one `main`, the skip link first, the fixed disclaimer, the city's disclaimer unchanged after "The city wrote:", and no language switch while `lang.es` is off.
     - _Requirements: 23.2, 24.3, 28.1, 28.2, 28.3_
 
-- [ ] 6. Home screen (**Deadline**)
-  - [ ] 6.1 Write `src/screens/logic/search.ts`: `searchNotices`, `latestOnly` and the timing constants
+- [x] 6. Home screen (**Deadline**)
+  - [x] 6.1 Write `src/screens/logic/search.ts`: `searchNotices`, `latestOnly` and the timing constants
     - _Requirements: 6.3, 6.4, 6.7, 6.8, 16.1, 17.2_
-  - [ ] 6.2 Property test KU10: the latest text wins, for any order of answers
+  - [x] 6.2 Property test KU10: the latest text wins, for any order of answers
     - _Requirements: 6.4_
-  - [ ] 6.3 Write `src/screens/home.tsx` (`HomeScreen`): city picker with `?city=`, suggestions, submit with the results list (S1), the notices, the link to Method and sources, the footer
+  - [x] 6.3 Write `src/screens/home.tsx` (`HomeScreen`): city picker with `?city=`, suggestions, submit with the results list (S1), the notices, the link to Method and sources, the footer
     - Unit tests with a driver built on the adapters' fake portals: suggestions after 3 characters, a chosen suggestion's report address, results with no match searched in full (the fixed sentence) and in part (no such sentence), input and button working while suggestions are unavailable.
     - _Requirements: 6.1, 6.2, 6.3, 6.5, 6.6, 6.7, 6.8, 6.9, 16.1, 17.2, 29.4_
 
-- [ ] 7. Report screen (**Deadline**)
-  - [ ] 7.1 Write `logic/report-view.ts`, `logic/notices.ts` and `logic/freshness.ts`
+- [x] 7. Report screen (**Deadline**)
+  - [x] 7.1 Write `logic/report-view.ts`, `logic/notices.ts` and `logic/freshness.ts`
     - _Requirements: 7.2, 7.3, 7.4, 9.2, 14.3, 14.4, 16.1, 16.2, 17.1, 17.2_
-  - [ ] 7.2 Property test KU3: counts, severity rows, the plain sentence's number
+  - [x] 7.2 Property test KU3: counts, severity rows, the plain sentence's number
     - _Requirements: 7.2, 7.3, 7.4, 7.5_
-  - [ ] 7.3 Property test KU6: notices against dataset states
+  - [x] 7.3 Property test KU6: notices against dataset states
     - _Requirements: 14.3, 14.4, 16.1, 16.2, 16.3, 17.1, 17.2_
-  - [ ] 7.4 Property test KU9: freshness
+  - [x] 7.4 Property test KU9: freshness
     - _Requirements: 9.2, 16.2, 17.2_
-  - [ ] 7.5 Write `src/screens/report.tsx`: the phases (loading, link not found S7, error with "Try again"), `popstate`, the parts registry, the page title and the announcement
+  - [x] 7.5 Write `src/screens/report.tsx`: the phases (loading, link not found S7, error with "Try again"), `popstate`, the parts registry, the page title and the announcement
     - _Requirements: 4.5, 5.3, 5.5, 7.1, 7.9, 13.1, 13.2, 15.1, 15.2, 15.3, 23.4_
-  - [ ] 7.6 Write the parts `address` and `summary` in `src/screens/report/`
+  - [x] 7.6 Write the parts `address` and `summary` in `src/screens/report/`
     - _Requirements: 7.2, 7.3, 7.4, 7.6, 7.7, 9.1, 16.2, 17.2_
-  - [ ] 7.7 Write the parts `open-records` and `records`: the open list, "See all {n} reports", the full list with filters, the official wording rule, the focused records of S11
+  - [x] 7.7 Write the parts `open-records` and `records`: the open list, "See all {n} reports", the full list with filters, the official wording rule, the focused records of S11
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.7_
-  - [ ] 7.8 Property test KU4: every record, every link
+  - [x] 7.8 Property test KU4: every record, every link
     - _Requirements: 8.1, 8.2, 8.3_
-  - [ ] 7.9 Write the part `sources` (S10)
+  - [x] 7.9 Write the part `sources` (S10)
     - _Requirements: 9.1, 9.3, 9.4, 17.4_
-  - [ ] 7.10 Write the empty and incomplete report states, and the report without a place (S8)
+  - [x] 7.10 Write the empty and incomplete report states, and the report without a place (S8)
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 25.3_
-  - [ ] 7.11 Property test KU5: no false "nothing found"
+  - [x] 7.11 Property test KU5: no false "nothing found"
     - _Requirements: 14.1, 14.2, 25.3_
 
-- [ ] 8. Method and sources screen (**Deadline**: the footer of every report and Home link to it, and it carries each city's terms)
-  - [ ] 8.1 Write `logic/method-view.ts` and `src/screens/method.tsx` (S4): how the data is loaded, what severity means per city and dataset, the sources, the terms; no comparison section while its switches are off
+- [x] 8. Method and sources screen (**Deadline**: the footer of every report and Home link to it, and it carries each city's terms)
+  - [x] 8.1 Write `logic/method-view.ts` and `src/screens/method.tsx` (S4): how the data is loaded, what severity means per city and dataset, the sources, the terms; no comparison section while its switches are off
     - Unit tests: every dataset of every city appears with its landing link and thresholds; every city's severity labels appear under that city only; the disclaimer is unchanged.
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 22.1_
 
-- [ ] 9. End-to-end harness (**Deadline**)
-  - [ ] 9.1 Write `skeleton/ui/e2e/serve-out.ts`, `skeleton/ui/e2e/playwright.config.ts`, the root command `pnpm test:e2e`, and change `pnpm verify` to run it after `pnpm test:ui` (C42)
+- [x] 9. End-to-end harness (**Deadline**)
+  - [x] 9.1 Write `skeleton/ui/e2e/serve-out.ts`, `skeleton/ui/e2e/playwright.config.ts`, the root command `pnpm test:e2e`, and change `pnpm verify` to run it after `pnpm test:ui` (C42)
     - Turborepo: a `build` task with outputs `out/**` and `.next/**`. `.gitignore`: `apps/*/out/` and `apps/*/.next/`.
     - Unit tests for `serve-out.ts`: a file, `index.html` for a path ending in `/`, 404 for anything else, and no fallback.
     - Write C42 into `.kiro/steering/tech.md` (commands table and "Run `pnpm verify`").
     - _Requirements: 31.1, 31.8_
-  - [ ] 9.2 Write `skeleton/ui/e2e/portal.ts` and `fixtures.ts`: portal replay, the fault modes (hold, abort, offline), the fixed clock, the requests check, and record mode with the root command `pnpm test:e2e:record`
+  - [x] 9.2 Write `skeleton/ui/e2e/portal.ts` and `fixtures.ts`: portal replay, the fault modes (hold, abort, offline), the fixed clock, the requests check, and record mode with the root command `pnpm test:e2e:record`
     - Unit tests for the matching rule and for a recording that carries a token, which must be refused.
     - Change `scripts/privacy.ts` and its test to check `skeleton/ui/e2e/recordings/` (C43), and prove it with a temporary recording that holds a blocked field.
     - _Requirements: 4.3, 29.2, 31.2, 31.3, 31.4, 31.6_
-  - [ ] 9.3 Write `skeleton/ui/e2e/screens.ts`: axe on a page with the design-system tags, the layout measurements of design.md "The look", and the side-by-side page writer for `docs/reports/screens/<app>/index.html`
+  - [x] 9.3 Write `skeleton/ui/e2e/screens.ts`: axe on a page with the design-system tags, the layout measurements of design.md "The look", and the side-by-side page writer for `docs/reports/screens/<app>/index.html`
     - _Requirements: 23.7, 30.2, 30.3_
-  - [ ] 9.4 Write the root command `pnpm test:e2e:live <url>`, which runs the journeys against a deployed app without replay or clock and with `--grep-invert @replay`
+  - [x] 9.4 Write the root command `pnpm test:e2e:live <url>`, which runs the journeys against a deployed app without replay or clock and with `--grep-invert @replay`
     - _Requirements: 31.5_
 
 - [ ] 10. Undesigned screens listed for review (**Deadline**)

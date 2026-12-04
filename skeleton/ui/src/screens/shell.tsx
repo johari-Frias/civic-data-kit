@@ -36,6 +36,11 @@ export interface AppShellProps {
   path: string;
   /** The screen title in the top bar, as the page's one top-level heading. Every screen but Home has one. */
   title?: string;
+  /**
+   * False when another heading on the page is its one top-level heading, as the address card is on a report with a
+   * place (design-system design.md 6.5): the title is then shown as text in the top bar. True by default.
+   */
+  titleIsHeading?: boolean;
   /** The city of the page: the back button returns to Home with it, and the footer shows its disclaimer and terms. */
   city?: ShellCity;
   /** Shows the city's disclaimer and terms in the footer: Home, reports and Glossary (requirement 28.2). */
@@ -63,13 +68,13 @@ function useLanguageHref(locale: Locale, path: string): { href: string; target: 
 const SKIP_LINK =
   "sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:inline-flex focus:min-h-chip focus:items-center focus:rounded-pill focus:bg-card focus:px-4 focus:type-link focus:text-text";
 
-export function AppShell({ variant, config, messages, path, title, city, showCityTerms = false, onShare, notices, children }: AppShellProps): ReactNode {
+export function AppShell({ variant, config, messages, path, title, titleIsHeading = true, city, showCityTerms = false, onShare, notices, children }: AppShellProps): ReactNode {
   const ui = useUi();
   const online = useOnline();
   const language = useLanguageHref(ui.locale, path);
   const languageOn = isOn(config, "lang.es");
   const link: FooterLink =
-    variant === "home" ? { lead: messages.otherApp.prompt, label: messages.otherApp.name, href: config.otherAppUrl } : { label: ui.t("screen.methodLink"), href: METHOD_PATH };
+    variant === "home" ? { lead: messages.otherApp.prompt, label: messages.otherApp.name, href: config.otherAppUrl } : { label: ui.t("screen.methodLink"), href: METHOD_PATH, current: path === METHOD_PATH };
   const cityTerms = showCityTerms && city !== undefined ? { city: city.name, disclaimer: city.terms.disclaimer, termsHref: city.terms.url } : undefined;
 
   return (
@@ -86,7 +91,12 @@ export function AppShell({ variant, config, messages, path, title, city, showCit
         ) : (
           <>
             <IconButton icon="arrow-left" label={ui.t("screen.back")} href={city === undefined ? "/" : `/?city=${encodeURIComponent(city.key)}`} />
-            {title !== undefined && <h1 className="min-w-0 flex-1 text-center font-heading text-screen-title text-text">{title}</h1>}
+            {title !== undefined &&
+              (titleIsHeading ? (
+                <h1 className="min-w-0 flex-1 text-center font-heading text-screen-title text-text">{title}</h1>
+              ) : (
+                <p className="min-w-0 flex-1 text-center font-heading text-screen-title text-text">{title}</p>
+              ))}
             {onShare !== undefined ? <IconButton icon="share" label={ui.t("screen.share")} onPress={onShare} /> : <span className="size-chip shrink-0" aria-hidden="true" />}
           </>
         )}

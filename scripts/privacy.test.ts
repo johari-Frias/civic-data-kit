@@ -297,3 +297,65 @@ describe("checkPrivacy", () => {
     ]);
   });
 });
+
+describe("checkPrivacy on the end-to-end recordings (kit-ui C43)", () => {
+  const MAPPING = "cities/testcity/things.mapping.json";
+  const URL_OK = "https://data.example.org/resource/abcd-1234.json?%24select=id%2Cpid&%24order=%3Aid";
+  const recording = (over: Record<string, unknown> = {}, body: unknown = [{ id: "1", pid: "P" }]) => ({
+    recordedAt: "2026-12-04T06:00:00.000Z",
+    mapping: MAPPING,
+    request: { method: "GET", url: URL_OK },
+    response: { status: 200, headers: { "content-type": "application/json" }, body },
+    ...over,
+  });
+  const meta = { recordedAt: "2026-12-04T06:00:00.000Z", recordings: [{ file: "001.json", mapping: MAPPING }] };
+
+  function makeRecordings(files: Record<string, unknown>): string {
+    const dir = makeCity({ "things.mapping.json": mapping, "fixtures/things.columns.json": columns(["id", "pid", "date", "desc", "owner_name", "inspection_type"]) });
+    for (const [path, content] of Object.entries(files)) {
+      const full = join(dir, "skeleton", "ui", "e2e", "recordings", "lease-check", "search", path);
+      mkdirSync(join(full, ".."), { recursive: true });
+      writeFileSync(full, JSON.stringify(content));
+    }
+    return dir;
+  }
+  const messages = (dir: string): string[] => checkPrivacy(dir).map((f) => `${f.file}: ${f.message}`);
+  const AT = "skeleton/ui/e2e/recordings/lease-check/search";
+
+  it("passes a clean journey", () => {
+    expect(messages(makeRecordings({ "001.json": recording(), "meta.json": meta }))).toEqual([]);
+  });
+
+  it("reports a recording with a blocked field, compared without regard to case, and one with an email address", () => {
+    const dir = makeRecordings({ "001.json": recording({}, [{ id: "1", OWNER_NAME: "someone" }]), "002.json": recording({}, [{ id: "2", desc: "write to someone@example.org" }]), "meta.json": meta });
+    expect(messages(dir)).toEqual([`${AT}/001.json: contains blocked field at response.body[0].OWNER_NAME`, `${AT}/002.json: contains an email address at response.body[0].desc`]);
+  });
+
+  it("reports a recording that carries a token, in its URL or as a key", () => {
+    const dir = makeRecordings({
+      "001.json": recording({ request: { method: "GET", url: `${URL_OK}&%24%24app_token=abc` } }),
+      "002.json": recording({ request: { method: "GET", url: URL_OK, headers: { "X-App-Token": "abc" } } }),
+      "meta.json": { ...meta, token: "abc" },
+    });
+    expect(messages(dir)).toEqual([`${AT}/001.json: its URL carries the token parameter $$app_token`, `${AT}/002.json: carries a token at request.headers.X-App-Token`, `${AT}/meta.json: carries a token at token`]);
+  });
+
+  it("reports a recording that names no mapping, a missing mapping, or blockedFields in place of one", () => {
+    const { mapping: _m, ...noMapping } = recording();
+    const dir = makeRecordings({
+      "001.json": noMapping,
+      "002.json": recording({ mapping: "cities/testcity/missing.mapping.json" }),
+      "003.json": { ...noMapping, blockedFields: ["owner_name"] },
+      "meta.json": meta,
+    });
+    expect(messages(dir)).toEqual([
+      `${AT}/001.json: names no mapping, so its blocked fields are unknown`,
+      expect.stringContaining(`${AT}/002.json: names the mapping cities/testcity/missing.mapping.json, which cannot be read`),
+      `${AT}/003.json: gives blockedFields in place of a mapping, which only an adapter fixture of a column-list entry may do`,
+    ]);
+  });
+
+  it("reports an email address in meta.json", () => {
+    expect(messages(makeRecordings({ "001.json": recording(), "meta.json": { ...meta, note: "someone@example.org" } }))).toEqual([`${AT}/meta.json: contains an email address at note`]);
+  });
+});

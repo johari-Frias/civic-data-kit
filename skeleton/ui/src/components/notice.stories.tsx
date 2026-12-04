@@ -41,6 +41,10 @@ export const IncompleteTwoSources: Story = {
 };
 
 export const MapUnavailable: Story = { render: () => <Notice kind="map-unavailable" /> };
+/** Stale when the city does not say when it last updated the dataset: the body gives the load time only. */
+export const StaleSourceTimeUnknown: Story = { render: () => <Notice kind="stale" loadedAt={LOADED_AT} /> };
+/** A report read by the address spelling of one search hit (kit-ui requirement 14.4). */
+export const AddressSpelling: Story = { render: () => <Notice kind="address-spelling" /> };
 
 export const LongTextAt390: Story = { ...Stale, decorators: [atWidth(390)] };
 export const LongTextAt320: Story = { ...Stale, decorators: [atWidth(320)] };

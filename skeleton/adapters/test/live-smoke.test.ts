@@ -28,10 +28,11 @@ function rootProjects(): { files: string[]; includes: string[] } {
 }
 
 describe("the live smoke test (requirement 12.4)", () => {
-  it("has its own command, and pnpm verify runs only the default test run", () => {
+  it("has its own command, and pnpm verify runs the default test run and the replayed end-to-end journeys (kit-ui C42), never the live tests", () => {
     const pkg = JSON.parse(readFileSync(join(REPO_ROOT, "package.json"), "utf8")) as { scripts: Record<string, string> };
     expect(pkg.scripts["test:live"]).toBe("vitest --run --config skeleton/adapters/vitest.live.config.ts");
-    expect(pkg.scripts.verify).toBe("pnpm typecheck && pnpm test --run");
+    expect(pkg.scripts.verify).toBe("pnpm typecheck && pnpm test --run && pnpm test:e2e");
+    expect(pkg.scripts["test:e2e"]).toBe("tsx skeleton/ui/e2e/run.ts replay");
     expect(pkg.scripts.test).toBe("vitest");
   });
 

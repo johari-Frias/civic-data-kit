@@ -500,3 +500,71 @@ Bugfix specs and Quick Specs are recorded here too.
   - pnpm wrote `minimumReleaseAgeExclude` entries for the six Storybook 11.0.2 packages on install. Cause: `storybook@11.0.2` was published 2026-12-03T13:03:31Z (npm registry `time`), inside pnpm 11's one-day minimum release age. The entries stay, with a comment in `pnpm-workspace.yaml`. The lead's earlier removal of them as stale was wrong. `pnpm audit --audit-level high`: no known vulnerabilities.
   - First deployment with `pnpm deploy:app`: lease-check job 1 SUCCEED, inspection-finder job 1 SUCCEED. The script fetched each page and every asset it links from the public address with status 200. Home pages only: the report route (lease-check 3.1, inspection-finder 3.1) and the search card (kit-ui 6.3) are not built yet.
 - **Evidence:** `pnpm verify` (185 test files, 2 749 tests) and `pnpm check:privacy` passed before the change; rerun before the commit. Builds exit 0. Deploy output in `%TEMP%\d1.txt` and `%TEMP%\d2.txt` (not kept).
+
+## kit-ui: task 7 closed (report screen)
+- **Spec and task:** `kit-ui` tasks 7.1 to 7.11. Deadline task.
+- **Kiro features used:** spec; steering (`00-operating-rules`, `working-habits`, `tech`, `plain-language`, `product`, `ui-and-accessibility`); sub-agent `plain-language-reviewer` on the new strings; post-save accessibility hook. Surface: IDE.
+- **What happened:**
+  - Logic in `skeleton/ui/src/screens/logic/`: `freshness.ts` (`reportFreshness`, `datasetFreshness`, `earliestTime`), `notices.ts` (`reportNotices`), `report-view.ts` (`reportView`, `plainSentences`, `sentenceMode`, `recordsFocus`, `focusedRecordsHash`, `focusedRows`, `glossaryOf`, `newestFirst`).
+  - `screens/report.tsx`: `ReportScreen` (props `config`, `messages`, `bundles`), plus `ReportFrame`, `readReport`, `targetOf`, `renderedParts`, `reportTitle`. Phases: loading on the server, S7 for a bad address or a refusal with no request, the error state with "Try again" for a thrown error, then the parts. It listens to `popstate` and `hashchange`, sets the document title and has a polite "The report is shown." region. Exported from `@civic-data-kit/ui`.
+  - Parts in `screens/report/`: `address`, `summary`, `open-records`, `records` (filters, S11 focus), `sources` (S10) and `states` (empty, incomplete, S7). With no records, the empty or incomplete state takes the place of the record parts. Without a place the address card is left out (S8).
+  - Rendered parts: a part behind a switch that is off is left out. A listed part with no screen part yet fails the build with its name.
+  - Choices made without an approved design, for the owner's review:
+    - With an address card, its `h1` is the page's one top-level heading and the top-bar title is text (`AppShell` `titleIsHeading`). This conflicts with kit-ui decision 20 and follows design-system design 6.5.
+    - The sentence counts open records when the app lists `open-records` (Lease Check) and all records otherwise (Inspection Finder). The wording may use `{count}`, `{month}` and `{date}`; `formatMonthYear` was added to `format/dates.ts`.
+    - There is one stale notice, for the oldest stale covered dataset. When the city gives no update time it says so (`notice.stale.bodyLoaded`).
+    - The incomplete notice needs a dataset that could not be read. A report that is incomplete only because of address spelling gets the new `address-spelling` notice kind instead (requirement 14.4). Both are additions to `Notice`, with stories.
+    - Sources rows use "Loaded {time}. It may be out of date." when stale.
+    - The summary's "See the sources" link sits under the card.
+    - The full list of Lease Check shows only after "See all" (`#all-records`). Focus then moves to its heading.
+  - `address.ts`: the base64url JSON code is now `encodeJson` and `decodeJson`, used by `encodeMatch`, `decodeMatch` and the focused-records hash.
+  - Plain-language review: the address-spelling notice and the stale body were reworded as the reviewer advised. Spanish drafts are waiting for review.
+  - Not in task 7: save and print chips (S2, tasks 12 and 14), share (task 13), timeline parts (task 15), glossary popover (task 16).
+- **Evidence:** properties KU3, KU4, KU5, KU6 and KU9 in `skeleton/ui/test/screens/ku*.property.test.ts(x)` run 200 cases each, and unit tests are in `test/screens/report.test.tsx`. `pnpm typecheck` passed (5 tasks). `pnpm test --run`: "Test Files 191 passed (191), Tests 2953 passed (2953)". `pnpm check:privacy` passed. Logs: `%TEMP%\cdk-typecheck.txt`, `%TEMP%\cdk-test.txt`, `%TEMP%\cdk-privacy.txt`.
+## kit-ui: task 6 closed (Home screen)
+- **Spec and task:** `kit-ui` tasks 6.1 to 6.3. Deadline task.
+- **Kiro features used:** spec; steering (`00-operating-rules`, `working-habits`, `tech`, `plain-language`, `ui-and-accessibility`, `portals`); post-save accessibility hook. Surface: IDE.
+- **What happened:**
+  - Reviewed the earlier run's `screens/logic/search.ts` and `screens/home.tsx` against requirements 6.1 to 6.9, 16.1, 17.2 and 29.4 and design "Home screen". They match, with one fix: when the text cleans to nothing, the driver searches no dataset, and suggestions now show "no match" instead of "unavailable", because no place can match that text.
+  - `search.ts`: `SUGGEST_MIN_CHARS`, `SUGGEST_DELAY_MS`, `SUGGEST_LIMIT`, `RESULTS_LIMIT`, `searchNotices`, `latestOnly`, and `createHomeSearch`. `createHomeSearch` is the search state that `HomeScreen` renders through `useSyncExternalStore`, so tests can drive it without a browser.
+  - `home.tsx`: `HomeScreen` uses the design-system `SearchCard`, and `HomeResults` is the S1 list. Each row has a "See the report" link (passes WCAG 2.4.4, because each row's name gives the link its context).
+  - Choices made without an approved design, for the owner's review:
+    - A suggestion search with no hits that did not cover every dataset shows "Suggestions are not available right now", never "no match".
+    - A failed submitted search shows the error state with "Try again".
+    - The results heading takes focus when results arrive.
+    - The S1 partial sentence uses the catalogue wording from task 2.3 ("Some sources could not be searched in full: {datasets}. A place may be missing from this list."), not the design table's draft.
+- **Evidence:** `test/screens/ku10-latest.property.test.ts`: KU10 over typed texts, pauses and answers in any order, plus `latestOnly`, 200 cases each. A mutation that accepts every ticket fails it. `test/screens/home-search.test.tsx` has 19 unit tests on a live driver over the adapters' fake Socrata and CKAN portals. They cover the 3-character and 300 ms rule, the report address of a chosen suggestion (pid and `addr:` with `m`, read back with `readPlace`), results searched in full (with the fixed sentence) and in part (without it), the input and button while suggestions are unavailable, and `searchNotices`. `pnpm typecheck` passed (5 tasks). `pnpm test --run`: "Test Files 194 passed (194), Tests 2996 passed (2996)". `pnpm check:privacy` passed. Logs: `%TEMP%\home-tc.txt`, `%TEMP%\home-test.txt`, `%TEMP%\home-privacy.txt`.
+## kit-ui: task 8 closed (Method and sources screen)
+- **Spec and task:** `kit-ui` task 8.1. Deadline task.
+- **Kiro features used:** spec; steering (`00-operating-rules`, `working-habits`, `tech`, `plain-language`, `product`, `ui-and-accessibility`); post-save accessibility hook. Surface: IDE.
+- **What happened:**
+  - Reviewed the earlier run's `screens/logic/method-view.ts` and `screens/method.tsx` against requirements 11.1 to 11.5 and 22.1 and design "Method and sources screen" (S4). They match. One fix: the `throw` for both comparison switches on now runs after the last hook, so hook order is the same on every render. With `comparison` and `warehouse` both on, the screen still refuses to render, so a build fails until task 19.5 adds the comparison section.
+  - `Footer` links gain `current`, which sets `aria-current="page"`, with a new story `OnMethodPage`. `AppShell` sets it when the page path is `METHOD_PATH`, so on Method and sources the footer link is marked as the current page.
+  - `MethodScreen`, `methodView` and `methodTitle` are exported from `src/screens/index.ts`. `app/method/page.tsx` is added to both apps, with the title "Method and sources" in the layout's title template.
+- **Evidence:** `test/screens/method.test.tsx` has 17 tests on both apps' real bundles plus one made-up city with its own severity labels. They check: every dataset of every city with its name, landing link, update interval, out-of-date days, first year and notice; each city's severity labels only under that city, with no city naming another; each city's disclaimer unchanged after "The city wrote:" with its terms link; no comparison section while a switch is off; and the footer's current-page link. Both apps build with `/method` in the route table. The Playwright harness checks of task 9 run Method and sources in 3 browsers at 2 sizes, with axe in both colour schemes and the layout measurements.
+
+## kit-ui: task 9 closed (end-to-end harness)
+- **Spec and task:** `kit-ui` tasks 9.1 to 9.4 (C42, C43). Deadline task.
+- **Kiro features used:** spec; steering (`00-operating-rules`, `working-habits`, `tech`, `portals`, `ui-and-accessibility`); post-save accessibility hook. Surface: IDE.
+- **What happened:**
+  - `skeleton/ui/e2e/serve-out.ts`: a strict static server. It serves a file that exists, `index.html` for a path ending in `/`, and otherwise `404.html` with status 404, with no fallback.
+  - `playwright.config.ts`: 12 projects (`<app>-<chromium|firefox|webkit>-<phone|desktop>`) run `<app>/**` and `harness/**`. Two `<app>-look` projects (Chromium, 390 by 844, scale 2) run `look/**`. Both apps are served by `webServer` on ports 4310 and 4320.
+  - `portal.ts`: the matching rule of the adapters' `fake-fetch.ts`, journey reading with `meta.json`, and `JourneyRecorder`, which reduces bodies with the adapters' `reduceBody` and refuses tokens, blocked fields, email addresses and unrequested row keys. A request's mapping is found from its source values without choosing by portal type, so the adapters' requirement 1.2 scan stays clean.
+  - `fixtures.ts`: `test`, `expect` and the auto fixture `portal` (replay, record and live modes; faults `hold`, `abort` and `setOffline`; fixed clock from `recordedAt`; the requests check), plus `axe`.
+  - `screens.ts`: `expectAccessible` with the six design-system tags, `measureLayout` against design.md section 5, and `shootScreen` and `writeSideBySide` for `docs/reports/screens/<app>/index.html`.
+  - `run.ts` behind the root commands `pnpm test:e2e`, `pnpm test:e2e:record` and `pnpm test:e2e:live <url> [--app <app>]`. `pnpm verify` now ends with `pnpm test:e2e`. `pnpm test:ui` does not exist yet (design-system task 5.3), so it is not before it.
+  - `turbo.json` gains `out/**` in the build outputs, and per-app build inputs that include `cities/**` and the skeleton sources.
+  - `scripts/privacy.ts` checks `skeleton/ui/e2e/recordings/` (C43). C42 is written into `tech.md`. CI installs the Playwright browsers before `pnpm verify`. The live-smoke test's `verify` assertion follows C42.
+  - No dependency was added: `@playwright/test` 1.65.2 (Apache-2.0) and `@axe-core/playwright` 4.14.1 (MPL-2.0) were already in `skeleton/ui`.
+- **Evidence:**
+  - Unit tests: `test/e2e/serve-out.test.ts`, `test/e2e/portal.test.ts` (with a 200-run property on parameter order) and `test/e2e/run.test.ts`. `scripts/privacy.test.ts` gains 5 tests.
+  - A temporary spec made three requests: one to another origin, one portal request with no recording, and one with `$$app_token`. Each failed its test with the URL named. The spec was then deleted.
+  - A temporary recording holding `apartment` made `pnpm check:privacy` fail with "contains blocked field at response.body[0].apartment". The recording was deleted, and the check passed again.
+  - `pnpm typecheck` passed (5 tasks).
+  - `pnpm test --run`: "Test Files 197 passed (197), Tests 3043 passed (3043)".
+  - `pnpm test:e2e`: "68 passed (38.1s)". A second build run reported "Cached: 2 cached, 2 total".
+
+## kit-ui: KU10 coverage guard was flaky (fix)
+- **Spec and task:** `kit-ui` task 6.2 (property KU10), after it was closed.
+- **What happened:** the first commit of tasks 6 to 9 was stopped by the pre-commit check: "AssertionError: expected 19 to be greater than 20" at `ku10-latest.property.test.ts:177`. The property's own checks passed; the failing line was the guard that each branch was reached, with a fixed count of 20 out-of-order answers over 200 random cases. Measured over 20 runs of the unchanged generators, the counts ranged 13 to 35 (out of order), 74 to 116 (older answers ignored) and 52 to 79 (suggestions shown), so a count of 20 fails by chance. The guards are now at least 5, 30 and 20, below every measured count, and the generators and the property checks are unchanged.
+- **Evidence:** measurement runs written to `%TEMP%\seen.txt` (not kept); `pnpm verify` in the pre-commit check.

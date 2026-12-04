@@ -1,7 +1,8 @@
 /**
  * The privacy check behind `pnpm check:privacy`. It looks for personal data in
- * everything saved under cities/ (fixtures, snapshots and mapping files) and in the
- * adapter fixtures under skeleton/adapters/test/fixtures/.
+ * everything saved under cities/ (fixtures, snapshots and mapping files), in the
+ * adapter fixtures under skeleton/adapters/test/fixtures/, and in the recorded portal
+ * responses of the end-to-end journeys under skeleton/ui/e2e/recordings/ (kit-ui C43).
  */
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { basename, join, sep } from "node:path";
@@ -133,9 +134,9 @@ function columnListFindings(file: string, dataset: string, columns: unknown, inf
   return findings;
 }
 
-/** Runs every privacy check over `cities/` and the adapter fixtures under `root`. */
+/** Runs every privacy check over `cities/`, the adapter fixtures and the end-to-end recordings under `root`. */
 export function checkPrivacy(root: string): Finding[] {
-  return [...checkCities(root), ...checkAdapterFixtures(root)];
+  return [...checkCities(root), ...checkAdapterFixtures(root), ...checkE2eRecordings(root)];
 }
 
 /** The adapter fixtures folder, from the repository root (portal-adapters design, "Recorded fixtures"). */
@@ -266,34 +267,83 @@ export function checkAdapterFixtures(root: string): Finding[] {
 
   for (const path of jsonFiles(dir)) {
     if (path === planPath || path.startsWith(`${mappingsDir}${sep}`)) continue;
+    findings.push(...recordingFindings(root, path, { allowBlockedFields: true }));
+  }
+  return findings;
+}
+
+/**
+ * The checks over one recorded request and response: it must name a mapping that passes the schema (or, where
+ * `allowBlockedFields`, carry the `blockedFields` of a column-list entry); its body must hold no blocked key and no
+ * email address; its URL must not name a blocked field or carry a token parameter. Where `noTokenKeys`, no key in
+ * it may name a token either, such as an `X-App-Token` header.
+ */
+function recordingFindings(root: string, path: string, options: { allowBlockedFields: boolean; noTokenKeys?: boolean }): Finding[] {
+  const findings: Finding[] = [];
+  const file = repoPath(root, path);
+  const json = readJson(root, path);
+  if (!json.ok) return [{ file, message: json.problem.message }];
+  const fixture = json.value as { request?: { url?: unknown } } | null;
+  if (!options.allowBlockedFields && isObject(json.value) && Object.hasOwn(json.value, "blockedFields")) {
+    return [{ file, message: "gives blockedFields in place of a mapping, which only an adapter fixture of a column-list entry may do" }];
+  }
+  const applied = appliedBlocked(root, json.value);
+  if ("problem" in applied) return [{ file, message: applied.problem }];
+  const finding = (message: string): Finding => (applied.dataset === undefined ? { file, message } : { file, dataset: applied.dataset, message });
+  for (const at of findKeys(json.value, applied.info.blocked)) findings.push(finding(`contains blocked field at ${at}`));
+  for (const at of findEmails(json.value)) findings.push(finding(`contains an email address at ${at}`));
+  if (options.noTokenKeys === true) for (const at of tokenKeys(json.value)) findings.push(finding(`carries a token at ${at}`));
+  let url: URL | undefined;
+  try {
+    url = typeof fixture?.request?.url === "string" ? new URL(fixture.request.url) : undefined;
+  } catch {
+    url = undefined;
+  }
+  if (url === undefined) {
+    findings.push(finding("has no valid request URL"));
+    return findings;
+  }
+  const params = [...url.searchParams.entries()];
+  for (const [name] of params) if (/token/i.test(name)) findings.push(finding(`its URL carries the token parameter ${name}`));
+  for (const field of namedBlockedFields(params.flatMap(([n, v]) => [n, v]), applied.info.blocked)) findings.push(finding(`its URL names blocked field "${field}"`));
+  return findings;
+}
+
+/** Paths of every object key in `value` whose name says it holds a token. */
+function tokenKeys(value: unknown, at = ""): string[] {
+  if (Array.isArray(value)) return value.flatMap((v, i) => tokenKeys(v, `${at}[${i}]`));
+  if (!isObject(value)) return [];
+  return Object.entries(value).flatMap(([k, v]) => {
+    const here = at === "" ? k : `${at}.${k}`;
+    return [...(/token/i.test(k) ? [here] : []), ...tokenKeys(v, here)];
+  });
+}
+
+/** The recorded portal responses of the end-to-end journeys, from the repository root (kit-ui C43). */
+export const E2E_RECORDINGS_DIR = "skeleton/ui/e2e/recordings";
+
+/**
+ * The checks over `skeleton/ui/e2e/recordings/` (kit-ui C43): every recording names a mapping that passes the
+ * schema, holds no blocked field and no email address, and carries no token, as the adapter fixtures; a journey's
+ * `meta.json` holds no email address and no token. A recording may not use the column-list form.
+ */
+export function checkE2eRecordings(root: string): Finding[] {
+  const dir = join(root, ...E2E_RECORDINGS_DIR.split("/"));
+  if (!existsSync(dir)) return [];
+  const findings: Finding[] = [];
+  for (const path of jsonFiles(dir)) {
+    if (basename(path) !== "meta.json") {
+      findings.push(...recordingFindings(root, path, { allowBlockedFields: false, noTokenKeys: true }));
+      continue;
+    }
     const file = repoPath(root, path);
     const json = readJson(root, path);
     if (!json.ok) {
       findings.push({ file, message: json.problem.message });
       continue;
     }
-    const fixture = json.value as { request?: { url?: unknown } } | null;
-    const applied = appliedBlocked(root, json.value);
-    if ("problem" in applied) {
-      findings.push({ file, message: applied.problem });
-      continue;
-    }
-    const finding = (message: string): Finding => (applied.dataset === undefined ? { file, message } : { file, dataset: applied.dataset, message });
-    for (const at of findKeys(json.value, applied.info.blocked)) findings.push(finding(`contains blocked field at ${at}`));
-    for (const at of findEmails(json.value)) findings.push(finding(`contains an email address at ${at}`));
-    let url: URL | undefined;
-    try {
-      url = typeof fixture?.request?.url === "string" ? new URL(fixture.request.url) : undefined;
-    } catch {
-      url = undefined;
-    }
-    if (url === undefined) {
-      findings.push(finding("has no valid request URL"));
-      continue;
-    }
-    const params = [...url.searchParams.entries()];
-    for (const [name] of params) if (/token/i.test(name)) findings.push(finding(`its URL carries the token parameter ${name}`));
-    for (const field of namedBlockedFields(params.flatMap(([n, v]) => [n, v]), applied.info.blocked)) findings.push(finding(`its URL names blocked field "${field}"`));
+    for (const at of findEmails(json.value)) findings.push({ file, message: `contains an email address at ${at}` });
+    for (const at of tokenKeys(json.value)) findings.push({ file, message: `carries a token at ${at}` });
   }
   return findings;
 }

@@ -6,11 +6,19 @@ import { useUi } from "../provider";
 
 /** The notices of N16 and requirement 10.4, each with the values its wording needs. */
 export type NoticeProps =
-  | { kind: "stale"; /** When the city last updated the dataset (ISO date-time). */ sourceUpdatedAt: string; /** When it was loaded (ISO date-time). */ loadedAt: string }
+  | {
+      kind: "stale";
+      /** When the city last updated the dataset (ISO date-time). Left out when the city does not say: the body then gives the load time only. */
+      sourceUpdatedAt?: string | undefined;
+      /** When it was loaded (ISO date-time). */
+      loadedAt: string;
+    }
   | { kind: "snapshot"; /** When the snapshot was taken (ISO date-time). */ snapshotTakenAt: string }
   | { kind: "offline" }
   | { kind: "incomplete"; /** The app's names of the datasets that could not be read. */ datasets: string[] }
-  | { kind: "map-unavailable" };
+  | { kind: "map-unavailable" }
+  /** A report read by the address spelling of one search hit (kit-ui requirement 14.4). */
+  | { kind: "address-spelling" };
 
 const ICON: Record<NoticeProps["kind"], IconName> = {
   stale: "clock",
@@ -18,6 +26,7 @@ const ICON: Record<NoticeProps["kind"], IconName> = {
   offline: "cloud-off",
   incomplete: "alert",
   "map-unavailable": "map-pin",
+  "address-spelling": "info",
 };
 
 /**
@@ -32,7 +41,10 @@ export function Notice(props: NoticeProps): ReactNode {
   switch (props.kind) {
     case "stale":
       title = ui.t("notice.stale.title");
-      body = ui.t("notice.stale.body", { sourceTime: ui.relative(props.sourceUpdatedAt), loadedTime: ui.relative(props.loadedAt) });
+      body =
+        props.sourceUpdatedAt === undefined
+          ? ui.t("notice.stale.bodyLoaded", { loadedTime: ui.relative(props.loadedAt) })
+          : ui.t("notice.stale.body", { sourceTime: ui.relative(props.sourceUpdatedAt), loadedTime: ui.relative(props.loadedAt) });
       break;
     case "snapshot":
       title = ui.t("notice.snapshot.title");
@@ -50,6 +62,10 @@ export function Notice(props: NoticeProps): ReactNode {
       break;
     case "map-unavailable":
       title = ui.t("map.unavailable");
+      break;
+    case "address-spelling":
+      title = ui.t("notice.addressSpelling.title");
+      body = ui.t("notice.addressSpelling.body");
       break;
   }
   return (

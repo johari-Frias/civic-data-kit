@@ -15,6 +15,8 @@ export interface FooterLink {
    * text and is an underlined inline link (C36). Without it, the link stands alone at the 44 px target size.
    */
   lead?: string;
+  /** True when the link points to the page it is on, such as the Method and sources link on that page: `aria-current="page"`. */
+  current?: boolean;
 }
 
 export interface FooterProps {
@@ -49,7 +51,7 @@ export function Footer({ link, cityTerms, languageSwitch }: FooterProps): ReactN
         </p>
       ) : (
         <p>
-          <AriaLink href={link.href} className={STANDALONE_LINK}>
+          <AriaLink href={link.href} className={STANDALONE_LINK} {...(link.current === true ? { "aria-current": "page" as const } : {})}>
             {link.label}
           </AriaLink>
         </p>
