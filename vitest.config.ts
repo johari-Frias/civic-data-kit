@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import { storyProjects } from "./skeleton/ui/vitest.stories.config";
 
 export default defineConfig({
   test: {
@@ -11,6 +12,8 @@ export default defineConfig({
           include: ["scripts/**/*.test.ts"],
         },
       },
+      // The design system's stories, run as tests in four theme and language combinations.
+      ...storyProjects,
     ],
   },
 });

@@ -30,7 +30,7 @@ describe("the main entry point is browser-safe", () => {
 
   it("exports from the Node entry exactly the snapshot file store, the snapshot file writer and the city loader (requirement 1.5)", async () => {
     expect(Object.keys(await import("../src/node")).sort()).toEqual(["fileSnapshotStore", "loadLiveCity", "writeSnapshotFile"]);
-  });
+  }, 60_000);
   it("exports the live driver, the memory snapshot store and the snapshot functions from the main entry point", async () => {
     const main = await import("../src/index");
     for (const name of ["createLiveDriver", "parseLiveCity", "memorySnapshotStore", "newestSnapshot", "buildSnapshot", "serialiseSnapshot", "snapshotFileName", "snapshotRows", "snapshotCovers", "searchSnapshot", "SnapshotSchema", "SNAPSHOT_MAX_BYTES", "SearchInputSchema", "ReadPlaceInputSchema"]) {

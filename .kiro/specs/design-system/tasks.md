@@ -72,7 +72,7 @@ Property-test tasks and accessibility-check tasks are required. Every property t
     - Write `stories/foundations.stories.tsx`: every token with its name and measured ratios, the type styles and the icons.
     - Write `stories/data.ts`: invented places, records, summaries and glossary entries with fixed dates, in English and Spanish, naming no person and no real building or business. Have the `privacy-reviewer` agent check it.
     - _Requirements: 25.1, 25.2, 25.3, 26.2, 29.2_
-  - [ ] 5.2 Write `vitest.stories.config.ts` with the four story projects, add them to the root `vitest.config.ts`, and write `test/stories-setup.ts`
+  - [x] 5.2 Write `vitest.stories.config.ts` with the four story projects, add them to the root `vitest.config.ts`, and write `test/stories-setup.ts`
     - Install the Playwright browsers with `pnpm exec playwright install chromium firefox webkit`.
     - `stories-setup.ts` holds the DS2 colour check and the Spanish-text check of design.md "Story projects".
     - Prove both checks: a temporary story with an inline colour fails DS2, and a temporary Spanish story with an English catalogue string fails the Spanish check. Remove both stories afterwards.

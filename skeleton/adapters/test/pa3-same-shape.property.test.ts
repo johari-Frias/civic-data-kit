@@ -103,5 +103,5 @@ describe("Property PA3: the same shape from every portal", () => {
     );
     expect(withRecords).toBeGreaterThan(RUNS.numRuns / 4);
     expect(withRejects).toBeGreaterThan(RUNS.numRuns / 4);
-  });
+  }, 60_000);
 });

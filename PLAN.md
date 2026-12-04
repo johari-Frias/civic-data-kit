@@ -8,6 +8,8 @@ This file tracks everything needed to finish the Civic Data Kit, from setup to t
 
 Status marks: `[x]` done, `[~]` in progress, `[ ]` not started. Items marked **Needs you** wait on the maintainer.
 
+> **Deadline run (3 to 4 December 2026, owner's decision, `docs/decisions/013`).** Ships first: specs 3 to 6 on the live driver with every feature switch off, New York City and Chicago in both apps, then spec 7 with Austin. Feature freeze 11:00 and stop 12:00 Eastern on 4 December. Nothing else in the build spec is dropped: every other spec and task below stays planned.
+
 ## Needs you
 
 - [x] **Decide how New York violation wording is shown.** Decided: standard wording per order number from HPD's data dictionary, kept in the reviewed glossary, with a link to HPD's page for the full text (`docs/decisions/004`).
