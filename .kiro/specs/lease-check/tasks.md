@@ -19,32 +19,32 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
   - [x] 1.4 Write `app/layout.tsx`: the kit-ui stylesheet and fonts, the page metadata with the option names recorded in kit-ui task 5.1, and `KitDocument`
     - _Requirements: 1.3, 1.4_
 
-- [ ] 2. Home (**Deadline**)
+- [x] 2. Home (**Deadline**)
   - [x] 2.1 Write `app/page.tsx` with `HomeScreen`
     - _Requirements: 1.3, 3.1, 3.2, 4.1, 4.2, 4.3, 4.4_
-  - [ ] 2.2 Choose the journey places from the places in `cities/nyc/snapshots/housing-*.json`, check each live with the Socrata MCP tools (a building with open and closed records in both datasets; a building ID with no rows in either; a building the snapshots do not hold), record them with their evidence in the Kiro log, and record the search responses with `pnpm test:e2e:record`
+  - [x] 2.2 Choose the journey places from the places in `cities/nyc/snapshots/housing-*.json`, check each live with the Socrata MCP tools (a building with open and closed records in both datasets; a building ID with no rows in either; a building the snapshots do not hold), record them with their evidence in the Kiro log, and record the search responses with `pnpm test:e2e:record`
     - Run `pnpm test:live` first. Run `pnpm check:privacy` on the recordings.
     - _Requirements: 16.1_
-  - [ ] 2.3 Write `skeleton/ui/e2e/lease-check/search.spec.ts`
+  - [x] 2.3 Write `skeleton/ui/e2e/lease-check/search.spec.ts`
     - _Requirements: 3.1, 4.1 to 4.4, 16.1_
 
-- [ ] 3. Building report (**Deadline**)
+- [x] 3. Building report (**Deadline**)
   - [x] 3.1 Write `app/report/page.tsx` with `ReportScreen` and the deadline parts: `address`, `summary`, `open-records`, `records`, `sources`
     - _Requirements: 1.3, 5.1, 5.2, 5.3, 5.5, 5.6, 5.7_
-  - [ ] 3.2 Record the report responses and write `report.spec.ts`, including property LC4 (every portal request reads a Lease Check dataset)
+  - [x] 3.2 Record the report responses and write `report.spec.ts`, including property LC4 (every portal request reads a Lease Check dataset)
     - _Requirements: 3.2, 5.2, 5.3, 5.5, 5.6, 16.2_
 
-- [ ] 4. States (**Deadline**)
-  - [ ] 4.1 Record the responses of the state journeys and write `states.spec.ts`: loading, no records found, incomplete, portal not responding with the snapshot, stale data, link not found
+- [x] 4. States (**Deadline**)
+  - [x] 4.1 Record the responses of the state journeys and write `states.spec.ts`: loading, no records found, incomplete, portal not responding with the snapshot, stale data, link not found
     - _Requirements: 16.3_
 
-- [ ] 5. The approved look (**Deadline**)
-  - [ ] 5.1 Write `look.spec.ts`; compare Home and the report side by side with the reference images at 390 px in both themes, and at 1280 px; fix every visible difference not in design.md "Known differences from the reference images"
+- [x] 5. The approved look (**Deadline**)
+  - [x] 5.1 Write `look.spec.ts`; compare Home and the report side by side with the reference images at 390 px in both themes, and at 1280 px; fix every visible difference not in design.md "Known differences from the reference images"
     - Record each remaining difference and its reason in the Kiro log, with the paths of the side-by-side pages.
     - _Requirements: 14.1, 14.2, 14.3, 16.5_
 
-- [ ] 6. Footer, the city's disclaimer and terms (**Deadline**)
-  - [ ] 6.1 Write `app/method/page.tsx` with `MethodScreen`, and `footer.spec.ts`
+- [x] 6. Footer, the city's disclaimer and terms (**Deadline**)
+  - [x] 6.1 Write `app/method/page.tsx` with `MethodScreen`, and `footer.spec.ts`
     - _Requirements: 1.3, 14.4, 16.4_
 
 - [x] 7. Deployment (**Deadline**)

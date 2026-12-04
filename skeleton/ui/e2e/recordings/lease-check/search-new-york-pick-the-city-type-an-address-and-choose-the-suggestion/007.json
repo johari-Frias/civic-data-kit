@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-04T05:19:11.851Z",
+  "mapping": "cities/nyc/housing-complaints.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/api/views/ygpa-z7cr.json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "rowsUpdatedAt": 1796310361
+    }
+  }
+}

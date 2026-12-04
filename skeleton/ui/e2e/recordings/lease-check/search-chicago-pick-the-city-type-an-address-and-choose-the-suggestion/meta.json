@@ -1,0 +1,29 @@
+{
+  "recordedAt": "2026-12-04T05:19:57.692Z",
+  "recordings": [
+    {
+      "file": "001.json",
+      "mapping": "cities/chicago/building-violations.mapping.json"
+    },
+    {
+      "file": "002.json",
+      "mapping": "cities/chicago/building-violations.mapping.json"
+    },
+    {
+      "file": "003.json",
+      "mapping": "cities/chicago/building-violations.mapping.json"
+    },
+    {
+      "file": "004.json",
+      "mapping": "cities/chicago/building-violations.mapping.json"
+    },
+    {
+      "file": "005.json",
+      "mapping": "cities/chicago/building-violations.mapping.json"
+    },
+    {
+      "file": "006.json",
+      "mapping": "cities/chicago/building-violations.mapping.json"
+    }
+  ]
+}

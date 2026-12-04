@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-12-04T05:22:27.808Z",
+  "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=bbl%2Cbin%2Cboro%2Cbuilding%2Ccamis%2Cdba%2Cstreet%2Czipcode&%24where=%28%28upper%28building%29+%3D+%275%27+AND+starts_with%28upper%28street%29%2C+%27NAPKIN%27%29%29+OR+starts_with%28upper%28dba%29%2C+%275+NAPKIN%27%29%29&%24group=bbl%2Cbin%2Cboro%2Cbuilding%2Ccamis%2Cdba%2Cstreet%2Czipcode&%24order=bbl%2Cbin%2Cboro%2Cbuilding%2Ccamis%2Cdba%2Cstreet%2Czipcode&%24limit=8"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "last-modified": "Thu, 03 Dec 2026 23:12:48 GMT"
+    },
+    "body": [
+      {
+        "bbl": "1012310055",
+        "bin": "1032791",
+        "boro": "Manhattan",
+        "building": "2315",
+        "camis": "41460077",
+        "dba": "5 NAPKIN BURGER",
+        "street": "BROADWAY",
+        "zipcode": "10024"
+      }
+    ]
+  }
+}

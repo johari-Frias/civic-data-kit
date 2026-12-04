@@ -1,0 +1,221 @@
+{
+  "recordedAt": "2026-12-04T05:19:11.851Z",
+  "mapping": "cities/nyc/housing-violations.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/api/views/wvxf-dwi5/columns.json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": [
+      {
+        "fieldName": "violationid",
+        "name": "ViolationID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "buildingid",
+        "name": "BuildingID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "registrationid",
+        "name": "RegistrationID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "boroid",
+        "name": "BoroID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "boro",
+        "name": "Borough",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "housenumber",
+        "name": "HouseNumber",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "lowhousenumber",
+        "name": "LowHouseNumber",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "highhousenumber",
+        "name": "HighHouseNumber",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "streetname",
+        "name": "StreetName",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "streetcode",
+        "name": "StreetCode",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "zip",
+        "name": "Postcode",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "apartment",
+        "name": "Apartment",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "story",
+        "name": "Story",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "block",
+        "name": "Block",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "lot",
+        "name": "Lot",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "class",
+        "name": "Class",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "inspectiondate",
+        "name": "InspectionDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "approveddate",
+        "name": "ApprovedDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "originalcertifybydate",
+        "name": "OriginalCertifyByDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "originalcorrectbydate",
+        "name": "OriginalCorrectByDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "newcertifybydate",
+        "name": "NewCertifyByDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "newcorrectbydate",
+        "name": "NewCorrectByDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "certifieddate",
+        "name": "CertifiedDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "ordernumber",
+        "name": "OrderNumber",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "novid",
+        "name": "NOVID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "novdescription",
+        "name": "NOVDescription",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "novissueddate",
+        "name": "NOVIssuedDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "currentstatusid",
+        "name": "CurrentStatusID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "currentstatus",
+        "name": "CurrentStatus",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "currentstatusdate",
+        "name": "CurrentStatusDate",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "novtype",
+        "name": "NovType",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "violationstatus",
+        "name": "ViolationStatus",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "rentimpairing",
+        "name": "RentImpairing",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "latitude",
+        "name": "Latitude",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "longitude",
+        "name": "Longitude",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "communityboard",
+        "name": "CommunityBoard",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "councildistrict",
+        "name": "CouncilDistrict",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "censustract",
+        "name": "CensusTract",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "bin",
+        "name": "BIN",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "bbl",
+        "name": "BBL",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "nta",
+        "name": "NTA",
+        "dataTypeName": "text"
+      }
+    ]
+  }
+}

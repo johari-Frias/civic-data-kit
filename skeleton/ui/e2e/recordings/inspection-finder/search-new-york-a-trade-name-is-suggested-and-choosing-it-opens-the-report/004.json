@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-04T05:25:45.096Z",
+  "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/api/views/43nn-pn8j.json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "rowsUpdatedAt": 1796339189
+    }
+  }
+}

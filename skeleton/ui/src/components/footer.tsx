@@ -2,6 +2,7 @@
 import type { ReactNode } from "react";
 import { Link as AriaLink } from "react-aria-components";
 import { useUi } from "../provider";
+import { cx } from "./class-names";
 import { LanguageSwitch, type LanguageSwitchProps } from "./language-switch";
 import { TextLink } from "./text-link";
 import { ThemeSwitch } from "./theme-switch";
@@ -40,7 +41,8 @@ const STANDALONE_LINK =
 export function Footer({ link, cityTerms, languageSwitch }: FooterProps): ReactNode {
   const ui = useUi();
   return (
-    <footer className="mt-auto flex flex-col gap-1.5 px-1 font-body text-text">
+    // As the reference HTML: on Home (the link ends a sentence) the footer lines up with the page; elsewhere it sits 4 px in.
+    <footer className={cx("mt-auto flex flex-col gap-1.5 font-body text-text", link.lead === undefined && "px-1")}>
       <p className="text-small text-text-muted">{ui.t("footer.disclaimer")}</p>
       {link.lead !== undefined ? (
         <p className="type-link font-normal leading-normal text-text-muted">

@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-04T06:29:33.716Z",
+  "mapping": "cities/chicago/building-violations.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofchicago.org/api/views/22u3-xenr.json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "rowsUpdatedAt": 1796284471
+    }
+  }
+}

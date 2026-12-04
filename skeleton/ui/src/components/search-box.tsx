@@ -1,11 +1,12 @@
 "use client";
 import type { Place } from "@civic-data-kit/core";
-import { useContext, useEffect, useRef, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { ComboBox, ComboBoxStateContext, Input, Label, ListBox, ListBoxItem, Popover } from "react-aria-components";
 import { suggestionMessage, suggestionText, type PlaceKind, type SuggestionState } from "../logic/suggestions";
 import { useUi } from "../provider";
 import { cx } from "./class-names";
 import { LISTBOX_CLASS, OPTION_CLASS, POPOVER_CLASS, STATUS_ROW_CLASS } from "./list-popover";
+import { PAGE_COLUMN_ATTRIBUTE } from "./page";
 /** The most characters the input accepts: the length the adapters search on (requirement 9.6). */
 export const SEARCH_MAX_LENGTH = 100;
 export interface SearchBoxProps {
@@ -35,6 +36,11 @@ export function SearchBox({ label, placeholder, placeKind, suggestions, onTextCh
   const chosenText = useRef<string | undefined>(undefined);
   /** True after the user closed the list or chose a suggestion, until they type again. */
   const dismissed = useRef(false);
+  /**
+   * The list is rendered here, inside the field, instead of at the end of the body, so it stays inside the page's
+   * landmarks (axe `region`). Positioned out of the flow, so it adds no gap to the field.
+   */
+  const [listHost, setListHost] = useState<HTMLDivElement | null>(null);
   return (
     <ComboBox
       items={places}
@@ -59,11 +65,13 @@ export function SearchBox({ label, placeholder, placeKind, suggestions, onTextCh
         dismissed.current = true;
         onChoose(place);
       }}
-      className="flex flex-col gap-1.5"
+      className="relative flex flex-col gap-1.5"
     >
       <Label className="pl-1 font-body text-small font-bold text-text">{label}</Label>
       <SearchInput placeholder={placeholder} suggestions={suggestions} dismissed={dismissed} />
-      <Popover offset={4} className={POPOVER_CLASS}>
+      <div ref={setListHost} className="absolute top-0 left-0" data-suggestion-host="" />
+      {/* containerPadding 0: in its host, React Aria otherwise shifts the list 12 px right of the field */}
+      <Popover offset={4} containerPadding={0} className={POPOVER_CLASS} {...(listHost === null ? {} : { UNSTABLE_portalContainer: listHost })}>
         <ListBox
           // five and a half two-line options (about 64 px each for an address and its locality, or a name and its address)
           className={cx(LISTBOX_CLASS, "max-h-88")}
@@ -101,6 +109,19 @@ interface SearchInputProps {
 /** The input, inside the combo box so it can read the combo box's state. */
 function SearchInput({ placeholder, suggestions, dismissed }: SearchInputProps): ReactNode {
   const state = useContext(ComboBoxStateContext);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const isOpen = state?.isOpen ?? false;
+  // While the list is open, React Aria's combo box hides everything outside the input and the list with aria-hidden,
+  // which hid the page's heading, skip link and footer links while they stayed focusable (axe aria-hidden-focus and
+  // page-has-heading-one). The list is not modal (V21), so the page column stays readable: it is marked as a top
+  // layer, which React Aria keeps visible, for as long as the list is open. This runs before the combo box's own
+  // effect, which hides the page when the list opens.
+  useLayoutEffect(() => {
+    const column = isOpen ? inputRef.current?.closest<HTMLElement>(`[${PAGE_COLUMN_ATTRIBUTE}]`) : null;
+    if (column == null) return;
+    column.setAttribute("data-react-aria-top-layer", "");
+    return () => column.removeAttribute("data-react-aria-top-layer");
+  }, [isOpen]);
   // Suggestions arrive after the text that asked for them. Open the list when they do, while the user is in the
   // field and has not closed the list since typing.
   useEffect(() => {
@@ -121,6 +142,7 @@ function SearchInput({ placeholder, suggestions, dismissed }: SearchInputProps):
   };
   return (
     <Input
+      ref={inputRef}
       placeholder={placeholder}
       maxLength={SEARCH_MAX_LENGTH}
       onKeyDown={onKeyDown}

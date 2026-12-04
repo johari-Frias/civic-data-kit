@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-12-04T05:21:35.075Z",
+  "recordings": [
+    {
+      "file": "001.json",
+      "mapping": "cities/nyc/restaurant-inspections.mapping.json"
+    },
+    {
+      "file": "002.json",
+      "mapping": "cities/nyc/restaurant-inspections.mapping.json"
+    },
+    {
+      "file": "003.json",
+      "mapping": "cities/nyc/restaurant-inspections.mapping.json"
+    },
+    {
+      "file": "004.json",
+      "mapping": "cities/nyc/restaurant-inspections.mapping.json"
+    }
+  ]
+}

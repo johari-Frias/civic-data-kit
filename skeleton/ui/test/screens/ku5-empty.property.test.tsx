@@ -25,7 +25,8 @@ const apps = [
 
 describe.each(apps)("KU5: no false \"nothing found\" on the $name report", ({ config, messages }) => {
   const { cities } = citiesOf(config.app);
-  it("says nothing was found exactly when every source was read and there are no records", () => {
+  // Each case renders a whole report, so 200 cases can pass 5 s when the full suite runs; the timeout is the other property tests' 60 s.
+  it("says nothing was found exactly when every source was read and there are no records", { timeout: 60_000 }, () => {
     fc.assert(
       fc.property(reportArb(cities), fc.constantFrom("", "#all-records"), ({ city, report }, hash) => {
         const view = reportView(report, { city, glossary: [], messages, locale: "en" });
@@ -48,7 +49,7 @@ describe.each(apps)("KU5: no false \"nothing found\" on the $name report", ({ co
     );
   });
 
-  it("holds for reports with no records, complete or not", () => {
+  it("holds for reports with no records, complete or not", { timeout: 60_000 }, () => {
     fc.assert(
       fc.property(reportArb(cities, { records: "none" }), ({ city, report }) => {
         const view = reportView(report, { city, glossary: [], messages, locale: "en" });

@@ -7,6 +7,7 @@ import { atWidth, localeOf, textOf } from "../../stories/helpers";
 import type { PlaceKind, SuggestionState } from "../logic/suggestions";
 import { t } from "../messages/format";
 import { CityPicker } from "./city-picker";
+import { Page, PAGE_COLUMN_ATTRIBUTE } from "./page";
 import { SearchCard } from "./search-card";
 /** Invented places on invented streets: no real building or business (requirement 25.3). */
 const buildingSuggestions: Place[] = [
@@ -91,7 +92,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 const field = (canvasElement: HTMLElement): HTMLInputElement => within(canvasElement).getByRole("combobox") as HTMLInputElement;
-/** The list box React Aria draws in a popover on the page's body. */
+/** The list box React Aria draws in a popover: inside the field for suggestions, on the page's body for the city list. */
 const listbox = (): HTMLElement | null => document.body.querySelector<HTMLElement>('[role="listbox"]');
 const liveText = (canvasElement: HTMLElement): string => within(canvasElement).getByRole("status").textContent ?? "";
 /** Nothing typed: the picker, the empty field and the button. No list and nothing announced. */
@@ -274,6 +275,51 @@ const LongSuggestions: Story = {
   play: async ({ canvasElement, userEvent }) => {
     await userEvent.type(field(canvasElement), "4");
     await waitFor(() => expect(listbox()).not.toBeNull());
+  },
+};
+/**
+ * The card on a page, with a heading before it and a link after it. While the list is open, the rest of the page stays
+ * readable (no aria-hidden on focusable content, axe `aria-hidden-focus` and `page-has-heading-one`), and the list is
+ * drawn inside the page, so it stays inside its landmarks (axe `region`). Closing the list removes the mark.
+ */
+export const OnAPage: Story = {
+  args: { scenario: "buildings" },
+  render: (args, { globals }) => {
+    const text = textOf(globals);
+    return (
+      <Page variant="home">
+        {/* the story canvas is already the main landmark, so the page's parts are plain blocks here */}
+        <h1 className="font-heading text-headline">{text.screenTitle}</h1>
+        <SearchCardDemo {...args} locale={localeOf(globals)} />
+        <p>
+          <a href="#method">{text.reportFooterLink}</a>
+        </p>
+      </Page>
+    );
+  },
+  play: async ({ canvasElement, userEvent, globals }) => {
+    const canvas = within(canvasElement);
+    const column = canvasElement.querySelector<HTMLElement>(`[${PAGE_COLUMN_ATTRIBUTE}]`) as HTMLElement;
+    const heading = canvas.getByRole("heading", { level: 1, name: textOf(globals).screenTitle });
+    const link = canvas.getByRole("link", { name: textOf(globals).reportFooterLink });
+    await userEvent.type(field(canvasElement), "4");
+    await waitFor(() => expect(listbox()).not.toBeNull());
+    await expect(column.contains(listbox())).toBe(true);
+    await expect(heading.closest('[aria-hidden="true"]')).toBeNull();
+    await expect(link.closest('[aria-hidden="true"]')).toBeNull();
+    // the list sits under the field, at the field's left edge and width
+    const input = field(canvasElement).getBoundingClientRect();
+    const list = (listbox() as HTMLElement).closest("[data-trigger]")?.getBoundingClientRect();
+    await expect(list?.left).toBeCloseTo(input.left, 0);
+    await expect(list?.width).toBeCloseTo(input.width, 0);
+    await expect(list?.top).toBeGreaterThanOrEqual(input.bottom);
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(listbox()).toBeNull());
+    await expect(column).not.toHaveAttribute("data-react-aria-top-layer");
+    // open again, so the accessibility check runs with the list open
+    await userEvent.keyboard("0");
+    await waitFor(() => expect(listbox()).not.toBeNull());
+    await expect(heading.closest('[aria-hidden="true"]')).toBeNull();
   },
 };
 export const LongTextAt390: Story = { ...LongSuggestions, decorators: [atWidth(390)] };

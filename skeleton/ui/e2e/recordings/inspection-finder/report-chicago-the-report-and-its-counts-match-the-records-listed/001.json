@@ -1,0 +1,146 @@
+{
+  "recordedAt": "2026-12-04T05:21:30.866Z",
+  "mapping": "cities/chicago/food-inspections.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofchicago.org/api/views/4ijn-s7e5/columns.json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": [
+      {
+        "fieldName": "inspection_id",
+        "name": "Inspection ID",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "dba_name",
+        "name": "DBA Name",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "aka_name",
+        "name": "AKA Name",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "license_",
+        "name": "License #",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "facility_type",
+        "name": "Facility Type",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "risk",
+        "name": "Risk",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "address",
+        "name": "Address",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "city",
+        "name": "City",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "state",
+        "name": "State",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "zip",
+        "name": "Zip",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "inspection_date",
+        "name": "Inspection Date",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "inspection_type",
+        "name": "Inspection Type",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "results",
+        "name": "Results",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "violations",
+        "name": "Violations",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "latitude",
+        "name": "Latitude",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "longitude",
+        "name": "Longitude",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "location",
+        "name": "Location",
+        "dataTypeName": "point"
+      },
+      {
+        "fieldName": "location_address",
+        "name": "Location (address)",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "location_city",
+        "name": "Location (city)",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "location_state",
+        "name": "Location (state)",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "location_zip",
+        "name": "Location (zip)",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": ":@computed_region_awaf_s7ux",
+        "name": "Historical Wards 2003-2015",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": ":@computed_region_6mkv_f3dw",
+        "name": "Zip Codes",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": ":@computed_region_vrxf_vc4k",
+        "name": "Community Areas",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": ":@computed_region_bdys_3d7i",
+        "name": "Census Tracts",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": ":@computed_region_43wa_7qmu",
+        "name": "Wards",
+        "dataTypeName": "number"
+      }
+    ]
+  }
+}

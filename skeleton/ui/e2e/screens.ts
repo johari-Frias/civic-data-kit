@@ -17,9 +17,24 @@ import type { App } from "@civic-data-kit/core";
 /** The axe rule tags of design-system requirement 26.2. */
 export const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] as const;
 
+/**
+ * Writes every `aria-labelledby` attribute again with its own value, which changes nothing on the page. In Playwright
+ * 1.65's Firefox, a page crashes ("Page crashed") when `ariaLabelledByElements` is read both by Playwright's injected
+ * script and by axe in the page (Playwright issue 43967, Mozilla bug 2090055); writing the attribute again clears what
+ * Firefox kept from the earlier read. Seen on 4 Dec 2026 on the React Aria city picker, on the deployed build too.
+ */
+async function refreshLabelledBy(page: Page): Promise<void> {
+  if (page.context().browser()?.browserType().name() !== "firefox") return;
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll("[aria-labelledby]")) el.setAttribute("aria-labelledby", el.getAttribute("aria-labelledby") ?? "");
+  });
+}
+
 /** Each axe violation on the page, as "rule: help (selectors)". */
 export async function axeViolations(page: Page): Promise<string[]> {
+  await refreshLabelledBy(page);
   const results = await new AxeBuilder({ page }).withTags([...AXE_TAGS]).analyze();
+  await refreshLabelledBy(page);
   return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(" ")).join(", ")})`);
 }
 
@@ -38,6 +53,8 @@ export const DESIGNED = {
   gap: { home: 16, screen: 14 },
   cardRadius: 24,
   cardPadding: { min: 16, max: 20 },
+  /** A card holding a list of rows, each row with its own padding: 6 px top and bottom, 16 px sides (docs/design-reference/report-*.html, the record list). */
+  listCardPadding: [6, 16, 6, 16],
   iconButton: 44,
   mainButton: 56,
   input: 52,
@@ -100,7 +117,8 @@ export async function measureLayout(page: Page, kind: ScreenKind): Promise<strin
   }
   m.cards.forEach((c, i) => {
     if (!c.radius.every((r) => near(r, DESIGNED.cardRadius))) problems.push(`card ${i + 1} has corner radii ${c.radius.join(" ")} px, not ${DESIGNED.cardRadius} px`);
-    if (!c.padding.every((p) => p >= DESIGNED.cardPadding.min - 0.5 && p <= DESIGNED.cardPadding.max + 0.5)) problems.push(`card ${i + 1} has padding ${c.padding.join(" ")} px, outside ${DESIGNED.cardPadding.min} to ${DESIGNED.cardPadding.max} px`);
+    const listCard = c.padding.every((p, j) => near(p, DESIGNED.listCardPadding[j] as number));
+    if (!listCard && !c.padding.every((p) => p >= DESIGNED.cardPadding.min - 0.5 && p <= DESIGNED.cardPadding.max + 0.5)) problems.push(`card ${i + 1} has padding ${c.padding.join(" ")} px, outside ${DESIGNED.cardPadding.min} to ${DESIGNED.cardPadding.max} px`);
   });
   for (const b of m.iconButtons) if (!near(b.width, DESIGNED.iconButton) || !near(b.height, DESIGNED.iconButton)) problems.push(`the top-bar button "${b.label}" is ${b.width} by ${b.height} px, not ${DESIGNED.iconButton} px`);
   for (const h of m.mainButtons) if (!near(h, DESIGNED.mainButton)) problems.push(`the main button is ${h} px high, not ${DESIGNED.mainButton} px`);
@@ -116,7 +134,10 @@ const ROOT = join(import.meta.dirname, "..", "..", "..");
 export const SCREENS_DIR = "docs/reports/screens";
 
 /** The reference images of docs/design-reference/, by screen name: only Lease Check's Home and report are designed. */
-const REFERENCES: Partial<Record<App, Record<string, string>>> = { "lease-check": { home: "home", report: "report" } };
+const REFERENCES: Partial<Record<App, Record<string, string>>> = { "lease-check": { home: "home", report: "report", "home-desktop": "home", "report-desktop": "report" } };
+
+/** A screen shot at 1280 by 800 is named `<screen>-desktop` and shown wider, beside the same 390 px reference. */
+const isDesktopShot = (name: string): boolean => name.endsWith("-desktop");
 
 export type Theme = "light" | "dark";
 
@@ -160,7 +181,7 @@ export function writeSideBySide(app: App, root = ROOT): string {
     return `    <section>
       <h2>${escapeHtml(name)}, ${theme} theme</h2>
       <div class="pair">
-        <figure><figcaption>Built</figcaption><img src="${file}" alt="Built screen: ${escapeHtml(name)}, ${theme} theme" width="390"></figure>
+        <figure><figcaption>Built</figcaption><img src="${file}" alt="Built screen: ${escapeHtml(name)}, ${theme} theme" width="${isDesktopShot(name) ? 640 : 390}"></figure>
         <figure><figcaption>Reference</figcaption>${refCell}</figure>
       </div>
     </section>`;
@@ -180,7 +201,7 @@ export function writeSideBySide(app: App, root = ROOT): string {
   </head>
   <body>
     <h1>${escapeHtml(app)}: built screens beside the reference designs</h1>
-    <p>Each screen is shot at 390 by 844 CSS pixels at device scale factor 2 by <code>pnpm test:e2e</code> (kit-ui requirement 30.2). Built from recorded data with every feature switch off.</p>
+    <p>Each screen is shot at 390 by 844 CSS pixels at device scale factor 2 by <code>pnpm test:e2e</code> (kit-ui requirement 30.2); a screen whose name ends in "-desktop" is shot at 1280 by 800 and shown at half its width. Built from recorded data with every feature switch off.</p>
 ${rows.join("\n")}
   </body>
 </html>

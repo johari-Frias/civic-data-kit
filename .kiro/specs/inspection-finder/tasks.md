@@ -18,32 +18,32 @@ Tasks marked **Deadline** are the ones the deadline run needs (docs/decisions/01
   - [x] 1.4 Write `app/layout.tsx` as Lease Check's
     - _Requirements: 1.3, 1.4_
 
-- [ ] 2. Home (**Deadline**)
+- [x] 2. Home (**Deadline**)
   - [x] 2.1 Write `app/page.tsx` with `HomeScreen`
     - _Requirements: 1.3, 3.1, 3.2, 4.1 to 4.4_
-  - [ ] 2.2 Choose the journey places from the places in `cities/nyc/snapshots/restaurant-inspections.*.json`, check each live with the Socrata MCP tools (a business with several inspections and at least one critical violation; a `camis` value with no rows; a business the snapshot does not hold), record them with their evidence in the Kiro log, and record the search responses with `pnpm test:e2e:record`
+  - [x] 2.2 Choose the journey places from the places in `cities/nyc/snapshots/restaurant-inspections.*.json`, check each live with the Socrata MCP tools (a business with several inspections and at least one critical violation; a `camis` value with no rows; a business the snapshot does not hold), record them with their evidence in the Kiro log, and record the search responses with `pnpm test:e2e:record`
     - Run `pnpm test:live` first. Run `pnpm check:privacy` on the recordings.
     - _Requirements: 18.1_
-  - [ ] 2.3 Write `skeleton/ui/e2e/inspection-finder/search.spec.ts`: search by trade name and by address
+  - [x] 2.3 Write `skeleton/ui/e2e/inspection-finder/search.spec.ts`: search by trade name and by address
     - _Requirements: 3.1, 4.1 to 4.4, 18.1_
 
-- [ ] 3. Business report (**Deadline**)
+- [x] 3. Business report (**Deadline**)
   - [x] 3.1 Write `app/report/page.tsx` with `ReportScreen` and the deadline parts: `address`, `summary`, `records`, `sources`
     - _Requirements: 1.3, 6.1 to 6.5_
-  - [ ] 3.2 Record the report responses and write `report.spec.ts`, including property IF4
+  - [x] 3.2 Record the report responses and write `report.spec.ts`, including property IF4
     - _Requirements: 3.2, 6.2 to 6.5, 18.2, 18.7_
 
-- [ ] 4. States (**Deadline**)
-  - [ ] 4.1 Record the responses of the state journeys and write `states.spec.ts`: loading, no records found, incomplete, portal not responding with the snapshot, stale data, link not found
+- [x] 4. States (**Deadline**)
+  - [x] 4.1 Record the responses of the state journeys and write `states.spec.ts`: loading, no records found, incomplete, portal not responding with the snapshot, stale data, link not found
     - _Requirements: 18.3_
 
-- [ ] 5. The approved look (**Deadline**)
-  - [ ] 5.1 Write `look.spec.ts`; check Home and the report against Lease Check's layout measurements at 390 px in both themes and at 1280 px, and fix every difference
+- [x] 5. The approved look (**Deadline**)
+  - [x] 5.1 Write `look.spec.ts`; check Home and the report against Lease Check's layout measurements at 390 px in both themes and at 1280 px, and fix every difference
     - Save the screenshots of designs F1 and F2 and add both to PLAN.md "Needs you" with their paths.
     - _Requirements: 16.1, 16.2, 16.3, 18.5_
 
-- [ ] 6. Footer, the city's disclaimer and terms (**Deadline**)
-  - [ ] 6.1 Write `app/method/page.tsx` with `MethodScreen`, and `footer.spec.ts`
+- [x] 6. Footer, the city's disclaimer and terms (**Deadline**)
+  - [x] 6.1 Write `app/method/page.tsx` with `MethodScreen`, and `footer.spec.ts`
     - _Requirements: 1.3, 18.4_
 
 - [x] 7. Deployment (**Deadline**)

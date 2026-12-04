@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-12-04T06:27:27.793Z",
+  "recordings": [
+    {
+      "file": "001.json",
+      "mapping": "cities/chicago/building-violations.mapping.json"
+    },
+    {
+      "file": "002.json",
+      "mapping": "cities/chicago/building-violations.mapping.json"
+    },
+    {
+      "file": "003.json",
+      "mapping": "cities/chicago/building-violations.mapping.json"
+    },
+    {
+      "file": "004.json",
+      "mapping": "cities/chicago/building-violations.mapping.json"
+    }
+  ]
+}

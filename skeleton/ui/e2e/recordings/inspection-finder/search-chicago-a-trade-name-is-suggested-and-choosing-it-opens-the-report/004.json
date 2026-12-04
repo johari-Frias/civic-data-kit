@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-04T05:22:30.945Z",
+  "mapping": "cities/chicago/food-inspections.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofchicago.org/api/views/4ijn-s7e5.json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "rowsUpdatedAt": 1796292779
+    }
+  }
+}

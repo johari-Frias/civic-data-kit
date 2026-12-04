@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-12-04T05:19:11.851Z",
+  "mapping": "cities/nyc/housing-violations.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/resource/wvxf-dwi5.json?%24select=bbl%2Cbin%2Cboro%2Cbuildingid%2Chousenumber%2Cstreetname%2Czip&%24where=%28upper%28housenumber%29+%3D+%27411%27+AND+starts_with%28upper%28streetname%29%2C+%27WEST+24%27%29%29&%24group=bbl%2Cbin%2Cboro%2Cbuildingid%2Chousenumber%2Cstreetname%2Czip&%24order=bbl%2Cbin%2Cboro%2Cbuildingid%2Chousenumber%2Cstreetname%2Czip&%24limit=8"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "last-modified": "Thu, 03 Dec 2026 15:55:16 GMT"
+    },
+    "body": [
+      {
+        "bbl": "1007220030",
+        "bin": "1012798",
+        "boro": "MANHATTAN",
+        "buildingid": "31602",
+        "housenumber": "411",
+        "streetname": "WEST 24 STREET",
+        "zip": "10011"
+      }
+    ]
+  }
+}

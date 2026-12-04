@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-04T05:22:41.504Z",
+  "recordings": [
+    {
+      "file": "001.json",
+      "mapping": "cities/chicago/food-inspections.mapping.json"
+    },
+    {
+      "file": "002.json",
+      "mapping": "cities/chicago/food-inspections.mapping.json"
+    }
+  ]
+}

@@ -114,6 +114,28 @@ export function reportTitle(view: ReportView | undefined, messages: AppMessages)
   return [name, messages.report.title, messages.appName].filter((part): part is string => part !== undefined).join(" · ");
 }
 
+/**
+ * True when the address's query string asks for another read: on the first read, and when the query string changed.
+ * A change of the hash alone, such as "See all" opening #all-records, keeps the records already read.
+ */
+export function readsAgain(previousSearch: string | undefined, search: string): boolean {
+  return previousSearch === undefined || previousSearch !== search;
+}
+
+/**
+ * Sets the document title and keeps it until the returned function is called. When a report is shown before React has
+ * hydrated the layout's `<title>`, React then writes the build's title ("Inspection Finder") back into it (seen in
+ * WebKit with fast answers), so a change to the head that changes the title sets it again.
+ */
+export function holdTitle(doc: Document, title: string): () => void {
+  doc.title = title;
+  const observer = new MutationObserver(() => {
+    if (doc.title !== title) doc.title = title;
+  });
+  observer.observe(doc.head, { subtree: true, childList: true, characterData: true });
+  return () => observer.disconnect();
+}
+
 /** True when the full record list is shown: the app has no open list, or the address asks for it (kit-ui design.md "Records"). */
 export function recordsShownFor(parts: readonly ReportPart[], hash: string): boolean {
   const focus = recordsFocus(hash);
@@ -203,8 +225,13 @@ export function ReportScreen({ config: rawConfig, messages: rawMessages, bundles
   );
 
   useEffect(() => {
+    // The query string of the last read. Following a link to a part of the page (#all-records) fires popstate too,
+    // and the same place must not be read again for it.
+    let readSearch: string | undefined;
     const open = (): void => {
       setHash(window.location.hash);
+      if (!readsAgain(readSearch, window.location.search)) return;
+      readSearch = window.location.search;
       const target = targetOf(window.location.search, config.app, cities);
       if (target === undefined) {
         ticket.current += 1;
@@ -228,7 +255,8 @@ export function ReportScreen({ config: rawConfig, messages: rawMessages, bundles
 
   const view = phase.kind === "ready" ? phase.view : undefined;
   useEffect(() => {
-    if (phase.kind === "ready" || phase.kind === "not-found") document.title = reportTitle(view, messages);
+    if (phase.kind === "ready" || phase.kind === "not-found") return holdTitle(document, reportTitle(view, messages));
+    return undefined;
   }, [phase.kind, view, messages]);
 
   // The user followed a link to the full list: move focus to its heading (kit-ui design.md "Records").

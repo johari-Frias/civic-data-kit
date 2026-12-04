@@ -1,0 +1,171 @@
+{
+  "recordedAt": "2026-12-04T05:23:00.482Z",
+  "mapping": "cities/nyc/restaurant-inspections.mapping.json",
+  "request": {
+    "method": "GET",
+    "url": "https://data.cityofnewyork.us/api/views/43nn-pn8j/columns.json"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": [
+      {
+        "fieldName": "camis",
+        "name": "CAMIS",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "dba",
+        "name": "DBA",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "boro",
+        "name": "BORO",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "building",
+        "name": "BUILDING",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "street",
+        "name": "STREET",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "zipcode",
+        "name": "ZIPCODE",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "phone",
+        "name": "PHONE",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "cuisine_description",
+        "name": "CUISINE DESCRIPTION",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "inspection_date",
+        "name": "INSPECTION DATE",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "action",
+        "name": "ACTION",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "violation_code",
+        "name": "VIOLATION CODE",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "violation_description",
+        "name": "VIOLATION DESCRIPTION",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "critical_flag",
+        "name": "CRITICAL FLAG",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "score",
+        "name": "SCORE",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "grade",
+        "name": "GRADE",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "grade_date",
+        "name": "GRADE DATE",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "record_date",
+        "name": "RECORD DATE",
+        "dataTypeName": "calendar_date"
+      },
+      {
+        "fieldName": "inspection_type",
+        "name": "INSPECTION TYPE",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "latitude",
+        "name": "Latitude",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "longitude",
+        "name": "Longitude",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": "community_board",
+        "name": "Community Board",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "council_district",
+        "name": "Council District",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "census_tract",
+        "name": "Census Tract",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "bin",
+        "name": "BIN",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "bbl",
+        "name": "BBL",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "nta",
+        "name": "NTA",
+        "dataTypeName": "text"
+      },
+      {
+        "fieldName": "location",
+        "name": "Location",
+        "dataTypeName": "point"
+      },
+      {
+        "fieldName": ":@computed_region_f5dn_yrer",
+        "name": "Community Districts",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": ":@computed_region_yeji_bk3q",
+        "name": "Borough Boundaries",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": ":@computed_region_sbqj_enih",
+        "name": "Police Precincts",
+        "dataTypeName": "number"
+      },
+      {
+        "fieldName": ":@computed_region_92fq_4b7q",
+        "name": "City Council Districts",
+        "dataTypeName": "number"
+      }
+    ]
+  }
+}
