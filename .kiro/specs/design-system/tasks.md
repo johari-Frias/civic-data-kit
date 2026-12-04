@@ -7,49 +7,49 @@ After every task:
 
 Property-test tasks and accessibility-check tasks are required. Every property test runs at least 200 cases. No test in `pnpm verify` uses the network beyond the local preview server. Take every option of React, React Aria Components, Tailwind CSS, Storybook, Vitest, Playwright, axe, MapLibre GL JS and Fontsource from the installed package's types or its official documentation, and every version from "Verified facts" in design.md. Build nothing marked N in design.md before task 6 has its approval. Tasks marked **Needs the maintainer** stop until the maintainer answers.
 
-- [ ] 1. Set up the package
-  - [ ] 1.1 Create `skeleton/ui` with `package.json`, `tsconfig.json` and `vitest.config.ts`
+- [x] 1. Set up the package
+  - [x] 1.1 Create `skeleton/ui` with `package.json`, `tsconfig.json` and `vitest.config.ts`
     - `package.json`: name `@civic-data-kit/ui`, `"type": "module"`, exports `"."` → `./src/index.ts`, `"./styles.css"` → `./src/styles/index.css`, `"./fonts"` → `./src/fonts.ts`; dependencies `@civic-data-kit/core` (`workspace:*`), `react-aria-components`, `maplibre-gl` and the three `@fontsource` packages; peer dependencies `react` and `react-dom` `^19.0.0` and `tailwindcss` `^4.3.5`; development dependencies at the versions of design.md "Stack and versions"; scripts `typecheck` and `test` as in core.
     - `tsconfig.json` extends `tsconfig.base.json` and adds the `DOM` library and `"jsx": "react-jsx"`. If the installed compiler reports side-effect imports of `.css` files, add the declaration Fontsource documents (V25).
     - `vitest.config.ts` defines the Node project `ui` with `test/**/*.test.{ts,tsx}`. Confirm that the root `vitest.config.ts` picks it up.
     - Install. Confirm that pnpm asks for no build approval other than `esbuild` and writes no `minimumReleaseAgeExclude` entry (V27, V28). If it does either, stop and report it.
     - Run `pnpm audit --audit-level high`. If it reports an advisory, stop and report it.
     - _Requirements: 1.1, 1.2, 1.3, 1.6_
-  - [ ] 1.2 Create `src/index.ts` and the boundary test
+  - [x] 1.2 Create `src/index.ts` and the boundary test
     - The test checks that no file in `src` imports `node:`, `next/` or `@civic-data-kit/adapters`, or uses `process.`, `require(`, `Buffer` or `__dirname`.
     - _Requirements: 1.4, 1.7_
 
-- [ ] 2. Tokens, themes and typefaces
-  - [ ] 2.1 Write `src/styles/tokens.css`, `theme.css`, `base.css` and `index.css` as in design.md "Tokens and themes" and "Type, shape and spacing"
+- [x] 2. Tokens, themes and typefaces
+  - [x] 2.1 Write `src/styles/tokens.css`, `theme.css`, `base.css` and `index.css` as in design.md "Tokens and themes" and "Type, shape and spacing"
     - Copy every value from docs/design.md section 3.2. Add the C28 tokens with the values of requirements.md. Write the device-setting block and the print block.
     - `theme.css` resets `--color-*` and `--shadow-*`, maps every token with `@theme inline`, and defines the type styles, radii and spacing of design.md.
     - `base.css`: the dot grid, the focus ring, reduced motion, text wrapping.
     - _Requirements: 2.1, 2.2, 2.3, 2.7, 5.1, 5.2, 5.3, 5.4_
-  - [ ] 2.2 Unit test DS3: token parity with docs/design.md section 3.1
+  - [x] 2.2 Unit test DS3: token parity with docs/design.md section 3.1
     - Parse the markdown table and every block of `tokens.css`. Allow only the C28 tokens and the entries of `token-adjustments.json` (empty until task 3.2).
     - _Requirements: 2.1, 2.2, 2.6_
-  - [ ] 2.3 Unit test DS1: no raw colours outside `tokens.css`, and the `--color-*` and `--shadow-*` resets present
+  - [x] 2.3 Unit test DS1: no raw colours outside `tokens.css`, and the `--color-*` and `--shadow-*` resets present
     - Plant a hex colour, an `rgb()` value, an arbitrary Tailwind colour and a named colour in temporary files, and check that each is reported.
     - _Requirements: 2.3, 2.4_
-  - [ ] 2.4 Write `src/theme/resolve.ts`, `store.ts` and `script.ts`
+  - [x] 2.4 Write `src/theme/resolve.ts`, `store.ts` and `script.ts`
     - _Requirements: 3.1, 3.3, 3.4, 3.5, 3.6, 3.7_
-  - [ ] 2.5 Property test DS10: theme resolution, with `THEME_SCRIPT` run in a Node `vm` context
+  - [x] 2.5 Property test DS10: theme resolution, with `THEME_SCRIPT` run in a Node `vm` context
     - Generate saved values (missing, `light`, `dark`, other text), device settings, and storage that throws.
     - _Requirements: 3.1, 3.5, 3.6_
-  - [ ] 2.6 Write `src/fonts.ts`, copy the three `LICENSE` files into `skeleton/ui/licenses/`, and write the tests
+  - [x] 2.6 Write `src/fonts.ts`, copy the three `LICENSE` files into `skeleton/ui/licenses/`, and write the tests
     - Tests: exactly the six imports of design.md; each licence file equals the installed package's `LICENSE` and names the SIL Open Font License, Version 1.1; no file in `skeleton/ui` names `fonts.googleapis.com` or `fonts.gstatic.com`.
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
 
-- [ ] 3. Contrast
-  - [ ] 3.1 Write `src/logic/contrast.ts` and property test DS4 for the function
+- [x] 3. Contrast
+  - [x] 3.1 Write `src/logic/contrast.ts` and property test DS4 for the function
     - Symmetry, range 1 to 21, 21 for black on white, 1 for a colour on itself, for any two colours.
     - _Requirements: 27.1_
-  - [ ] 3.2 Measure the pair table, adjust the failing tokens, and write `docs/reports/accessibility.md`
+  - [x] 3.2 Measure the pair table, adjust the failing tokens, and write `docs/reports/accessibility.md`
     - The test reads `tokens.css`, measures every pair of design.md "Pair table" in both themes, checks each minimum, and checks that the table between `<!-- contrast-table:start -->` and `<!-- contrast-table:end -->` in the report equals the computed one. Include the "not required" pairs with their reasons.
     - Record the measured values of the original tokens in the Kiro log. For each failing required pair (P22 and P23 in the pre-check), change the token in `tokens.css` by the rule in design.md "Adjustment rule", and record it in `token-adjustments.json`.
     - Write the original values, the new values and every ratio into the report, and list them for the maintainer in task 6 (N25).
     - _Requirements: 2.6, 26.9, 27.1, 27.2, 27.3, 27.4_
-  - [ ] 3.3 Unit test DS5: each adjusted value passes every required pair it is in, and the value one step closer to the original fails one
+  - [x] 3.3 Unit test DS5: each adjusted value passes every required pair it is in, and the value one step closer to the original fails one
     - _Requirements: 27.3_
 
 - [ ] 4. Messages and formatting

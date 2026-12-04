@@ -12,7 +12,7 @@ Status marks: `[x]` done, `[~]` in progress, `[ ]` not started. Items marked **N
 
 - [x] **Decide how New York violation wording is shown.** Decided: standard wording per order number from HPD's data dictionary, kept in the reviewed glossary, with a link to HPD's page for the full text (`docs/decisions/004`).
 - [x] **Approve the `portal-adapters` spec.** Approved.
-- [ ] **Approve the `design-system` spec** in `.kiro/specs/design-system/`. Code for spec 3 starts after approval.
+- [x] **Approve the `design-system` spec.** Approved under the standing approval (the spec covers build-spec 12.1, 12.4 and 12.8 with nothing cut or added). Logged in `docs/kiro-log.md`.
 - [ ] **Review the new component designs** when task 6 of `design-system` shows them in Storybook (severity tags, map, empty and error states, search suggestions, print layout and others), including a darker text-input border: the designed one measures 2.56:1 (dark) and 2.38:1 (light) against the card, below the 3:1 WCAG requires.
 - [ ] **Review the New York glossary.** All 49 entries in `cities/nyc/glossary.json` are drafts marked `"reviewed": false`, so none is shown to users. A person reads each one, edits it if needed, and sets `"reviewed": true` with their role in `reviewedBy`.
 - [ ] **Approve publishing to GitHub** as the public repository `civic-data-kit`, and create it (or allow the GitHub CLI to be installed).
@@ -40,7 +40,7 @@ Each spec gets `requirements.md`, `design.md` and `tasks.md`, approved before co
 |---|---|---|---|
 | 1 | `kit-core` | Shared model, mapping format, normaliser, summaries, freshness, questions, conformance, privacy check, New York reference city | `[x]` |
 | 2 | `portal-adapters` | Socrata, CKAN and ArcGIS adapters, live driver, snapshots | `[x]` |
-| 3 | `design-system` | Tokens, components, Storybook, accessibility checks | `[~]` Spec written, waiting for approval |
+| 3 | `design-system` | Tokens, components, Storybook, accessibility checks | `[~]` Tasks 1 to 3 done. Task 4 next. Task 6 stops for the maintainer's design review. |
 | 4 | `kit-ui` | Shared screens and every screen state, sharing, print | `[ ]` |
 | 5 | `lease-check` | Application 1 on the live driver | `[ ]` |
 | 6 | `inspection-finder` | Application 2 on the live driver | `[ ]` |
