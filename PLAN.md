@@ -40,7 +40,7 @@ Each spec gets `requirements.md`, `design.md` and `tasks.md`, approved before co
 |---|---|---|---|
 | 1 | `kit-core` | Shared model, mapping format, normaliser, summaries, freshness, questions, conformance, privacy check, New York reference city | `[x]` |
 | 2 | `portal-adapters` | Socrata, CKAN and ArcGIS adapters, live driver, snapshots | `[x]` |
-| 3 | `design-system` | Tokens, components, Storybook, accessibility checks | `[~]` Tasks 1 to 3 done. Task 4 next. Task 6 stops for the maintainer's design review. |
+| 3 | `design-system` | Tokens, components, Storybook, accessibility checks | `[~]` Tasks 1 to 4 done. Task 5 next. Task 6 stops for the maintainer's design review. |
 | 4 | `kit-ui` | Shared screens and every screen state, sharing, print | `[ ]` |
 | 5 | `lease-check` | Application 1 on the live driver | `[ ]` |
 | 6 | `inspection-finder` | Application 2 on the live driver | `[ ]` |

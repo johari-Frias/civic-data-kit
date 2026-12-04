@@ -52,16 +52,16 @@ Property-test tasks and accessibility-check tasks are required. Every property t
   - [x] 3.3 Unit test DS5: each adjusted value passes every required pair it is in, and the value one step closer to the original fails one
     - _Requirements: 27.3_
 
-- [ ] 4. Messages and formatting
-  - [ ] 4.1 Write `src/messages/keys.ts`, `en.ts`, `es.ts`, `review.ts` and `format.ts`, and `src/format/dates.ts` and `numbers.ts`
+- [x] 4. Messages and formatting
+  - [x] 4.1 Write `src/messages/keys.ts`, `en.ts`, `es.ts`, `review.ts` and `format.ts`, and `src/format/dates.ts` and `numbers.ts`
     - English wording from design.md (component sections and "New designs for review"); the fixed texts exactly as plain-language.md; Spanish drafts, each marked `null` in `review.ts`.
     - Run the `plain-language-reviewer` agent on both catalogues and apply its findings.
     - _Requirements: 6.1, 6.3, 6.4, 6.5_
-  - [ ] 4.2 Unit and property test DS11: catalogue parity, plural forms from `Intl.PluralRules`, review marks, no placeholder left by `t()`
+  - [x] 4.2 Unit and property test DS11: catalogue parity, plural forms from `Intl.PluralRules`, review marks, no placeholder left by `t()`
     - _Requirements: 6.2, 6.3, 6.4_
-  - [ ] 4.3 Property test DS12: calendar dates keep their day in every time zone; relative load times are never in the future
+  - [x] 4.3 Property test DS12: calendar dates keep their day in every time zone; relative load times are never in the future
     - _Requirements: 6.5, 6.6, 10.1_
-  - [ ] 4.4 Write `src/provider.tsx` (`UiProvider`, `useUi`) with React Aria's `I18nProvider`, and the static check for hard-coded strings in `src/components/*.tsx`
+  - [x] 4.4 Write `src/provider.tsx` (`UiProvider`, `useUi`) with React Aria's `I18nProvider`, and the static check for hard-coded strings in `src/components/*.tsx`
     - _Requirements: 6.1, 6.8_
 
 - [ ] 5. Storybook and the test harness
