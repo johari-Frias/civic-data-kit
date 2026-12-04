@@ -65,7 +65,7 @@ Property-test tasks and accessibility-check tasks are required. Every property t
     - _Requirements: 6.1, 6.8_
 
 - [ ] 5. Storybook and the test harness
-  - [ ] 5.1 Write `.storybook/main.ts`, `preview.tsx`, `preview.css`, `scripts/storybook.ts` and the root command `pnpm storybook`
+  - [x] 5.1 Write `.storybook/main.ts`, `preview.tsx`, `preview.css`, `scripts/storybook.ts` and the root command `pnpm storybook`
     - Framework `@storybook/react-vite`, addons `@storybook/addon-a11y` and `@storybook/addon-vitest`, `core.disableTelemetry: true`, the default `reactDocgen` (V13), `@tailwindcss/vite` in `viteFinal`, `staticDirs` for `.storybook/static`.
     - Read the installed `@storybook/react-vite` preset and record in the Kiro log whether it needs `@vitejs/plugin-react`. Add that package only if it does.
     - Globals `theme` (light, dark) and `locale` (en, es) with toolbar items (V12); the decorator sets `data-theme` and `lang` and wraps `UiProvider` with a fixed clock; `parameters.a11y.test: "error"` and `runOnly` with the six tags of design.md.

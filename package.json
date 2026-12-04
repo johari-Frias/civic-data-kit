@@ -10,6 +10,7 @@
   },
   "scripts": {
     "build": "turbo run build",
+    "storybook": "pnpm --filter @civic-data-kit/ui storybook",
     "typecheck": "turbo run typecheck && tsc -p tsconfig.json",
     "test": "vitest",
     "verify": "pnpm typecheck && pnpm test --run",

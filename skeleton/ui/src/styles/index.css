@@ -1,6 +1,10 @@
-@import "tailwindcss";
+/* The package stylesheet. Apps import it after Tailwind:
+   @import "tailwindcss";
+   @import "@civic-data-kit/ui/styles.css";
+   Tailwind does not scan node_modules or ignored files, so @source makes it see the classes used in this package. */
 @import "./tokens.css";
 @import "./theme.css";
 @import "./base.css";
+@import "./print.css";
 
 @source "../";

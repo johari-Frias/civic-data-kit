@@ -1,0 +1,12 @@
+{
+  "version": 8,
+  "name": "Civic Data Kit test style",
+  "sources": {},
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": { "background-color": "#F1F7F3" }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "../src/styles/index.css";
+
+/* Stories, mock-ups and the visual tests use utility classes too. */
+@source "../stories";
+@source "../design-review";
+@source "../test/visual";

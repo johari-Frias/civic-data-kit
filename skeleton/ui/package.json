@@ -13,8 +13,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest --run",
-    "storybook": "node scripts/storybook.js dev --port 6006 --config-dir .storybook",
-    "build-storybook": "node scripts/storybook.js build --config-dir .storybook --output-dir storybook-static"
+    "storybook": "tsx scripts/storybook.ts dev --port 6006",
+    "build-storybook": "tsx scripts/storybook.ts build --output-dir storybook-static"
   },
   "dependencies": {
     "@civic-data-kit/core": "workspace:*",
@@ -45,6 +45,7 @@
     "react-dom": "19.3.1",
     "storybook": "11.0.2",
     "tailwindcss": "4.3.5",
+    "tsx": "^4.23.15",
     "vite": "8.3.8"
   }
 }
